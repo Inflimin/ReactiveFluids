@@ -250,10 +250,13 @@ margin of one mean free path, 11.3 at this density).
   (cold side richer in dimers, slope `3.1e-4 +- 0.95e-4` per sigma), the
   signature of the reaction carrying heat. B20 shows none, as a frozen control
   should.
-* The mean temperatures differ from 1 by up to 3%. In NVE the energy is fixed
-  at its value at the end of the Langevin preparation, whose kinetic part
-  fluctuates by `sqrt(2/(5N))` = 3.4% for `N = 346`. The analysis uses the
-  measured temperature.
+* The mean temperatures are above 1 by up to 3% (B7 `Lz = 120`: 1.023 in
+  `summary.json`). The preparation sets the kinetic energy exactly to its
+  canonical mean before NVE, and the heat exchange conserves energy, so the
+  offset must come from the potential energy relaxing after the preparation
+  (composition, or the inhomogeneous HEX state). We have not traced it. The
+  campaign's `EquilibrationTime` removes the transient from the averages but
+  not the offset; the analysis uses the measured temperature.
 
 *Provenance.* `runs/pilot2/hex{120,240}/{B7,B20}_r0` (campaign `pilot2`, inputs
 written at `95472c2`, binary `runs/rfmd_dtbias`, git `c8b4884bb4f8-dirty`), analysed at `e5e5929` with
