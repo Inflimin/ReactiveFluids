@@ -139,11 +139,35 @@ pub enum Ensemble {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "PascalCase")]
 pub struct Production {
+    /// Sampled production time. Not part of the input hash: raising it
+    /// and rerunning extends a finished or interrupted run (the result is
+    /// bit for bit that of a run with the longer time from the start; only
+    /// the block levels of the MSD, `msd.json`, keep the original length,
+    /// which is stored in the checkpoint). Lowering it below the steps
+    /// already done is an error.
     pub time: f64,
     pub ensemble: Ensemble,
     /// NVE: restore the total energy exactly every this many time units.
     #[serde(default = "restore")]
     pub restore_every: f64,
+    /// Time run with the production integrator and ensemble after the
+    /// preparation and before the sampling starts (the chemical and
+    /// thermal transient is discarded). It comes on top of `Time`. The
+    /// chemical state evolves throughout (bonds keep their age), but
+    /// nothing is sampled or written; at its end the correlators, flux
+    /// integrals, averages, MSD, event counters and HEX profiles start
+    /// afresh and the NVE energy target becomes the current total energy.
+    /// The output clock `t` starts at 0 with the sampling (the
+    /// equilibration runs at `t < 0`). Default 0: sampling starts right
+    /// after the preparation, as before this field existed.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub equilibration_time: f64,
+}
+
+/// Serde: leave a zero (default) out of the serialised input, so inputs
+/// without the newer optional fields keep their hash.
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
 }
 
 fn restore() -> f64 {
@@ -190,6 +214,11 @@ impl Input {
 
     fn steps(&self, t: f64) -> u64 {
         ((t / self.dt).round() as u64).max(1)
+    }
+
+    /// Time steps of the equilibration (may be 0).
+    fn equilibration_steps(&self) -> u64 {
+        (self.production.equilibration_time / self.dt).round() as u64
     }
 }
 
@@ -257,6 +286,24 @@ struct Sampler {
     events_written: u64,
 }
 
+impl Sampler {
+    /// Zero all accumulated statistics (keeping the sizes and the row
+    /// counts of the output files).
+    fn reset_statistics(&mut self) {
+        let c = &self.corr;
+        self.corr = MultiTau::new(c.channels, c.p, c.m, c.levels);
+        self.integral = [0.0; 18];
+        self.last = None;
+        self.avg = Averages::default();
+        let blocks = self.msd_sum.len();
+        self.msd = OrderN::new(blocks, MSD_PER_BLOCK);
+        self.msd_sum = vec![vec![0.0; MSD_PER_BLOCK]; blocks];
+    }
+}
+
+/// Lags per block of the order-n MSD.
+const MSD_PER_BLOCK: usize = 10;
+
 // ----------------------------------------------------------------------
 // Checkpoint
 // ----------------------------------------------------------------------
@@ -284,12 +331,33 @@ struct Checkpoint {
     /// cut to `sampler.events_written` lines instead).
     #[serde(default)]
     events_bytes: u64,
+    /// Equilibration steps done (`Production.EquilibrationTime`).
+    #[serde(default)]
+    equilibration_step: u64,
+    /// `Production.Time` of the first run of this output (the MSD block
+    /// levels follow from it); `None` in checkpoints from before.
+    #[serde(default)]
+    production_time: Option<f64>,
+    /// Wall seconds spent in the equilibration and in the sampled
+    /// production (`wall_seconds` also includes the preparation).
+    #[serde(default)]
+    equilibration_wall_seconds: f64,
+    #[serde(default)]
+    production_wall_seconds: f64,
 }
 
 /// FNV-1a of the input JSON (canonical serde form) without the fields
-/// that do not affect the trajectory (label, output directory, checkpoint
-/// interval): a restart must use the same physical input.
+/// that do not affect the trajectory up to a given step (label, output
+/// directory, checkpoint interval, production length): a restart must use
+/// the same physical input.
 fn input_hash(input: &Input) -> u64 {
+    let mut canonical = input.clone();
+    canonical.production.time = 0.0;
+    legacy_input_hash(&canonical)
+}
+
+/// The hash of checkpoints written before `Production.Time` left it.
+fn legacy_input_hash(input: &Input) -> u64 {
     let mut canonical = input.clone();
     canonical.label.clear();
     canonical.output.clear();
@@ -468,17 +536,27 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             return Err("Hex: ProfileStride must be a multiple of ObserveStride, BlockTime of ProfileStride".into());
         }
     }
+    if input.production.equilibration_time < 0.0 {
+        return Err("Production.EquilibrationTime must not be negative".into());
+    }
     let (prof_k, block_k) = input.hex.as_ref().map_or((0, 0), |h| (stride(h.profile_stride), stride(h.block_time)));
+    let k = Strides { kin: kin_k, restore: restore_k };
     let hex_dq = input.hex.as_ref().map_or(0.0, |h| 2.0 * h.flux * space.l[0] * space.l[1] * input.dt * h.period as f64);
     let total = input.steps(input.production.time);
+    let eq_total = input.equilibration_steps();
     let qs = wave_vectors(&space, &s.modes);
     let cp_path = out.join("checkpoint.json");
     let started = Instant::now();
 
     // --- state: checkpoint or fresh preparation ---------------------------
-    let mut cp: Checkpoint = if let Some(cp) = load_checkpoint(&cp_path)? {
+    let mut cp: Checkpoint = if let Some(mut cp) = load_checkpoint(&cp_path)? {
         if cp.input_hash != hash {
-            return Err("checkpoint.json belongs to another input (delete it to start over)".into());
+            if cp.input_hash != legacy_input_hash(input) {
+                return Err("checkpoint.json belongs to another input (delete it to start over)".into());
+            }
+            // Written before `Production.Time` left the hash: the same input.
+            cp.input_hash = hash;
+            cp.production_time = Some(input.production.time);
         }
         cp
     } else if let Some(cp) = prepare(input, &ff, space, hash, stop)? {
@@ -488,7 +566,14 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         // rerun repeats the (deterministic) preparation from the seed.
         return Ok(Outcome { finished: false, steps: 0 });
     };
-    if cp.step >= total {
+    if cp.step > total {
+        return Err(format!(
+            "Production.Time = {} is {total} steps, fewer than the {} steps already done \
+             (a run can be extended, not shortened)",
+            input.production.time, cp.step
+        ));
+    }
+    if cp.step == total {
         return Ok(Outcome { finished: true, steps: cp.step });
     }
     let wall0 = cp.wall_seconds;
@@ -504,27 +589,27 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let mut kin = cp.kinetics.clone();
     let mut smp = cp.sampler.clone();
 
-    let mut series = Rows::open(&out.join("series.bin"), smp.series_rows, SERIES_COLUMNS.len())?;
-    let mode_cols = 1 + qs.len() * 8;
-    let mut modes = Rows::open(&out.join("modes.bin"), smp.modes_rows, mode_cols)?;
-    let mut profile_rows = match (&input.hex, &cp.profiles) {
-        (Some(h), Some(p)) => {
-            write_atomic(
-                &out.join("profiles.json"),
-                &serde_json::to_string_pretty(&serde_json::json!({
-                    "dtype": "<f8", "bins": h.bins, "lz": space.l[2], "area": space.l[0] * space.l[1],
-                    "flux": h.flux, "slabs": h.slabs, "block_time": block_k as f64 * input.dt,
-                    "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
-                    "bin_columns": nemd::BIN_COLUMNS.to_vec(),
-                }))
-                .unwrap(),
-            )?;
-            Some(Rows::open(&out.join("profiles.bin"), p.rows, 2 + nemd::BIN_COLUMNS.len() * h.bins)?)
-        }
-        _ => None,
+    let mut files = Outputs {
+        series: Rows::open(&out.join("series.bin"), smp.series_rows, SERIES_COLUMNS.len())?,
+        modes: Rows::open(&out.join("modes.bin"), smp.modes_rows, 1 + qs.len() * 8)?,
+        profiles: match (&input.hex, &cp.profiles) {
+            (Some(h), Some(p)) => {
+                write_atomic(
+                    &out.join("profiles.json"),
+                    &serde_json::to_string_pretty(&serde_json::json!({
+                        "dtype": "<f8", "bins": h.bins, "lz": space.l[2], "area": space.l[0] * space.l[1],
+                        "flux": h.flux, "slabs": h.slabs, "block_time": block_k as f64 * input.dt,
+                        "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
+                        "bin_columns": nemd::BIN_COLUMNS.to_vec(),
+                    }))
+                    .unwrap(),
+                )?;
+                Some(Rows::open(&out.join("profiles.bin"), p.rows, 2 + nemd::BIN_COLUMNS.len() * h.bins)?)
+            }
+            _ => None,
+        },
+        events: open_events(&out.join("events.csv"), smp.events_written, cp.events_bytes)?,
     };
-    let events_path = out.join("events.csv");
-    let mut events = open_events(&events_path, smp.events_written, cp.events_bytes)?;
     write_atomic(
         &out.join("series.json"),
         &serde_json::to_string_pretty(&serde_json::json!({
@@ -543,37 +628,52 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     )?;
 
     let mut last_cp = Instant::now();
-    let u_h = input.potential.u_h;
+    // Wall time is booked to the phase (equilibration or production) at
+    // each checkpoint and at the end of the equilibration.
+    let mut tick = Instant::now();
+    let mut book = |seconds: &mut f64| {
+        *seconds += tick.elapsed().as_secs_f64();
+        tick = Instant::now();
+    };
+    let h_obs = obs_k as f64 * input.dt;
+    let h_msd = msd_k as f64 * input.dt;
+
+    // --- equilibration: production dynamics, nothing sampled --------------
+    let mut eq_step = cp.equilibration_step;
+    while eq_step < eq_total {
+        eq_step += 1;
+        let t = clock(eq_total - eq_step, input.dt);
+        advance(&mut eng, input, &k, hex_dq, eq_step, false, t, &mut rng, &mut kin, &mut cp);
+        kin.pending.clear();
+        if eq_step == eq_total {
+            book(&mut cp.equilibration_wall_seconds);
+            start_sampling(&mut cp, &mut eng, &mut kin, &mut smp, eq_total as f64 * input.dt);
+        }
+        let stopping = stop.load(Ordering::Relaxed);
+        if stopping || last_cp.elapsed().as_secs_f64() > input.checkpoint_every {
+            if eq_step < eq_total {
+                book(&mut cp.equilibration_wall_seconds);
+            }
+            cp.equilibration_step = eq_step;
+            cp.wall_seconds = wall0 + started.elapsed().as_secs_f64();
+            save(&out, &cp_path, input, &mut cp, &mut files, &mut eng, &rng, &kin, &smp, h_obs, h_msd)?;
+            last_cp = Instant::now();
+            if stopping {
+                return Ok(Outcome { finished: false, steps: 0 });
+            }
+        }
+    }
+    cp.equilibration_step = eq_step;
+
+    // --- production: dynamics and sampling --------------------------------
     let mut step = cp.step;
     while step < total {
-        let next = step + 1;
-        let observe = next.is_multiple_of(obs_k);
-        if observe {
-            eng.step::<true>(input.dt);
-        } else {
-            eng.step::<false>(input.dt);
-        }
-        step = next;
+        step += 1;
+        let observe = step.is_multiple_of(obs_k);
         let t = step as f64 * input.dt;
-        if let Ensemble::Csvr(tau) = input.production.ensemble {
-            eng.csvr(input.temperature, input.dt, tau, &mut rng);
-        }
-        if let (Some(h), Some(p)) = (&input.hex, &mut cp.profiles)
-            && step.is_multiple_of(h.period)
-        {
-            p.exchanged += nemd::exchange(&mut eng, h, hex_dq);
-        }
-        if step.is_multiple_of(kin_k) || observe {
-            eng.molecules(); // brings `eng.mol` up to date
-            kin.update(&eng.forces.short, &eng.mol, input.offset, u_h, t);
-        }
-        if input.production.ensemble == Ensemble::Nve && step.is_multiple_of(restore_k) {
-            let f = restore_energy(&mut eng, cp.energy_target);
-            cp.restores += 1;
-            cp.restore_sum += (f - 1.0).abs();
-        }
+        advance(&mut eng, input, &k, hex_dq, step, observe, t, &mut rng, &mut kin, &mut cp);
         if observe {
-            sample(&mut eng, &kin, &mut smp, obs_k as f64 * input.dt);
+            sample(&mut eng, &kin, &mut smp, h_obs);
             if step.is_multiple_of(ser_k) {
                 let o = smp.last.expect("sampled");
                 let u_pot = eng.forces.energy;
@@ -590,14 +690,14 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 row.extend_from_slice(&smp.integral[0..3]);
                 row.extend_from_slice(&smp.integral[3..12]);
                 row.extend_from_slice(&smp.integral[12..18]);
-                series.push(&row)?;
+                files.series.push(&row)?;
                 smp.series_rows += 1;
             }
             if step.is_multiple_of(mod_k) {
-                modes.push(&mode_row(&mut eng, &kin, &qs, t))?;
+                files.modes.push(&mode_row(&mut eng, &kin, &qs, t))?;
                 smp.modes_rows += 1;
             }
-            if let (Some(p), Some(rows)) = (&mut cp.profiles, &mut profile_rows) {
+            if let (Some(p), Some(rows)) = (&mut cp.profiles, &mut files.profiles) {
                 if step.is_multiple_of(prof_k) {
                     p.sample(&mut eng, &kin);
                 }
@@ -615,29 +715,16 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             });
         }
         for ev in kin.pending.drain(..) {
-            writeln!(events, "{},{},{},{},{},{}", ev.t, ev.kind, ev.i, ev.j, ev.energy, ev.lifetime)
+            writeln!(files.events, "{},{},{},{},{},{}", ev.t, ev.kind, ev.i, ev.j, ev.energy, ev.lifetime)
                 .map_err(|e| e.to_string())?;
             smp.events_written += 1;
         }
         let stopping = stop.load(Ordering::Relaxed);
         if stopping || step == total || last_cp.elapsed().as_secs_f64() > input.checkpoint_every {
-            series.flush()?;
-            modes.flush()?;
-            if let Some(rows) = &mut profile_rows {
-                rows.flush()?;
-            }
-            events.flush().map_err(|e| e.to_string())?;
-            events.get_ref().sync_data().map_err(|e| e.to_string())?;
-            cp.events_bytes = events.get_ref().metadata().map_err(|e| e.to_string())?.len();
+            book(&mut cp.production_wall_seconds);
             cp.step = step;
-            cp.mol = eng.molecules().clone();
-            cp.dumbbells.clone_from(&eng.dumbbells);
-            cp.rng = rng.clone();
-            cp.kinetics = kin.clone();
-            cp.sampler = smp.clone();
             cp.wall_seconds = wall0 + started.elapsed().as_secs_f64();
-            write_checkpoint(&cp_path, &cp)?;
-            write_results(&out, input, &cp, &eng, &kin, obs_k as f64 * input.dt, msd_k as f64 * input.dt)?;
+            save(&out, &cp_path, input, &mut cp, &mut files, &mut eng, &rng, &kin, &smp, h_obs, h_msd)?;
             last_cp = Instant::now();
             if stopping {
                 return Ok(Outcome { finished: false, steps: step });
@@ -645,6 +732,131 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         }
     }
     Ok(Outcome { finished: true, steps: step })
+}
+
+/// Step intervals of the dynamics: chemical-state updates (also on every
+/// observed step) and NVE energy restorations.
+struct Strides {
+    kin: u64,
+    restore: u64,
+}
+
+/// The output files written during production.
+struct Outputs {
+    series: Rows,
+    modes: Rows,
+    profiles: Option<Rows>,
+    events: BufWriter<File>,
+}
+
+impl Outputs {
+    /// Flush everything to disk; returns the length of `events.csv`.
+    fn sync(&mut self) -> Result<u64, String> {
+        self.series.flush()?;
+        self.modes.flush()?;
+        if let Some(rows) = &mut self.profiles {
+            rows.flush()?;
+        }
+        self.events.flush().map_err(|e| e.to_string())?;
+        let f = self.events.get_ref();
+        f.sync_data().map_err(|e| e.to_string())?;
+        Ok(f.metadata().map_err(|e| e.to_string())?.len())
+    }
+}
+
+/// The output clock: production starts at `t = 0`, so the equilibration
+/// step with `remaining` steps left ends at `t = -remaining dt`.
+fn clock(remaining: u64, dt: f64) -> f64 {
+    if remaining == 0 { 0.0 } else { -(remaining as f64 * dt) }
+}
+
+/// One time step of the production dynamics, the same in equilibration
+/// and production: integrator, CSVR thermostat, HEX exchange, chemical
+/// state, NVE energy restoration. `step` (from 1 in each phase) sets the
+/// strides; `t` is the output clock at the end of the step.
+#[allow(clippy::too_many_arguments)]
+fn advance(
+    eng: &mut Engine,
+    input: &Input,
+    k: &Strides,
+    hex_dq: f64,
+    step: u64,
+    observe: bool,
+    t: f64,
+    rng: &mut Xoshiro256PlusPlus,
+    kin: &mut Kinetics,
+    cp: &mut Checkpoint,
+) {
+    if observe {
+        eng.step::<true>(input.dt);
+    } else {
+        eng.step::<false>(input.dt);
+    }
+    if let Ensemble::Csvr(tau) = input.production.ensemble {
+        eng.csvr(input.temperature, input.dt, tau, rng);
+    }
+    if let (Some(h), Some(p)) = (&input.hex, &mut cp.profiles)
+        && step.is_multiple_of(h.period)
+    {
+        p.exchanged += nemd::exchange(eng, h, hex_dq);
+    }
+    if step.is_multiple_of(k.kin) || observe {
+        eng.molecules(); // brings `eng.mol` up to date
+        kin.update(&eng.forces.short, &eng.mol, input.offset, input.potential.u_h, t);
+    }
+    if input.production.ensemble == Ensemble::Nve && step.is_multiple_of(k.restore) {
+        let f = restore_energy(eng, cp.energy_target);
+        cp.restores += 1;
+        cp.restore_sum += (f - 1.0).abs();
+    }
+}
+
+/// End of the equilibration: everything sampled starts afresh, the
+/// dynamics continues. The bound partners are kept (bond ages run on);
+/// the event counters, the energy-restoration statistics and the HEX
+/// profile accumulators restart; the NVE energy target becomes the
+/// current total energy.
+fn start_sampling(cp: &mut Checkpoint, eng: &mut Engine, kin: &mut Kinetics, smp: &mut Sampler, time: f64) {
+    smp.reset_statistics();
+    kin.core_entries = 0;
+    kin.associations = 0;
+    kin.dissociations = 0;
+    kin.conflicts = 0;
+    kin.pending.clear();
+    cp.energy_target = eng.total_energy();
+    cp.restores = 0;
+    cp.restore_sum = 0.0;
+    if let Some(p) = &mut cp.profiles {
+        *p = Profiles::new(p.bins);
+    }
+    cp.prep["equilibration"] = serde_json::json!({
+        "time": time, "energy_target": cp.energy_target, "bound": kin.bound(), "geometric": kin.geometric(),
+    });
+}
+
+/// Write a checkpoint of the current state and the results so far.
+#[allow(clippy::too_many_arguments)]
+fn save(
+    out: &Path,
+    cp_path: &Path,
+    input: &Input,
+    cp: &mut Checkpoint,
+    files: &mut Outputs,
+    eng: &mut Engine,
+    rng: &Xoshiro256PlusPlus,
+    kin: &Kinetics,
+    smp: &Sampler,
+    h_obs: f64,
+    h_msd: f64,
+) -> Result<(), String> {
+    cp.events_bytes = files.sync()?;
+    cp.mol = eng.molecules().clone();
+    cp.dumbbells.clone_from(&eng.dumbbells);
+    cp.rng = rng.clone();
+    cp.kinetics = kin.clone();
+    cp.sampler = smp.clone();
+    write_checkpoint(cp_path, cp)?;
+    write_results(out, input, cp, eng, kin, h_obs, h_msd)
 }
 
 /// Header line of `events.csv`.
@@ -716,16 +928,19 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &Atomi
         *v = scale(*v, f);
     }
     let energy_target = eng.total_energy();
+    let eq_steps = input.equilibration_steps();
     let prep_info = serde_json::json!({
         "langevin_steps": steps, "dt": dt, "seconds": t0.elapsed().as_secs_f64(),
         "dimers_inserted": input.dimers, "energy_target": energy_target,
         "list_builds": eng.list.builds,
+        "equilibration_steps": eq_steps, "equilibration_time": eq_steps as f64 * input.dt,
     });
     // Production integrator.
     let mut prod = Engine::new(eng.mol.clone(), *ff, input.integrator, input.skin);
     prod.compute::<false>();
     let mut kinetics = Kinetics::new(input.n, input.kinetics);
-    kinetics.prime(&prod.forces.short, 0.0);
+    // Bonds present at the end of the preparation date from its time.
+    kinetics.prime(&prod.forces.short, clock(eq_steps, input.dt));
     let [p_, m_, levels] = input.sampling.correlator;
     let msd_blocks = ((input.production.time / input.sampling.msd_stride).max(10.0).log10()).ceil() as usize + 1;
     Ok(Some(Checkpoint {
@@ -740,8 +955,8 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &Atomi
             integral: [0.0; 18],
             last: None,
             avg: Averages::default(),
-            msd: OrderN::new(msd_blocks, 10),
-            msd_sum: vec![vec![0.0; 10]; msd_blocks],
+            msd: OrderN::new(msd_blocks, MSD_PER_BLOCK),
+            msd_sum: vec![vec![0.0; MSD_PER_BLOCK]; msd_blocks],
             series_rows: 0,
             modes_rows: 0,
             events_written: 0,
@@ -753,6 +968,10 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &Atomi
         wall_seconds: 0.0,
         prep: prep_info,
         events_bytes: 0,
+        equilibration_step: 0,
+        production_time: Some(input.production.time),
+        equilibration_wall_seconds: 0.0,
+        production_wall_seconds: 0.0,
     }))
 }
 
@@ -918,6 +1137,9 @@ fn write_results(
         "git": option_env!("RF_GIT").unwrap_or("unknown"),
         "input_hash": format!("{:016x}", cp.input_hash),
         "steps": cp.step, "time": cp.step as f64 * input.dt,
+        "equilibration_steps": cp.equilibration_step,
+        "equilibration_time": cp.equilibration_step as f64 * input.dt,
+        "equilibration_wall_seconds": cp.equilibration_wall_seconds,
         "finished": cp.step >= input.steps(input.production.time),
         "volume": vol,
         "samples": a.samples,

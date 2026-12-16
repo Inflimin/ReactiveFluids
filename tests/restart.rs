@@ -8,7 +8,15 @@ use std::path::Path;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
+/// The `Production` section of the test input.
+const PRODUCTION: &str = r#"{"Time": 12.0, "Ensemble": "Nve", "RestoreEvery": 1.0}"#;
+
 fn input(out: &str, integrator: &str, extra: &str) -> Input {
+    input_with(out, integrator, extra, PRODUCTION)
+}
+
+/// The test input with `extra` top-level fields and this `Production`.
+fn input_with(out: &str, integrator: &str, extra: &str, production: &str) -> Input {
     serde_json::from_str(&format!(
         r#"{{
         "Potential": {{"eps_b": 9.2444, "sigma_b": 0.534539, "r_h": 0.85, "u_h": -0.09,
@@ -17,7 +25,7 @@ fn input(out: &str, integrator: &str, extra: &str) -> Input {
         "N": 120, "Density": 0.05, "Temperature": 1.0, "Dimers": 12, "Seed": 3,
         "Dt": 2e-4,
         "Preparation": {{"LangevinTime": 2.0}},
-        "Production": {{"Time": 12.0, "Ensemble": "Nve", "RestoreEvery": 1.0}},
+        "Production": {production},
         "Sampling": {{"ObserveStride": 0.01, "SeriesStride": 0.1, "KineticsStride": 0.002,
                       "MsdStride": 0.05, "ModesStride": 0.1, "Modes": [1], "Correlator": [8, 2, 8]}},
         {extra}
@@ -27,6 +35,9 @@ fn input(out: &str, integrator: &str, extra: &str) -> Input {
     .unwrap()
 }
 
+/// Checkpoint fields holding wall-clock times (not reproducible).
+const WALL_TIME_FIELDS: [&str; 3] = ["wall_seconds", "equilibration_wall_seconds", "production_wall_seconds"];
+
 fn files(dir: &std::path::Path) -> Vec<(String, Vec<u8>)> {
     let mut v: Vec<(String, Vec<u8>)> =
         ["series.bin", "modes.bin", "events.csv", "correlators.json", "msd.json", "profiles.bin"]
@@ -34,9 +45,11 @@ fn files(dir: &std::path::Path) -> Vec<(String, Vec<u8>)> {
             .filter(|f| dir.join(f).exists())
             .map(|f| (f.to_string(), std::fs::read(dir.join(f)).unwrap()))
             .collect();
-    // The checkpoint state without the wall-clock time.
+    // The checkpoint state without the wall-clock times.
     let mut cp: serde_json::Value = serde_json::from_slice(&std::fs::read(dir.join("checkpoint.json")).unwrap()).unwrap();
-    cp["wall_seconds"] = serde_json::Value::Null;
+    for wall in WALL_TIME_FIELDS {
+        cp[wall] = serde_json::Value::Null;
+    }
     cp["prep"]["seconds"] = serde_json::Value::Null;
     v.push(("checkpoint".into(), serde_json::to_vec(&cp).unwrap()));
     v
@@ -72,6 +85,23 @@ fn run_to_midpoint(input: &Input, base: &Path) {
     assert!(base.join(&input.output).join("checkpoint.json").exists());
 }
 
+/// A stop flag raised `ms` milliseconds after the preparation of the run
+/// in `dir` is done (a stop during the preparation discards it, so a
+/// preparation longer than `ms` would never finish).
+fn stop_later(dir: &Path, ms: u64) -> (Arc<AtomicBool>, std::thread::JoinHandle<()>) {
+    let stop = Arc::new(AtomicBool::new(false));
+    let s2 = Arc::clone(&stop);
+    let prepared = dir.join("series.json"); // written after the preparation
+    let h = std::thread::spawn(move || {
+        while !prepared.exists() && !s2.load(Ordering::Relaxed) {
+            std::thread::sleep(std::time::Duration::from_millis(1));
+        }
+        std::thread::sleep(std::time::Duration::from_millis(ms));
+        s2.store(true, Ordering::Relaxed);
+    });
+    (stop, h)
+}
+
 fn never() -> Arc<AtomicBool> {
     Arc::new(AtomicBool::new(false))
 }
@@ -88,12 +118,7 @@ fn an_interrupted_run_continues_bit_for_bit() {
         // Interrupt three times at arbitrary moments, then finish.
         let mut pieces = 0;
         loop {
-            let stop = Arc::new(AtomicBool::new(false));
-            let s2 = Arc::clone(&stop);
-            let h = std::thread::spawn(move || {
-                std::thread::sleep(std::time::Duration::from_millis(150));
-                s2.store(true, Ordering::Relaxed);
-            });
+            let (stop, h) = stop_later(&base.join("pieces"), 150);
             let done = run(&input("pieces", integ, extra), &base, &stop).unwrap().finished;
             h.join().unwrap();
             pieces += 1;
@@ -180,4 +205,100 @@ fn a_stop_during_the_preparation_writes_no_checkpoint() {
     let o = run(&input("prep", "\"Rattle\"", ""), &base, &stop).unwrap();
     assert!(!o.finished);
     assert!(!base.join("prep").join("checkpoint.json").exists());
+}
+
+/// Run `input` to the end, raising the stop flag every `ms` milliseconds;
+/// returns the checkpoint after each interrupted piece.
+fn run_in_pieces(input: &Input, base: &Path, ms: u64) -> Vec<serde_json::Value> {
+    let mut states = Vec::new();
+    loop {
+        let (stop, h) = stop_later(&base.join(&input.output), ms);
+        let done = run(input, base, &stop).unwrap().finished;
+        h.join().unwrap();
+        if done {
+            return states;
+        }
+        let cp = base.join(&input.output).join("checkpoint.json");
+        if cp.exists() {
+            states.push(serde_json::from_slice(&std::fs::read(cp).unwrap()).unwrap());
+        }
+    }
+}
+
+fn series_times(dir: &Path) -> Vec<f64> {
+    let bytes = std::fs::read(dir.join("series.bin")).unwrap();
+    let row = 33 * 8;
+    bytes.chunks(row).map(|r| f64::from_le_bytes(r[..8].try_into().unwrap())).collect()
+}
+
+/// `EquilibrationTime`: interrupted (also during the equilibration) and
+/// continued bit for bit; nothing from the equilibration is in the output.
+#[test]
+fn an_equilibration_is_interruptible_and_not_sampled() {
+    let eq = r#"{"Time": 12.0, "Ensemble": "Nve", "RestoreEvery": 1.0, "EquilibrationTime": 3.0}"#;
+    let make = |out: &str| input_with(out, "\"Rattle\"", "", eq);
+    let base = scratch("equilibration");
+    assert!(run(&make("whole"), &base, &never()).unwrap().finished);
+    let states = run_in_pieces(&make("pieces"), &base, 100);
+    let in_eq = states
+        .iter()
+        .filter(|c| c["step"] == 0 && c["equilibration_step"].as_u64().unwrap() < 15_000)
+        .count();
+    assert!(states.len() >= 3 && in_eq >= 1, "{} interruptions, {in_eq} in the equilibration", states.len());
+    let (a, b) = (files(&base.join("whole")), files(&base.join("pieces")));
+    assert_eq!(a.len(), b.len());
+    for ((name, x), (_, y)) in a.iter().zip(&b) {
+        assert!(x == y, "{name} differs after {} pieces", states.len());
+    }
+    // Sampling starts at t = 0: 120 rows at t = 0.1, 0.2, ..., 12.
+    let t = series_times(&base.join("whole"));
+    assert_eq!(t.len(), 120);
+    assert!((t[0] - 0.1).abs() < 1e-12 && (t[119] - 12.0).abs() < 1e-9, "{} .. {}", t[0], t[119]);
+    let summary: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(base.join("whole").join("summary.json")).unwrap()).unwrap();
+    assert_eq!(summary["equilibration_steps"], 15_000);
+    assert_eq!(summary["steps"], 60_000);
+}
+
+/// Raising `Production.Time` extends a finished run bit for bit; lowering
+/// it below the steps done, or changing the physics, is refused.
+#[test]
+fn a_finished_run_can_be_extended() {
+    for (tag, extra) in [("extend_rattle", ""), ("extend_rattle_hex", HEX)] {
+        let base = scratch(tag);
+        assert!(run(&input("whole", "\"Rattle\"", extra), &base, &never()).unwrap().finished);
+        let mut short = input("ext", "\"Rattle\"", extra);
+        short.production.time = 6.0;
+        assert!(run(&short, &base, &never()).unwrap().finished);
+        let long = input("ext", "\"Rattle\"", extra);
+        assert!(run(&long, &base, &never()).unwrap().finished);
+        // msd.json is left out: its block levels follow the original
+        // `Time` (stored in the checkpoint), so it may differ from a run
+        // that was long from the start. The checkpoint holds that
+        // original time too.
+        let pick = |dir: &Path| -> Vec<(String, Vec<u8>)> {
+            ["series.bin", "modes.bin", "events.csv", "profiles.bin", "correlators.json"]
+                .iter()
+                .filter(|f| dir.join(f).exists())
+                .map(|f| (f.to_string(), std::fs::read(dir.join(f)).unwrap()))
+                .collect()
+        };
+        let (a, b) = (pick(&base.join("whole")), pick(&base.join("ext")));
+        assert_eq!(a.len(), b.len());
+        for ((name, x), (_, y)) in a.iter().zip(&b) {
+            assert!(x == y, "{tag}: {name} differs after the extension");
+        }
+        let summary: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(base.join("ext").join("summary.json")).unwrap()).unwrap();
+        assert_eq!(summary["finished"], true);
+        assert_eq!(summary["steps"], 60_000);
+        let err = run(&short, &base, &never()).err().expect("a shorter Time must be refused");
+        assert!(err.contains("fewer than"), "{err}");
+        let mut other = input("ext", "\"Rattle\"", extra);
+        other.seed += 1;
+        assert!(run(&other, &base, &never()).err().unwrap().contains("another input"));
+        let mut other = input("ext", "\"Rattle\"", extra);
+        other.dt = 1e-4;
+        assert!(run(&other, &base, &never()).err().unwrap().contains("another input"));
+    }
 }
