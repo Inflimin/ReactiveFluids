@@ -10,6 +10,8 @@ For each directory (the `Output` of a run) it prints and returns:
   (geometric r < 0.8 and committed "bound"), potential energy, kinetic
   temperatures and pressure, and the equilibrium constant
   K = <N_D> V / <N_M>^2 (number-density units, ratio of means).
+* **Structure**: S(k) of the centres of mass at the smallest wave vectors
+  (whole run, first half, second half), a homogeneity check.
 * **Kinetics** (from `events.csv`): association and dissociation rate
   constants of the committed state, the detailed-balance ratio
   k_a / k_d against K, and the integrated relaxation time of N_D.
@@ -215,6 +217,28 @@ def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int,
     return res
 
 
+def structure(out: Path, n_mol: int) -> dict:
+    """S(k) = <|rho_k|^2> / N of the centres of mass at the sampled wave
+    vectors (averaged over the three axes for each |k|), with the first and
+    second half of the run separately: S(k_min) >> 1, or growing in time,
+    flags clustering or phase separation."""
+    meta = json.loads((out / "modes.json").read_text())
+    qs = np.array(meta["wave_vectors"])
+    ncol = 1 + 8 * len(qs)
+    raw = np.fromfile(out / "modes.bin", dtype=meta["dtype"])
+    raw = raw[: len(raw) // ncol * ncol].reshape(-1, ncol)
+    if len(raw) < 4:
+        return {}
+    res = {}
+    kmag = np.linalg.norm(qs, axis=1)
+    for k in sorted(set(np.round(kmag, 6))):
+        idx = np.where(np.isclose(kmag, k))[0]
+        sk = np.mean([raw[:, 1 + 8 * i] ** 2 + raw[:, 2 + 8 * i] ** 2 for i in idx], axis=0) / n_mol
+        h = len(sk) // 2
+        res[f"S({k:.4f})"] = (float(sk.mean()), float(sk[:h].mean()), float(sk[h:].mean()))
+    return res
+
+
 # ----------------------------------------------------------------------
 
 def analyse(out: Path, window: tuple[float, float]) -> dict:
@@ -230,7 +254,8 @@ def analyse(out: Path, window: tuple[float, float]) -> dict:
            "ensemble": inp["Production"]["Ensemble"],
            "time": float(s["t"][-1] - s["t"][0]) if len(s["t"]) else 0.0,
            "statics": statics(s, meta, n_mol),
-           "kinetics": kinetics(out, s, meta, n_mol)}
+           "kinetics": kinetics(out, s, meta, n_mol),
+           "structure": structure(out, n_mol) if (out / "modes.json").exists() else {}}
     if inp["Production"]["Ensemble"] == "Nve" and (out / "correlators.json").exists():
         res["transport"] = transport(out, s, meta, n_mol, window)
     return res
@@ -256,7 +281,7 @@ def main() -> None:
         r = analyse(out, tuple(args.window))
         results.append(r)
         print(f"== {r['run']}  [{r['label']}]  {r['integrator']} dt {r['dt']}  time {r['time']:.0f}")
-        for section in ("statics", "kinetics", "transport"):
+        for section in ("statics", "kinetics", "structure", "transport"):
             for k, val in r.get(section, {}).items():
                 print(f"   {section:9s} {k:14s} {fmt(val)}")
     if args.json:
