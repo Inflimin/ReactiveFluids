@@ -140,7 +140,7 @@ mod tests {
         let lags: Vec<usize> = order.lags().iter().map(|l| l.2).collect();
         assert_eq!(lags, [1, 2, 3, 4, 8, 12, 16, 32, 48, 64]);
         // Block 0 correlates lag 1 at every sample after the first.
-        assert_eq!(order.lags()[0].3, 199.0);
+        assert!((order.lags()[0].3 - 199.0).abs() < 0.5);
         // Block 2 (stride 16) stored 12 times: the lags 32, 48 and 64
         // from its second, third and fourth store on.
         let block2: Vec<f64> = order

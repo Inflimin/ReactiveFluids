@@ -40,6 +40,7 @@ use crate::vec3::{V3, add, norm2, scale};
 use rand::SeedableRng;
 use rand_xoshiro::Xoshiro256PlusPlus;
 use serde::{Deserialize, Serialize};
+use std::fmt::Write as _;
 use std::fs::{File, OpenOptions};
 use std::io::{BufWriter, Write};
 use std::path::{Path, PathBuf};
@@ -494,7 +495,11 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
 fn open_events(path: &Path, written: u64) -> Result<BufWriter<File>, String> {
     // Keep the header and exactly `written` event lines.
     let text = std::fs::read_to_string(path).unwrap_or_default();
-    let mut keep: String = text.lines().take(1 + written as usize).map(|l| format!("{l}\n")).collect();
+    let mut keep = String::new();
+    for line in text.lines().take(1 + written as usize) {
+        keep.push_str(line);
+        keep.push('\n');
+    }
     if keep.is_empty() {
         keep = "t,kind,i,j,energy,lifetime\n".into();
     }
@@ -746,7 +751,7 @@ fn write_results(
     // censored bonds (alive at the last checkpoint)
     let mut text = String::from("i,j,age\n");
     for (i, j, age) in kin.censored(cp.step as f64 * input.dt) {
-        text.push_str(&format!("{i},{j},{age}\n"));
+        let _ = writeln!(text, "{i},{j},{age}");
     }
     write_atomic(&out.join("censored.csv"), &text)
 }
