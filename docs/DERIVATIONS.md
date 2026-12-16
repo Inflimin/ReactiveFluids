@@ -18,8 +18,17 @@ u_ij = U0(r) + g(c_i) g(c_j) [Ub(r) - U0(r)]
 * `Ub`: the bonding double well, `C^2` everywhere:
   * `r <= r_b = 2^(1/6) sigma_b`: LJ(`sigma_b`, `epsilon_b`), minimum `-epsilon_b` at `r_b`;
   * `r_b < r <= r_h`: `-epsilon_b + (u_h + epsilon_b) f(x; alpha_1)`, `x = (r - r_b)/(r_h - r_b)`;
-  * `r_h < r < r0 = 2^(1/6)`: `-1 + (u_h + 1) f(z; alpha_2)`, `z = (r0 - r)/(r0 - r_h)`;
+  * `r_h < r < r0 = 2^(1/6)`: `U0(r0) + (u_h - U0(r0)) f(z; alpha_2)`, `z = (r0 - r)/(r0 - r_h)`;
   * `r >= r0`: `U0`, so the patch term vanishes beyond `r0`.
+
+  The outer branch ends at the minimum of the *shifted* LJ,
+  `U0(r0) = -1 - e_shift` with `e_shift = 4 (r_c^-12 - r_c^-6)` (the LJ
+  energy at the cut-off), so `Ub` joins `U0` continuously at `r0`. At
+  `r_c = 2.5`: `e_shift = -0.0163169`, `U0(r0) = -0.98368` (`src/potential.rs`,
+  `u0_min`; `tools/patchy.py`, `Params.u0_min`). Check:
+  `python3 -I -c "import sys; sys.path.insert(0, 'tools'); import patchy as P, numpy as np; p = P.Params(); r0 = 2**(1/6); print(p.e_shift, P.u0(np.array(r0), p), P.ub(np.array(r0 - 1e-9), p))"`
+  (from the repository root)
+  prints `-0.016316891136 -0.983683108864 -0.983683108864`.
 
   `f(x; alpha) = S(x) + (alpha/2) x^2 (1 - x)^3` with the smoothstep
   `S(x) = 10x^3 - 15x^4 + 6x^5`; `alpha_1`, `alpha_2` make the curvature continuous at
