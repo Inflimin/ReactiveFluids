@@ -275,7 +275,7 @@ runs can be extended by raising `Production.Time` and resubmitting.
 | `A_thermo` | B6.5, B7, B8 | 5 T x 6 = 90, 10000 tau CSVR | `K(T)` and van 't Hoff `Delta H` at finite density, `k_a`, `k_d` and their activation energies | B9/B10 left out of the T grid: their `K(T)` equals the others' by construction (family `K_over_Kref_minus_1` < 1%) and their slow kinetics give few events; their time goes into 6 instead of 4 replicas |
 | `B_emd` | B6.5, B7, B8, B9, B10, B20 | 6 x 7 = 42, 20000 tau | Green-Kubo `lambda_0`, `lambda_eq`, `lambda_R` against Butler-Brokaw, shear and bulk viscosity, `D_12`, `k_d` at `T = 1`, all against barrier height; B20 is the frozen control | B6.5 added (largest `k_d`, needed for the Brokaw comparison of its HEX runs); 7 instead of 8 replicas to pay for it; covers B9/B10 at `T = 1` |
 | `B_emd_density` | B7, B20 | 2 rho x 6 = 24 | density dependence at `rho = 0.01` and `0.03` (ideal-gas assumption of Butler-Brokaw) | unchanged; at `rho = 0.03`, `N = 1024` the starting `c` is uncertain, B7 relaxes from it, B20 keeps it: compare the measured compositions |
-| `B_emd_size` | B7, B20 | 2 x 2, `N = 4096`, 10000 tau | finite-size effect on the transport coefficients, large box (edge 58.9 against 37.1 for `N = 1024`; mean free path about 11) | runs unchanged (same names, same seeds); its sampled time per member is 1/8 of `B_emd`'s, but its molecule-time `N t` = 8.2e7 is half of `B_emd`'s (1.6e8), and GK errors scale as `1/sqrt(N t)`: errors about 1.4 x those of `B_emd` |
+| `B_emd_size` | B7, B20 | 2 x 2, `N = 4096`, 10000 tau | finite-size effect on the transport coefficients, large box (edge 58.9 against 37.1 for `N = 1024`; mean free path about 11) | runs unchanged (same names, same seeds); its sampled time per member (2 x 10000 tau) is 1/7 of `B_emd`'s (7 x 20000 tau), but its molecule-time `N t` = 4096 x 2 x 10000 = 8.19e7 is 0.57 of `B_emd`'s (1024 x 7 x 20000 = 1.43e8), and GK errors scale as `1/sqrt(N t)` (estimate): errors about sqrt(1/0.57) = 1.32 x those of `B_emd` |
 | `B_emd_size256` | B7, B20 | 2 x 16, `N = 256`, 20000 tau | the same, small box (edge 23.4, two mean free paths) | new: the small side of the size comparison, with the same `N t` and so the same cost and a similar error as `B_emd_size`; finite-size effects grow as the box shrinks, so `N = 256`, 1024, 4096 bracket the production size |
 | `C_hex120`, `C_hex240` | B6.5, B7, B10, B20 | 4 x 2 each | `lambda*(Lz)` in the short boxes, where the finite-rate effect is largest | B6.5 added: largest `k_d`, shortest penetration length `sqrt(D_12 tau_chem)` (about 40 with `D_12 ~ 5`, estimate) and cheapest boxes |
 | `C_hex480` | B7, B10, B20 | 3 x 2 | `lambda*(Lz)` crossover | equilibration 4000 tau from the rule above |
@@ -287,7 +287,9 @@ runs can be extended by raising `Production.Time` and resubmitting.
 
 Work at the cost model of `hpc/cost.py` (0.09 us per molecule-step):
 378.3 core-h including the equilibration (345.5 core-h as `cost.py` prints
-it, since it counts only `Preparation` and `Production.Time`), against
+it, since it counts only `Preparation` and `Production.Time`; the cost
+model used for packing must add `Production.EquilibrationTime`, or element
+wall times are under-predicted), against
 371.1 core-h for the previous version of the campaign, which had no
 equilibration. The longest run is a `C_hex960` run, 10.9 h with its
 equilibration.
