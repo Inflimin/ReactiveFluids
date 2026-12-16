@@ -1,5 +1,8 @@
 {
  "family": "data/family_geometry.json",
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "DimersModel": "finite_density",
+ "finite_density": "data/finite_density_K.json",
  "base": {
   "Integrator": "Rattle",
   "N": 1024,
@@ -12,6 +15,7 @@
    "Dt": 0.000125
   },
   "Production": {
+   "EquilibrationTime": 1000.0,
    "Time": 20000.0,
    "Ensemble": "Nve"
   }
@@ -22,11 +26,9 @@
    "members": [
     "B6.5",
     "B7",
-    "B8",
-    "B9",
-    "B10"
+    "B8"
    ],
-   "replicas": 4,
+   "replicas": 6,
    "grid": {
     "Temperature": [
      0.9,
@@ -48,13 +50,14 @@
   {
    "name": "B_emd",
    "members": [
+    "B6.5",
     "B7",
     "B8",
     "B9",
     "B10",
     "B20"
    ],
-   "replicas": 8
+   "replicas": 7
   },
   {
    "name": "B_emd_density",
@@ -68,6 +71,17 @@
      0.01,
      0.03
     ]
+   }
+  },
+  {
+   "name": "B_emd_size256",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 16,
+   "set": {
+    "N": 256
    }
   },
   {
@@ -87,6 +101,7 @@
   {
    "name": "C_hex120",
    "members": [
+    "B6.5",
     "B7",
     "B10",
     "B20"
@@ -105,12 +120,17 @@
      "Bins": 80,
      "ProfileStride": 0.1,
      "BlockTime": 200.0
+    },
+    "Production": {
+     "EquilibrationTime": 1000.0,
+     "Time": 20000.0
     }
    }
   },
   {
    "name": "C_hex240",
    "members": [
+    "B6.5",
     "B7",
     "B10",
     "B20"
@@ -129,6 +149,10 @@
      "Bins": 80,
      "ProfileStride": 0.1,
      "BlockTime": 200.0
+    },
+    "Production": {
+     "EquilibrationTime": 1000.0,
+     "Time": 20000.0
     }
    }
   },
@@ -153,6 +177,10 @@
      "Bins": 160,
      "ProfileStride": 0.1,
      "BlockTime": 200.0
+    },
+    "Production": {
+     "EquilibrationTime": 4000.0,
+     "Time": 20000.0
     }
    }
   },
@@ -160,10 +188,9 @@
    "name": "C_hex960",
    "members": [
     "B7",
-    "B10",
-    "B20"
+    "B10"
    ],
-   "replicas": 2,
+   "replicas": 1,
    "set": {
     "N": 2765,
     "BoxShape": [
@@ -177,29 +204,10 @@
      "Bins": 320,
      "ProfileStride": 0.1,
      "BlockTime": 200.0
-    }
-   }
-  },
-  {
-   "name": "C_hex1920",
-   "members": [
-    "B7",
-    "B10"
-   ],
-   "replicas": 1,
-   "set": {
-    "N": 5530,
-    "BoxShape": [
-     1,
-     1,
-     160
-    ],
-    "Hex": {
-     "Slabs": 20,
-     "Flux": 6.25e-05,
-     "Bins": 640,
-     "ProfileStride": 0.1,
-     "BlockTime": 200.0
+    },
+    "Production": {
+     "EquilibrationTime": 15000.0,
+     "Time": 24000.0
     }
    }
   },
@@ -209,7 +217,7 @@
     "B7",
     "B20"
    ],
-   "replicas": 1,
+   "replicas": 2,
    "set": {
     "N": 691,
     "BoxShape": [
@@ -223,6 +231,10 @@
      "Bins": 80,
      "ProfileStride": 0.1,
      "BlockTime": 200.0
+    },
+    "Production": {
+     "EquilibrationTime": 1000.0,
+     "Time": 20000.0
     }
    }
   },
@@ -235,6 +247,7 @@
    "set": {
     "Integrator": "Rotor",
     "N": 256,
+    "Density": 0.03,
     "Production": {
      "Time": 10000.0,
      "Ensemble": {
@@ -251,6 +264,7 @@
    "replicas": 16,
    "set": {
     "N": 256,
+    "Density": 0.03,
     "Production": {
      "Time": 10000.0,
      "Ensemble": {
@@ -266,10 +280,7 @@
    ],
    "replicas": 4,
    "set": {
-    "Dt": 0.000125,
-    "Production": {
-     "Time": 20000.0
-    }
+    "Dt": 0.000125
    }
   }
  ]
