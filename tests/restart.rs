@@ -72,7 +72,7 @@ fn run_to_midpoint(input: &Input, base: &Path) {
     let series = base.join(&input.output).join("series.bin");
     let watcher = std::thread::spawn(move || {
         while !s2.load(Ordering::Relaxed) {
-            if std::fs::metadata(&series).map(|m| m.len() > 0).unwrap_or(false) {
+            if std::fs::metadata(&series).is_ok_and(|m| m.len() > 0) {
                 s2.store(true, Ordering::Relaxed);
             }
             std::thread::sleep(std::time::Duration::from_millis(1));
@@ -258,6 +258,11 @@ fn an_equilibration_is_interruptible_and_not_sampled() {
         serde_json::from_slice(&std::fs::read(base.join("whole").join("summary.json")).unwrap()).unwrap();
     assert_eq!(summary["equilibration_steps"], 15_000);
     assert_eq!(summary["steps"], 60_000);
+    let wall = |k: &str| summary[k].as_f64().unwrap();
+    assert!(wall("production_wall_seconds") > 0.0 && wall("equilibration_wall_seconds") > 0.0);
+    assert!(wall("production_wall_seconds") + wall("equilibration_wall_seconds") <= wall("wall_seconds"));
+    assert!(wall("us_per_molecule_step_production") < wall("us_per_molecule_step"));
+    assert!(wall("max_abs_momentum") < 1e-10, "momentum {}", wall("max_abs_momentum"));
 }
 
 /// Raising `Production.Time` extends a finished run bit for bit; lowering
@@ -317,7 +322,11 @@ fn correlator_segments_rebuild_the_correlators_and_survive_restarts() {
     let states = run_in_pieces(&make("pieces"), &base, 150);
     assert!(states.len() >= 2, "only {} interruptions", states.len());
     let read = |d: &str, f: &str| std::fs::read(base.join(d).join(f)).unwrap();
-    assert!(read("whole", "correlators_segments.bin") == read("pieces", "correlators_segments.bin"));
+    assert!(
+        read("whole", "correlators_segments.bin") == read("pieces", "correlators_segments.bin"),
+        "correlators_segments.bin differs after {} interruptions",
+        states.len()
+    );
 
     let layout: serde_json::Value = serde_json::from_slice(&read("whole", "correlators_segments.json")).unwrap();
     let corr: serde_json::Value = serde_json::from_slice(&read("whole", "correlators.json")).unwrap();
@@ -331,10 +340,10 @@ fn correlator_segments_rebuild_the_correlators_and_survive_restarts() {
         .collect();
     assert_eq!(rows.len(), 12);
     let last = rows.last().unwrap();
-    assert_eq!(last[0], 60_000.0);
+    assert_eq!(last[0] as u64, 60_000, "step of the last snapshot");
     let close = |a: f64, b: f64| (a - b).abs() <= 1e-12 * a.abs().max(b.abs()).max(1e-300);
     let samples = last[2];
-    assert_eq!(samples, corr["samples"].as_f64().unwrap());
+    assert_eq!(samples as u64, corr["samples"].as_u64().unwrap());
     let sums = &last[21..21 + c];
     for (s, m) in sums.iter().zip(corr["means"].as_array().unwrap()) {
         assert!(close(s / samples, m.as_f64().unwrap()));

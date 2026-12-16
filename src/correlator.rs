@@ -191,7 +191,7 @@ mod tests {
     fn raw_slots_rebuild_the_result() {
         let mut mt = MultiTau::new(2, 8, 2, 4);
         for t in 0..300 {
-            let x = t as f64 * 0.1;
+            let x = f64::from(t) * 0.1;
             mt.add(&[x.sin(), x.cos()]);
         }
         let grid = mt.lag_grid();

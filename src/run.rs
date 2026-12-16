@@ -174,6 +174,7 @@ pub struct Production {
 
 /// Serde: leave a zero (default) out of the serialised input, so inputs
 /// without the newer optional fields keep their hash.
+#[allow(clippy::trivially_copy_pass_by_ref)] // the signature serde expects
 fn is_zero(x: &f64) -> bool {
     *x == 0.0
 }
@@ -363,6 +364,11 @@ struct Checkpoint {
     equilibration_wall_seconds: f64,
     #[serde(default)]
     production_wall_seconds: f64,
+    /// Largest `|sum_i v_i|` (total momentum, M = 1) seen at the series
+    /// rows of the production: the heat current is only meaningful in the
+    /// zero-momentum frame, so this should stay at round-off level.
+    #[serde(default)]
+    max_abs_momentum: f64,
 }
 
 /// FNV-1a of the input JSON (canonical serde form) without the fields
@@ -581,6 +587,11 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             cp.input_hash = hash;
             cp.production_time = Some(input.production.time);
         }
+        if cp.production_wall_seconds == 0.0 && cp.step > 0 {
+            // From before the per-phase timing: all but the preparation.
+            let prep = cp.prep["seconds"].as_f64().unwrap_or(0.0);
+            cp.production_wall_seconds = cp.wall_seconds - prep;
+        }
         cp
     } else if let Some(cp) = prepare(input, &ff, space, hash, stop)? {
         cp
@@ -713,6 +724,7 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 let o = smp.last.expect("sampled");
                 let u_pot = eng.forces.energy;
                 let m = eng.molecules();
+                cp.max_abs_momentum = cp.max_abs_momentum.max(norm2(m.momentum()).sqrt());
                 let mut row = vec![
                     t,
                     u_pot,
@@ -1045,6 +1057,7 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &Atomi
         production_time: Some(input.production.time),
         equilibration_wall_seconds: 0.0,
         production_wall_seconds: 0.0,
+        max_abs_momentum: 0.0,
     }))
 }
 
@@ -1210,9 +1223,6 @@ fn write_results(
         "git": option_env!("RF_GIT").unwrap_or("unknown"),
         "input_hash": format!("{:016x}", cp.input_hash),
         "steps": cp.step, "time": cp.step as f64 * input.dt,
-        "equilibration_steps": cp.equilibration_step,
-        "equilibration_time": cp.equilibration_step as f64 * input.dt,
-        "equilibration_wall_seconds": cp.equilibration_wall_seconds,
         "finished": cp.step >= input.steps(input.production.time),
         "volume": vol,
         "samples": a.samples,
@@ -1240,6 +1250,23 @@ fn write_results(
         "preparation": cp.prep,
         "hex_energy_added": cp.profiles.as_ref().map(|p| p.exchanged),
     });
+    // Equilibration, production-only timing (the cost per molecule and
+    // step for hpc/cost.py), momentum check and where the run ran.
+    let more = serde_json::json!({
+        "equilibration_steps": cp.equilibration_step,
+        "equilibration_time": cp.equilibration_step as f64 * input.dt,
+        "equilibration_wall_seconds": cp.equilibration_wall_seconds,
+        "production_wall_seconds": cp.production_wall_seconds,
+        "us_per_molecule_step_production": cp.production_wall_seconds / (cp.step.max(1) as f64 * input.n as f64) * 1e6,
+        "max_abs_momentum": cp.max_abs_momentum,
+        "host": host_name(),
+        "slurm_job_id": std::env::var("SLURM_JOB_ID").ok(),
+        "slurm_array_task_id": std::env::var("SLURM_ARRAY_TASK_ID").ok(),
+    });
+    let mut summary = summary;
+    if let (Some(s), serde_json::Value::Object(m)) = (summary.as_object_mut(), more) {
+        s.extend(m);
+    }
     write_atomic(&out.join("summary.json"), &serde_json::to_string_pretty(&summary).unwrap())?;
     write_atomic(&out.join("input.used.json"), &serde_json::to_string_pretty(input).unwrap())?;
     // censored bonds (alive at the last checkpoint)
@@ -1248,6 +1275,15 @@ fn write_results(
         let _ = writeln!(text, "{i},{j},{age}");
     }
     write_atomic(&out.join("censored.csv"), &text)
+}
+
+/// The name of the machine (Linux: the kernel's host name).
+fn host_name() -> String {
+    std::fs::read_to_string("/proc/sys/kernel/hostname")
+        .map(|s| s.trim().to_string())
+        .ok()
+        .or_else(|| std::env::var("HOSTNAME").ok())
+        .unwrap_or_else(|| "unknown".into())
 }
 
 /// Install SIGTERM/SIGINT/SIGUSR1 handlers that request a checkpointed
