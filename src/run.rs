@@ -34,7 +34,10 @@
 //! * `checkpoint.json`: the complete state; a rerun with the same input
 //!   continues bit for bit (also with a longer `Time`). Written
 //!   crash-safely, the previous one kept as `checkpoint.prev.json`; the
-//!   output files are cut back to the checkpoint on restart.
+//!   output files are cut back to the checkpoint on restart. To start a
+//!   run over, delete `checkpoint.json` and `checkpoint.prev.json` (or the
+//!   output directory); a leftover `checkpoint.prev.json` is used only when
+//!   `checkpoint.tmp` shows an interrupted checkpoint write.
 
 use crate::correlator::MultiTau;
 use crate::engine::{Dumbbells, Engine, Integrator, Molecules};
@@ -443,31 +446,33 @@ fn write_checkpoint(path: &Path, cp: &Checkpoint) -> Result<(), String> {
     sync_dir(path)
 }
 
-/// Read the checkpoint at `path`. If it is missing or does not parse (a
-/// crash during a write on a file system without ordered metadata), fall
-/// back to `checkpoint.prev.json` with a warning on stderr. `Ok(None)`:
-/// neither exists, start afresh.
+/// Read the checkpoint at `path`. If it does not parse (a crash during a
+/// write on a file system without ordered metadata), or it is missing
+/// while `checkpoint.tmp` exists (a crash between the two renames of
+/// `write_checkpoint`), fall back to `checkpoint.prev.json` with a warning
+/// on stderr. `Ok(None)`: no checkpoint.json and no checkpoint.tmp, start
+/// afresh (a leftover `checkpoint.prev.json` is then ignored, so deleting
+/// checkpoint.json really starts over).
 fn load_checkpoint(path: &Path) -> Result<Option<Checkpoint>, String> {
     let read = |p: &Path| -> Result<Checkpoint, String> {
         let text = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
         serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))
     };
     let prev = path.with_file_name(PREVIOUS_CHECKPOINT);
-    let first = if path.exists() { Some(read(path)) } else { None };
-    match first {
-        Some(Ok(cp)) => Ok(Some(cp)),
-        _ if prev.exists() => {
-            let why = match &first {
-                Some(Err(e)) => e.clone(),
-                _ => format!("{} is missing", path.display()),
-            };
-            let cp = read(&prev)?;
-            eprintln!("warning: {why}; continuing from {} (step {})", prev.display(), cp.step);
-            Ok(Some(cp))
+    let why = if path.exists() {
+        match read(path) {
+            Ok(cp) => return Ok(Some(cp)),
+            Err(e) if prev.exists() => e,
+            Err(e) => return Err(e),
         }
-        Some(Err(e)) => Err(e),
-        None => Ok(None),
-    }
+    } else if path.with_extension("tmp").exists() && prev.exists() {
+        format!("{} is missing after an interrupted checkpoint write", path.display())
+    } else {
+        return Ok(None);
+    };
+    let cp = read(&prev)?;
+    eprintln!("warning: {why}; continuing from {} (step {})", prev.display(), cp.step);
+    Ok(Some(cp))
 }
 
 /// Append-only binary file of little-endian f64 rows.
@@ -581,7 +586,11 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let mut cp: Checkpoint = if let Some(mut cp) = load_checkpoint(&cp_path)? {
         if cp.input_hash != hash {
             if cp.input_hash != legacy_input_hash(input) {
-                return Err("checkpoint.json belongs to another input (delete it to start over)".into());
+                return Err(format!(
+                    "{}: checkpoint.json belongs to another input (delete checkpoint.json and \
+                     checkpoint.prev.json, or the whole output directory, to start over)",
+                    out.display()
+                ));
             }
             // Written before `Production.Time` left the hash: the same input.
             cp.input_hash = hash;

@@ -183,6 +183,82 @@ fn a_corrupt_checkpoint_falls_back_to_the_previous_one() {
     }
 }
 
+/// Deleting checkpoint.json starts the run over, even when an older
+/// `checkpoint.prev.json` is left: the fallback applies only when a
+/// `checkpoint.tmp` shows that a checkpoint write was interrupted.
+#[test]
+fn a_deleted_checkpoint_starts_over_unless_a_write_was_interrupted() {
+    let base = scratch("deleted");
+    let inp = input("del", "\"Rattle\"", "");
+    let dir = base.join("del");
+    run_to_midpoint(&inp, &base);
+    run_to_midpoint(&inp, &base);
+    assert!(dir.join("checkpoint.prev.json").exists());
+    // A crash between the two renames: checkpoint.json gone, tmp present.
+    let prev_step = |d: &Path| -> u64 {
+        let v: serde_json::Value =
+            serde_json::from_slice(&std::fs::read(d.join("checkpoint.prev.json")).unwrap()).unwrap();
+        v["step"].as_u64().unwrap()
+    };
+    let step = prev_step(&dir);
+    std::fs::copy(dir.join("checkpoint.json"), dir.join("checkpoint.tmp")).unwrap();
+    std::fs::remove_file(dir.join("checkpoint.json")).unwrap();
+    let mut other = input("del", "\"Rattle\"", "");
+    other.seed += 1;
+    let err = run(&other, &base, &never()).err().expect("the fallback checkpoint belongs to another input");
+    assert!(err.contains("checkpoint.prev.json"), "{err}");
+    assert_eq!(prev_step(&dir), step);
+    // No tmp: a deleted checkpoint.json means start over, here with
+    // another seed, which a fallback to checkpoint.prev.json would refuse.
+    std::fs::remove_file(dir.join("checkpoint.tmp")).unwrap();
+    let r = run(&other, &base, &never());
+    assert!(r.as_ref().is_ok_and(|o| o.finished), "{:?}", r.err());
+}
+
+/// A checkpoint written before this version (no `events_bytes`, timing,
+/// momentum or equilibration fields; `Production.Time` in the hash) still
+/// continues the run, and the output equals an unbroken run.
+#[test]
+fn a_checkpoint_from_the_previous_version_still_loads() {
+    let base = scratch("legacy");
+    assert!(run(&input("whole", "\"Rattle\"", ""), &base, &never()).unwrap().finished);
+    let inp = input("old", "\"Rattle\"", "");
+    let dir = base.join("old");
+    run_to_midpoint(&inp, &base);
+    let mut cp: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(dir.join("checkpoint.json")).unwrap()).unwrap();
+    let obj = cp.as_object_mut().unwrap();
+    for new in [
+        "events_bytes",
+        "equilibration_step",
+        "production_time",
+        "equilibration_wall_seconds",
+        "production_wall_seconds",
+        "max_abs_momentum",
+    ] {
+        assert!(obj.remove(new).is_some(), "{new} is not in the checkpoint");
+    }
+    // The old hash: FNV-1a of the input without label, output and
+    // checkpoint interval, but with `Production.Time`.
+    let mut canonical = inp.clone();
+    canonical.label.clear();
+    canonical.output.clear();
+    canonical.checkpoint_every = 0.0;
+    let text = serde_json::to_string(&canonical).unwrap();
+    let hash = text.bytes().fold(0xcbf2_9ce4_8422_2325_u64, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3));
+    obj.insert("input_hash".into(), hash.into());
+    std::fs::write(dir.join("checkpoint.json"), serde_json::to_vec(&cp).unwrap()).unwrap();
+    std::fs::remove_file(dir.join("checkpoint.prev.json")).ok();
+    assert!(run(&inp, &base, &never()).unwrap().finished);
+    // The checkpoint is left out: max_abs_momentum restarts from the old
+    // checkpoint, which did not track it.
+    let (a, b) = (files(&base.join("whole")), files(&dir));
+    assert_eq!(a.len(), b.len());
+    for ((name, x), (_, y)) in a.iter().zip(&b).filter(|((n, _), _)| n != "checkpoint") {
+        assert!(x == y, "{name} differs after resuming from a previous-version checkpoint");
+    }
+}
+
 /// An output file shorter than the checkpoint says is refused.
 #[test]
 fn a_truncated_output_file_is_an_error() {
