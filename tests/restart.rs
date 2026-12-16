@@ -5,7 +5,7 @@ use reactivefluids::run::{Input, run};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 
-fn input(out: &str, integrator: &str) -> Input {
+fn input(out: &str, integrator: &str, extra: &str) -> Input {
     serde_json::from_str(&format!(
         r#"{{
         "Potential": {{"eps_b": 9.2444, "sigma_b": 0.534539, "r_h": 0.85, "u_h": -0.09,
@@ -17,6 +17,7 @@ fn input(out: &str, integrator: &str) -> Input {
         "Production": {{"Time": 12.0, "Ensemble": "Nve", "RestoreEvery": 1.0}},
         "Sampling": {{"ObserveStride": 0.01, "SeriesStride": 0.1, "KineticsStride": 0.002,
                       "MsdStride": 0.05, "ModesStride": 0.1, "Modes": [1], "Correlator": [8, 2, 8]}},
+        {extra}
         "Output": "{out}"
     }}"#
     ))
@@ -24,10 +25,12 @@ fn input(out: &str, integrator: &str) -> Input {
 }
 
 fn files(dir: &std::path::Path) -> Vec<(String, Vec<u8>)> {
-    let mut v: Vec<(String, Vec<u8>)> = ["series.bin", "modes.bin", "events.csv", "correlators.json", "msd.json"]
-        .iter()
-        .map(|f| (f.to_string(), std::fs::read(dir.join(f)).unwrap()))
-        .collect();
+    let mut v: Vec<(String, Vec<u8>)> =
+        ["series.bin", "modes.bin", "events.csv", "correlators.json", "msd.json", "profiles.bin"]
+            .iter()
+            .filter(|f| dir.join(f).exists())
+            .map(|f| (f.to_string(), std::fs::read(dir.join(f)).unwrap()))
+            .collect();
     // The checkpoint state without the wall-clock time.
     let mut cp: serde_json::Value = serde_json::from_slice(&std::fs::read(dir.join("checkpoint.json")).unwrap()).unwrap();
     cp["wall_seconds"] = serde_json::Value::Null;
@@ -38,12 +41,15 @@ fn files(dir: &std::path::Path) -> Vec<(String, Vec<u8>)> {
 
 #[test]
 fn an_interrupted_run_continues_bit_for_bit() {
-    for integ in ["\"Rotor\"", "\"Rattle\""] {
-        let base = std::env::temp_dir().join(format!("rf_restart_{}", integ.trim_matches('"')));
+    let hex = r#""BoxShape": [1, 1, 3],
+        "Hex": {"Slabs": 6, "Flux": 0.02, "Bins": 12, "ProfileStride": 0.05, "BlockTime": 1.0},"#;
+    for (integ, extra) in [("\"Rotor\"", ""), ("\"Rattle\"", ""), ("\"Rattle\"", hex)] {
+        let tag = format!("{}{}", integ.trim_matches('"'), if extra.is_empty() { "" } else { "_hex" });
+        let base = std::env::temp_dir().join(format!("rf_restart_{tag}"));
         let _ = std::fs::remove_dir_all(&base);
         std::fs::create_dir_all(&base).unwrap();
         let never = Arc::new(AtomicBool::new(false));
-        assert!(run(&input("whole", integ), &base, &never).unwrap().finished);
+        assert!(run(&input("whole", integ, extra), &base, &never).unwrap().finished);
         // Interrupt three times at arbitrary moments, then finish.
         let mut pieces = 0;
         loop {
@@ -53,17 +59,21 @@ fn an_interrupted_run_continues_bit_for_bit() {
                 std::thread::sleep(std::time::Duration::from_millis(150));
                 s2.store(true, Ordering::Relaxed);
             });
-            let done = run(&input("pieces", integ), &base, &stop).unwrap().finished;
+            let done = run(&input("pieces", integ, extra), &base, &stop).unwrap().finished;
             h.join().unwrap();
             pieces += 1;
             if done {
                 break;
             }
         }
-        assert!(pieces >= 2, "{integ}: the run was never interrupted");
+        assert!(pieces >= 2, "{tag}: the run was never interrupted");
         let (a, b) = (files(&base.join("whole")), files(&base.join("pieces")));
+        assert_eq!(a.len(), b.len());
+        if !extra.is_empty() {
+            assert!(a.iter().any(|(n, x)| n == "profiles.bin" && x.len() == 12 * (2 + 12 * 6) * 8), "{tag}: profile rows");
+        }
         for ((name, x), (_, y)) in a.iter().zip(&b) {
-            assert!(x == y, "{integ}: {name} differs after {pieces} pieces");
+            assert!(x == y, "{tag}: {name} differs after {pieces} pieces");
         }
     }
 }

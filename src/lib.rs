@@ -10,6 +10,7 @@ pub mod engine;
 pub mod forces;
 pub mod init;
 pub mod kinetics;
+pub mod nemd;
 pub mod neighbor;
 pub mod order_n;
 pub mod potential;

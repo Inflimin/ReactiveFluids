@@ -481,6 +481,44 @@ impl Engine {
         }
     }
 
+    /// Kinetic energy of the molecules `ids` relative to their mean
+    /// velocity (translation plus rotation).
+    pub fn peculiar_kinetic(&mut self, ids: &[usize]) -> f64 {
+        let m = self.molecules();
+        if ids.is_empty() {
+            return 0.0;
+        }
+        let vg = scale(ids.iter().fold([0.0; 3], |a, &i| add(a, m.v[i])), 1.0 / ids.len() as f64);
+        ids.iter().map(|&i| 0.5 * norm2(sub(m.v[i], vg)) + 0.5 * m.inertia * norm2(m.w[i])).sum()
+    }
+
+    /// Add the energy `dq` (negative: remove) to the molecules `ids` by
+    /// scaling their velocities relative to their mean velocity, and their
+    /// angular velocities, by one factor. Momentum is unchanged, `w` stays
+    /// perpendicular to `u`; for dumbbells both atom velocities are scaled
+    /// about the same mean, which is the same rigid-body change.
+    ///
+    /// # Panics
+    /// If the kinetic energy would become negative.
+    pub fn heat_exchange(&mut self, ids: &[usize], dq: f64) {
+        let k = self.peculiar_kinetic(ids);
+        assert!(k + dq > 0.0, "heat exchange would remove more than the kinetic energy");
+        let alpha = (1.0 + dq / k).sqrt();
+        let m = &mut self.mol;
+        let vg = scale(ids.iter().fold([0.0; 3], |a, &i| add(a, m.v[i])), 1.0 / ids.len() as f64);
+        let rescale = |v: V3| add(vg, scale(sub(v, vg), alpha));
+        for &i in ids {
+            m.v[i] = rescale(m.v[i]);
+            m.w[i] = scale(m.w[i], alpha);
+        }
+        if let Some(d) = &mut self.dumbbells {
+            for &i in ids {
+                d.v1[i] = rescale(d.v1[i]);
+                d.v2[i] = rescale(d.v2[i]);
+            }
+        }
+    }
+
     /// One BAOAB Langevin step of the rigid rotors (preparation only):
     /// friction `gamma` on `V` and `w`, rotational noise perpendicular to
     /// `u`, translational noise of zero sum (zero total momentum).

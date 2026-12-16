@@ -33,6 +33,7 @@ use crate::engine::{Dumbbells, Engine, Integrator, Molecules};
 use crate::forces::ForceField;
 use crate::init;
 use crate::kinetics::{Kinetics, KineticsConfig};
+use crate::nemd::{self, Hex, Profiles};
 use crate::order_n::OrderN;
 use crate::potential::{Params, Patchy};
 use crate::space::Space;
@@ -86,6 +87,9 @@ pub struct Input {
     pub sampling: Sampling,
     #[serde(default)]
     pub kinetics: KineticsConfig,
+    /// Heat-exchange NEMD along z (NVE production only).
+    #[serde(default)]
+    pub hex: Option<Hex>,
     #[serde(default = "output")]
     pub output: String,
     /// Wall-clock seconds between checkpoints.
@@ -261,6 +265,9 @@ struct Checkpoint {
     restore_sum: f64,
     wall_seconds: f64,
     prep: serde_json::Value,
+    /// HEX profile accumulators (NEMD runs only).
+    #[serde(default)]
+    profiles: Option<Profiles>,
 }
 
 /// FNV-1a of the input JSON (canonical serde form) without the fields
@@ -350,6 +357,17 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         return Err("SeriesStride and ModesStride must be multiples of ObserveStride".into());
     }
     let restore_k = stride(input.production.restore_every);
+    if let Some(h) = &input.hex {
+        h.check()?;
+        if input.production.ensemble != Ensemble::Nve {
+            return Err("Hex needs NVE production".into());
+        }
+        if !stride(h.profile_stride).is_multiple_of(obs_k) || !stride(h.block_time).is_multiple_of(stride(h.profile_stride)) {
+            return Err("Hex: ProfileStride must be a multiple of ObserveStride, BlockTime of ProfileStride".into());
+        }
+    }
+    let (prof_k, block_k) = input.hex.as_ref().map_or((0, 0), |h| (stride(h.profile_stride), stride(h.block_time)));
+    let hex_dq = input.hex.as_ref().map_or(0.0, |h| 2.0 * h.flux * space.l[0] * space.l[1] * input.dt * h.period as f64);
     let total = input.steps(input.production.time);
     let qs = wave_vectors(&space, &s.modes);
     let cp_path = out.join("checkpoint.json");
@@ -385,6 +403,22 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let mut series = Rows::open(&out.join("series.bin"), smp.series_rows, SERIES_COLUMNS.len())?;
     let mode_cols = 1 + qs.len() * 8;
     let mut modes = Rows::open(&out.join("modes.bin"), smp.modes_rows, mode_cols)?;
+    let mut profile_rows = match (&input.hex, &cp.profiles) {
+        (Some(h), Some(p)) => {
+            write_atomic(
+                &out.join("profiles.json"),
+                &serde_json::to_string_pretty(&serde_json::json!({
+                    "dtype": "<f8", "bins": h.bins, "lz": space.l[2], "area": space.l[0] * space.l[1],
+                    "flux": h.flux, "slabs": h.slabs, "block_time": block_k as f64 * input.dt,
+                    "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
+                    "bin_columns": nemd::BIN_COLUMNS.to_vec(),
+                }))
+                .unwrap(),
+            )?;
+            Some(Rows::open(&out.join("profiles.bin"), p.rows, 2 + nemd::BIN_COLUMNS.len() * h.bins)?)
+        }
+        _ => None,
+    };
     let events_path = out.join("events.csv");
     let mut events = open_events(&events_path, smp.events_written)?;
     write_atomic(
@@ -419,6 +453,11 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         let t = step as f64 * input.dt;
         if let Ensemble::Csvr(tau) = input.production.ensemble {
             eng.csvr(input.temperature, input.dt, tau, &mut rng);
+        }
+        if let (Some(h), Some(p)) = (&input.hex, &mut cp.profiles)
+            && step.is_multiple_of(h.period)
+        {
+            p.exchanged += nemd::exchange(&mut eng, h, hex_dq);
         }
         if step.is_multiple_of(kin_k) || observe {
             let short = eng.forces.short.clone();
@@ -455,6 +494,14 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 modes.push(&mode_row(&mut eng, &kin, &qs, t))?;
                 smp.modes_rows += 1;
             }
+            if let (Some(p), Some(rows)) = (&mut cp.profiles, &mut profile_rows) {
+                if step.is_multiple_of(prof_k) {
+                    p.sample(&mut eng, &kin);
+                }
+                if step.is_multiple_of(block_k) {
+                    rows.push(&p.take_row(t))?;
+                }
+            }
         }
         if step.is_multiple_of(msd_k) {
             let m = eng.molecules();
@@ -473,6 +520,9 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         if stopping || step == total || last_cp.elapsed().as_secs_f64() > input.checkpoint_every {
             series.flush()?;
             modes.flush()?;
+            if let Some(rows) = &mut profile_rows {
+                rows.flush()?;
+            }
             events.flush().map_err(|e| e.to_string())?;
             cp.step = step;
             cp.mol = eng.molecules().clone();
@@ -564,6 +614,7 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
         energy_target,
         restores: 0,
         restore_sum: 0.0,
+        profiles: input.hex.as_ref().map(|h| Profiles::new(h.bins)),
         wall_seconds: 0.0,
         prep: prep_info,
     })
@@ -745,6 +796,7 @@ fn write_results(
         "wall_seconds": cp.wall_seconds,
         "us_per_molecule_step": cp.wall_seconds / (cp.step.max(1) as f64 * input.n as f64) * 1e6,
         "preparation": cp.prep,
+        "hex_energy_added": cp.profiles.as_ref().map(|p| p.exchanged),
     });
     write_atomic(&out.join("summary.json"), &serde_json::to_string_pretty(&summary).unwrap())?;
     write_atomic(&out.join("input.used.json"), &serde_json::to_string_pretty(input).unwrap())?;
