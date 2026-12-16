@@ -23,8 +23,10 @@ For each directory (the `Output` of a run) it prints and returns:
   Green-Kubo running integrals read off as a plateau over an objective
   window [t1, t2] (t1 = 5 tau_c of the slowest flux, t2 = 3 t1; `--window`
   overrides), and Einstein-Helfand from the slope of the mean squared flux
-  integrals between the same t1 and t2. Shear and bulk viscosity
-  (zeta_short and zeta_full, the latter keeps the slow chemical part),
+  integrals between the same t1 and t2. Shear viscosity; bulk viscosity
+  from the drift-corrected Einstein-Helfand trace (zeta_short over the
+  main window, zeta_full over a window of a few tau_int(N_D) that holds
+  the slow chemical part),
   Onsager coefficients L_EE, L_ED, L_DD, the conductivities lambda_eq (local
   chemical equilibrium), lambda_0 (frozen), lambda_R = lambda_eq - lambda_0,
   the mutual diffusion coefficient D_12, the Butler-Brokaw prediction of
@@ -33,6 +35,9 @@ For each directory (the `Output` of a run) it prints and returns:
   correlators (`correlators_segments.*`) when the run wrote them, else
   from time blocks of the flux integrals (jackknife either way).
 
+`--json` writes strict JSON: a value that is not finite (NaN, inf) is
+written as null.
+
 The estimators and their biases are described in docs/DERIVATIONS.md §5.
 Formulas (reduced units, k_B = 1, molecule mass 1, T = measured kinetic
 temperature of the analysed interval):
@@ -40,6 +45,8 @@ temperature of the analysed interval):
     eta    = 1/(V T)   int <(PV)_ab(0) (PV)_ab(t)> dt    (averaged over the
              three symmetric off-diagonal and three normal-difference components)
     zeta   = 1/(V T)   int <d(PV)(0) d(PV)(t)> dt,   PV = tr(PV)/3
+             (Einstein-Helfand: half the slope of <[dI - <PV> l]^2>, I = int PV dt,
+             divided by the bridge factor 1 - l/T_run of the subtracted mean)
     L_XY   = 1/(3 V)   int <X(0) . Y(t)> dt          (X, Y = J, J_D)
 
 The integral from 0 to t of a multi-tau correlation is evaluated with the
@@ -82,8 +89,11 @@ EH_BLOCKS = 10
 EH_MIN_T2_PER_BLOCK = 2.0
 #: Lags at which the running integrals are printed.
 PRINT_LAGS = (25.0, 50.0, 100.0, 200.0)
-#: zeta_full integrates up to the last lag <= this fraction of the
-#: analysed time (beyond it fewer than ten independent origins remain).
+#: zeta_full: Einstein-Helfand slope of the trace between l1 = ZETA_FULL_START
+#: tau_int(N_D) (at least t2) and l2 = ZETA_FULL_SPAN l1, with l2 capped at
+#: FULL_LAG_FRACTION T_run (beyond it fewer than ten independent origins).
+ZETA_FULL_START = 3.0
+ZETA_FULL_SPAN = 3.0
 FULL_LAG_FRACTION = 0.1
 #: The correlator channels the objective window is taken from. Ptr is
 #: excluded: its slow chemical part is reported separately (zeta_full).
@@ -445,20 +455,27 @@ def objective_window(gk: GKData) -> tuple[float, float, dict[str, float]]:
     return t1, PLATEAU_SPAN * t1, taus
 
 
-def gk_coefficients(gk: GKData, t1: float, t2: float, v: float, temp: float,
-                    t_full: float) -> tuple[dict, dict]:
-    """Green-Kubo L_EE, L_DD, L_ED, eta, zeta_short (up to t2), zeta_full
-    (up to the last lag <= t_full), and the running integrals."""
+def gk_coefficients(gk: GKData, t1: float, t2: float, v: float, temp: float) -> tuple[dict, dict]:
+    """Green-Kubo L_EE, L_DD, L_ED, eta (plateaus over [t1, t2]), the
+    running integrals, and zeta_short_GK = the trace running integral at t2.
+
+    zeta_short_GK is a cross-check only. rfmd correlates the raw tr(PV)/3,
+    and the squared global mean is subtracted here. That biases C(t) by
+    -Var(mean) = -2 tau_P var / T_run at every lag, and the products at lag
+    t average over a subset of origins whose mean differs from the global
+    one by O(sqrt(tau t var) / T_run); that difference enters multiplied by
+    2 <PV>, and <PV> is ~8 times the standard deviation of PV (pilot B7,
+    rho = 0.03). The reported zeta comes from the Einstein-Helfand trace,
+    which removes the mean exactly (docs/DERIVATIONS.md §5)."""
     lags, a = channel_acfs(gk)
     runs = {"L_EE": running_integral(lags, a["JJ"]) / v,
             "L_DD": running_integral(lags, a["DD"]) / v,
             "L_ED": running_integral(lags, a["ED"]) / v,
             "eta": running_integral(lags, a["shear"]) / (v * temp),
-            "zeta": running_integral(lags, a["Ptr"]) / (v * temp)}
+            "zeta_GK": running_integral(lags, a["Ptr"]) / (v * temp)}
     res = {k: plateau(lags, runs[k], t1, t2) for k in ("L_EE", "L_DD", "L_ED", "eta")}
-    res["zeta_short"] = float(np.interp(t2, lags, runs["zeta"])) if t2 <= lags[-1] else float("nan")
-    k_full = np.searchsorted(lags, t_full, side="right") - 1
-    res["zeta_full"] = float(runs["zeta"][max(k_full, 0)])
+    res["zeta_short_GK"] = (float(np.interp(t2, lags, runs["zeta_GK"])) if t2 <= lags[-1]
+                            else float("nan"))
     return res, {"lags": lags, **runs}
 
 
@@ -523,11 +540,20 @@ EH_PAIRS = {"JJ": ("J", "J"), "DD": ("D", "D"), "ED": ("J", "D"),
 
 
 def eh_slopes(ints: dict[str, np.ndarray], t: np.ndarray, ds: float, t1: float, t2: float,
-              blocks: int) -> tuple[dict[str, float], list[dict[str, float]], tuple[float, float]]:
+              blocks: int, pairs: dict[str, tuple[str, str]] | None = None
+              ) -> tuple[dict[str, float], list[dict[str, float]], tuple[float, float]]:
     """Half the slope of G(l) = <dA(l) . dB(l)> / components between the
     lags t1 and t2, with dA(l) = A(t + l) - A(t) over all time origins.
     Returns the full estimates, the leave-one-block-out estimates (origins
-    split into `blocks` contiguous blocks) and the lags used."""
+    split into `blocks` contiguous blocks) and the lags used.
+
+    The trace is the one flux with a non-zero mean (the pressure). Its
+    increments are taken about the mean of the analysed interval,
+    dA - <PV> l, which removes the mean exactly, and G(l) is divided by
+    1 - l/T: for a flux integral that diffuses, the increments about the
+    sample mean have <[dA - <PV> l]^2> = 2 D l (1 - l/T) (a Brownian
+    bridge), so the uncorrected slope would be low by ~2 l/T."""
+    pairs = EH_PAIRS if pairs is None else pairs
     l1, l2 = max(1, round(t1 / ds)), max(2, round(t2 / ds))
     if l2 <= l1:
         l2 = l1 + 1
@@ -536,9 +562,11 @@ def eh_slopes(ints: dict[str, np.ndarray], t: np.ndarray, ds: float, t1: float, 
     loo: list[dict[str, float]] = [{} for _ in range(blocks)]
     if n <= l2 + 1:
         return full, [], (l1 * ds, l2 * ds)
-    # drift of the trace (the mean pressure) to subtract from its increments
-    p_mean = (ints["tr"][-1, 0] - ints["tr"][0, 0]) / (t[-1] - t[0])
-    for name, (a, b) in EH_PAIRS.items():
+    span = float(t[-1] - t[0])
+    if "tr" in ints:   # the trace about its mean over the interval
+        p_mean = (ints["tr"][-1, 0] - ints["tr"][0, 0]) / span
+        ints = {**ints, "tr": ints["tr"] - p_mean * (t - t[0])[:, None]}
+    for name, (a, b) in pairs.items():
         if a not in ints or b not in ints:
             continue
         g_sum = np.zeros((blocks, 2))
@@ -546,9 +574,9 @@ def eh_slopes(ints: dict[str, np.ndarray], t: np.ndarray, ds: float, t1: float, 
         for j, lag in enumerate((l1, l2)):
             da = ints[a][lag:] - ints[a][:-lag]
             db = da if a == b else ints[b][lag:] - ints[b][:-lag]
-            if name == "tr":
-                da = db = da - p_mean * lag * ds
             q = np.mean(da * db, axis=1)
+            if name == "tr":
+                q = q / (1.0 - lag * ds / span)
             blk = np.arange(len(q)) * blocks // n     # origin -> block
             g_sum[:, j] = np.bincount(blk, weights=q, minlength=blocks)
             g_cnt[:, j] = np.bincount(blk, minlength=blocks)
@@ -582,13 +610,29 @@ def eh_coefficients(g: dict[str, float], v: float, temp: float, n_mol: int, nd: 
 # Transport: assembly
 # ----------------------------------------------------------------------
 
-def gk_set(gk: GKData, t1: float, t2: float, v: float, temp: float, t_full: float,
+def gk_set(gk: GKData, t1: float, t2: float, v: float, temp: float,
            n_mol: int, nd: float, dh: float | None) -> tuple[dict, dict]:
     """All Green-Kubo quantities of one accumulated correlator."""
-    base, runs = gk_coefficients(gk, t1, t2, v, temp, t_full)
+    base, runs = gk_coefficients(gk, t1, t2, v, temp)
     base.update(derived(base["L_EE"], base["L_ED"], base["L_DD"], temp, v, n_mol, nd, dh))
-    base["zeta"] = base["zeta_short"]
     return base, runs
+
+
+def zeta_full_window(t2: float, tau_chem: float, t_run: float) -> tuple[float, float, float]:
+    """Lags [l1, l2] of zeta_full and the fraction of a chemical part
+    exp(-t/tau_chem) that the slope over them misses (-(1/(l2 - l1))
+    int_{l1}^{l2} tau e^{-l/tau} dl / tau): l1 = max(t2, 3 tau_chem),
+    l2 = 3 l1, capped at T_run/10 (then l1 = l2/3)."""
+    tau = tau_chem if np.isfinite(tau_chem) else 0.0
+    l1 = max(t2, ZETA_FULL_START * tau)
+    l2 = ZETA_FULL_SPAN * l1
+    cap = FULL_LAG_FRACTION * t_run
+    if l2 > cap:
+        l2 = cap
+        l1 = l2 / ZETA_FULL_SPAN
+    miss = (tau / (l2 - l1) * (math.exp(-l1 / tau) - math.exp(-l2 / tau))
+            if tau > 0 and l2 > l1 else 0.0)
+    return l1, l2, miss
 
 
 def self_diffusion(out: Path, tau_v: float, t_run: float) -> dict:
@@ -662,15 +706,16 @@ def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int, temp:
         warnings.append(f"plateau window [{t1:.3g}, {t2:.3g}] beyond the correlator lags")
 
     # --- Green-Kubo values (errors filled in below)
-    gk_val, runs = gk_set(gk, t1, t2, v, temp, FULL_LAG_FRACTION * t_gk, n_mol, nd, dh)
+    gk_val, runs = gk_set(gk, t1, t2, v, temp, n_mol, nd, dh)
     res["running"] = {k: {f"{lag:g}": float(np.interp(lag, runs["lags"], runs[k]))
                           for lag in PRINT_LAGS if lag <= runs["lags"][-1]}
-                      for k in ("L_EE", "L_DD", "L_ED", "eta", "zeta")}
+                      for k in ("L_EE", "L_DD", "L_ED", "eta", "zeta_GK")}
 
     # --- Einstein-Helfand over the analysed series
     n_blocks = min(EH_BLOCKS, int(t_run / (EH_MIN_T2_PER_BLOCK * t2))) if t2 > 0 else 0
     n_blocks = max(n_blocks, 1)
-    g_full, g_loo, (e1, e2) = eh_slopes(eh_integrals(s), t, ds, t1, t2, n_blocks)
+    ints = eh_integrals(s)
+    g_full, g_loo, (e1, e2) = eh_slopes(ints, t, ds, t1, t2, n_blocks)
     eh: dict = {}
     eh_loo: list[dict] = []
     if g_full:
@@ -683,27 +728,47 @@ def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int, temp:
     for k, val in eh.items():
         res[f"{k}_EH"] = est(val, eh_se[k], src_eh if eh_loo else "none")
 
+    # --- bulk viscosity: Einstein-Helfand trace only (see gk_coefficients)
+    if "zeta_EH" in res:
+        res["zeta_short"] = res.pop("zeta_EH")
+        res["zeta"] = res["zeta_short"]   # alias read by tools/aggregate.py
+        l1f, l2f, miss = zeta_full_window(t2, tau_nd, t_run)
+        nbf = max(min(EH_BLOCKS, int(t_run / (EH_MIN_T2_PER_BLOCK * l2f))), 1)
+        gf, gf_loo, (f1, f2) = eh_slopes(ints, t, ds, l1f, l2f, nbf, {"tr": ("tr", "tr")})
+        res["zeta_full_lags"] = [f1, f2]
+        res["zeta_full_chem_missed"] = miss
+        if gf:
+            zf = [g["tr"] / (v * temp) for g in gf_loo] if nbf >= 2 else []
+            res["zeta_full"] = est(gf["tr"] / (v * temp), jackknife_se(zf) if zf else float("nan"),
+                                   f"EH jackknife, {nbf} blocks" if zf else "none (run < 4 l2)")
+        if miss > 0.05:
+            warnings.append(f"zeta_full: lags capped at T_run/{1 / FULL_LAG_FRACTION:.0f}; it misses "
+                            f"~{100 * miss:.0f}% of a chemical part with tau_int(N_D) = {tau_nd:.3g}")
+
     # --- errors of the Green-Kubo values
     if len(seg_parts) >= 2:
-        loo = [gk_set(gk - part, t1, t2, v, temp, FULL_LAG_FRACTION * t_gk, n_mol, nd, dh)[0]
-               for part in seg_parts]
+        loo = [gk_set(gk - part, t1, t2, v, temp, n_mol, nd, dh)[0] for part in seg_parts]
         src = f"GK segments jackknife ({len(seg_parts)})"
         gk_se = {k: jackknife_se([r[k] for r in loo]) for k in gk_val}
         # per-segment estimates for tools/aggregate.py (pooling across replicas)
         res["segments"] = []
         for part in seg_parts:
-            sv = gk_coefficients(part, t1, t2, v, temp, FULL_LAG_FRACTION * t_gk)[0]
+            sv = gk_coefficients(part, t1, t2, v, temp)[0]
+            # zeta is pooled per replica (aggregate.py): a segment's own
+            # mean would bias its trace correlation by -2 tau_P var / T_seg.
+            del sv["zeta_short_GK"]
             sv["weight"] = float(part.samples)
             res["segments"].append(sv)
     else:
-        # No segments: take the relative error of the matching EH estimate.
-        src = src_eh if eh_loo else "none"
-        name_eh = {"zeta_short": "zeta", "zeta_full": "zeta", "lambda_EE": "lambda_eq",
+        # No segments: borrow the relative error of the matching EH estimate.
+        src = (f"borrowed: GK value x relative EH jackknife error ({n_blocks} blocks)"
+               if eh_loo else "none")
+        name_eh = {"zeta_short_GK": "zeta", "lambda_EE": "lambda_eq",
                    "h_ED_over_dH_half": "h_ED"}
         gk_se = {}
         for k, val in gk_val.items():
             e = name_eh.get(k, k)
-            rel = eh_se.get(e, float("nan")) / abs(eh[e]) if e in eh and eh[e] != 0 else float("nan")
+            rel = eh_se.get(e, float("nan")) / abs(eh[e]) if eh.get(e) else float("nan")
             gk_se[k] = abs(val) * rel
     for k, val in gk_val.items():
         res[k] = est(val, gk_se.get(k, float("nan")), src)
@@ -720,8 +785,12 @@ def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int, temp:
         src_v = "max tau_c of the window channels (no VACF channel)"
     res.update(self_diffusion(out, tau_v, t_gk))
     res["D_self_tau_source"] = src_v
-    if segs is None and skip > 0:
+    if skip > 0 and "D_self_MSD" in res:
+        # msd.json is cumulative from the start of the sampling, with or
+        # without correlator segments: --skip never applies to it.
         res["D_self_note"] = "MSD of the whole run (cumulative from the start of sampling)"
+        if segs is not None:
+            warnings.append("D_self: msd.json covers the whole run; --skip does not apply to it")
     return res
 
 
@@ -825,6 +894,19 @@ def analyse(out: Path, window: tuple[float, float] | None = None, dh: str | floa
     return res
 
 
+def jsonable(x):
+    """`x` with every non-finite float replaced by None (strict JSON)."""
+    if isinstance(x, dict):
+        return {k: jsonable(val) for k, val in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [jsonable(val) for val in x]
+    if isinstance(x, (float, np.floating)):
+        return float(x) if math.isfinite(x) else None
+    if isinstance(x, np.integer):
+        return int(x)
+    return x
+
+
 def fmt(x) -> str:
     if isinstance(x, dict) and "value" in x:
         txt = f"{x['value']:.5g} +- {x['se']:.2g}"
@@ -889,7 +971,7 @@ def main() -> None:
         results.append(r)
         report(r)
     if args.json:
-        args.json.write_text(json.dumps(results, indent=1))
+        args.json.write_text(json.dumps(jsonable(results), indent=1, allow_nan=False))
 
 
 if __name__ == "__main__":

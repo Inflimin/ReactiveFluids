@@ -14,13 +14,24 @@ Plain asserts; exits non-zero on the first failure.
 
 Recovery is checked within 2 SE or 3 % (the run is long, 5e5 time units,
 so that 3 % is about 2.5 SE: with some twenty checks at 2 SE alone a
-random realisation would often fail one). Over 14 seeds of a run half as
-long (not part of this script) the new estimators showed mean deviations
-below 0.5 % and a spread of deviation / SE of 0.85-1.23.
+random realisation would often fail one). That the new estimators are
+unbiased and their errors honest is checked over many seeds by
+
+    python3 -I tools/test_analyse.py --seeds 14
+
+(runs half as long, about 4 s each): per quantity the mean deviation
+must be within 3 standard errors of zero and the spread of deviation / SE
+between 0.6 and 1.6 (not asserted for zeta_short_GK, a cross-check whose
+segment jackknife error is not reliable: see analyse.gk_coefficients).
+
+The bulk viscosity is checked on a run whose pressure has a slow
+"chemical" part (tau 300, following N_D) on a mean 29 times its standard
+deviation, as at production sizes.
 """
 
 from __future__ import annotations
 
+import argparse
 import itertools
 import json
 import math
@@ -76,6 +87,9 @@ VAR_D = 50.0             # variance of each diagonal stress fluctuation
 P0 = 30.0                # mean of tr(PV)/3
 SEGMENTS = 10
 MAX_LAG = 2000           # correlator lags kept (samples): 500 time units
+TAU_CHEM, VAR_ND = 300.0, 9.0   # slow composition mode of the slow-pressure run
+ALPHA_P = math.sqrt(0.5 / VAR_ND)  # its pressure: alpha (N_D - <N_D>), variance 0.5
+P0_SLOW = 120.0          # mean of tr(PV)/3 there (29 x its standard deviation)
 
 
 def ou(n: int, tau: float, var: float, rng) -> np.ndarray:
@@ -96,15 +110,15 @@ def integral(tau: float, var: float) -> float:
     return H * var * (1 + phi) / (2 * (1 - phi))
 
 
-def lag_grid(p: int = 16, m: int = 2) -> np.ndarray:
-    """The multi-tau lag grid (samples) up to MAX_LAG."""
+def lag_grid(max_lag: int = MAX_LAG, p: int = 16, m: int = 2) -> np.ndarray:
+    """The multi-tau lag grid (samples) up to max_lag."""
     lags = list(range(p))
     level = 1
     while True:
         new = [k * m**level for k in range(p // m, p)]
-        if new[0] > MAX_LAG:
+        if new[0] > max_lag:
             break
-        lags += [x for x in new if x <= MAX_LAG]
+        lags += [x for x in new if x <= max_lag]
         level += 1
     return np.array(lags)
 
@@ -126,10 +140,14 @@ def segment_sums(x: np.ndarray, lags: np.ndarray, bounds: list[int]) -> np.ndarr
 
 
 def make_run(root: Path, potential: dict, segments: bool = True, ramp: bool = True,
-             seed: int = 7) -> tuple[Path, dict]:
-    """Write a synthetic NVE run; return its out dir and the exact values."""
+             seed: int = 7, n: int = N_SAMPLES, slow: bool = False) -> tuple[Path, dict]:
+    """Write a synthetic NVE run of n samples; return its out dir and the
+    exact values. With `slow`, N_D relaxes on TAU_CHEM, the pressure has a
+    part ALPHA_P (N_D - 100) (isotropic: no shear) on a mean P0_SLOW, and
+    the correlators reach lag T_run/10."""
     rng = np.random.default_rng(seed)
-    n = N_SAMPLES
+    p0 = P0_SLOW if slow else P0
+    max_lag = n // 10 if slow else MAX_LAG
     x1 = [ou(n, TAU1, VAR1, rng) for _ in range(3)]
     x2 = [ou(n, TAU2, VAR2, rng) for _ in range(3)]
     x3 = [ou(n, TAU1, VAR3, rng) for _ in range(3)]
@@ -141,14 +159,16 @@ def make_run(root: Path, potential: dict, segments: bool = True, ramp: bool = Tr
     dia = [ou(n, TAU_STRESS, VAR_D, rng) for _ in range(3)]            # P_aa - P0
     sym = [ou(n, TAU_STRESS, VAR_D / 2, rng) for _ in range(3)]        # xy, xz, yz
     anti = [ou(n, TAU_ANTI, 30.0, rng) for _ in range(3)]              # antisymmetric part
-    pv = {"xx": P0 + dia[0], "yy": P0 + dia[1], "zz": P0 + dia[2],
+    nd_fine = ou(n, TAU_CHEM, VAR_ND, rng) if slow else ou(n, 20.0, 9.0, rng)
+    p_chem = ALPHA_P * nd_fine if slow else 0.0
+    pv = {"xx": p0 + dia[0] + p_chem, "yy": p0 + dia[1] + p_chem, "zz": p0 + dia[2] + p_chem,
           "xy": sym[0] + anti[0], "yx": sym[0] - anti[0],
           "xz": sym[1] + anti[1], "zx": sym[1] - anti[1],
           "yz": sym[2] + anti[2], "zy": sym[2] - anti[2]}
     chan = {"Jx": jflux[0], "Jy": jflux[1], "Jz": jflux[2],
             "Pxy": sym[0], "Pxz": sym[1], "Pyz": sym[2],
             "Nxy": (dia[0] - dia[1]) / 2, "Nyz": (dia[1] - dia[2]) / 2, "Nzx": (dia[2] - dia[0]) / 2,
-            "Ptr": P0 + (dia[0] + dia[1] + dia[2]) / 3,
+            "Ptr": p0 + (dia[0] + dia[1] + dia[2]) / 3 + p_chem,
             "JDx": dflux[0], "JDy": dflux[1], "JDz": dflux[2],
             "JpJDx": jflux[0] + dflux[0], "JpJDy": jflux[1] + dflux[1], "JpJDz": jflux[2] + dflux[2],
             "Axy": anti[0], "Axz": anti[1], "Ayz": anti[2]}
@@ -163,13 +183,15 @@ def make_run(root: Path, potential: dict, segments: bool = True, ramp: bool = Tr
              "L_ED": C_D * i2 / VOLUME, "L_DD_geom": (C_D**2 * i2 + i3 + ig) / VOLUME,
              "eta": integral(TAU_STRESS, VAR_D / 2) / (VOLUME * T_TRUE),
              "zeta": integral(TAU_STRESS, VAR_D / 3) / (VOLUME * T_TRUE)}
+    exact["zeta_full"] = exact["zeta"] + (integral(TAU_CHEM, ALPHA_P**2 * VAR_ND) / (VOLUME * T_TRUE)
+                                          if slow else 0.0)
     exact["lambda_eq"] = exact["L_EE"] / T_TRUE**2
     exact["lambda_0"] = (exact["L_EE"] - exact["L_ED"] ** 2 / exact["L_DD"]) / T_TRUE**2
 
     out = root / "out"
     out.mkdir(parents=True)
     # correlators (direct products on the multi-tau grid), per segment
-    lags = lag_grid()
+    lags = lag_grid(max_lag)
     bounds = [round(j * n / SEGMENTS) for j in range(SEGMENTS + 1)]
     seg_sums = np.stack([segment_sums(chan[c], lags, bounds) for c in names], axis=2)
     seg_counts = np.array([[max(0, b - max(a, k)) for k in lags] for a, b in itertools.pairwise(bounds)],
@@ -212,7 +234,7 @@ def make_run(root: Path, potential: dict, segments: bool = True, ramp: bool = Tr
     # series every SERIES_EVERY samples
     sel = np.arange(SERIES_EVERY - 1, n, SERIES_EVERY)
     ts = t_all[sel]
-    nd = 100.0 + ou(n, 20.0, 9.0, rng)[sel]
+    nd = 100.0 + nd_fine[sel]
     if ramp:   # a composition transient in the first 10 % of the run
         nd = nd - np.where(ts < 0.1 * t_run, 40.0 * (1 - ts / (0.1 * t_run)), 0.0)
     ktr = 1.5 * (N_MOL - 1) * T_TRUE + rng.normal(0, 5.0, len(sel))
@@ -376,20 +398,39 @@ def test_synthetic(root: Path) -> dict:
     tau_s = A.decay_time(fine, spike)
     check(abs(tau_s / 8.0 - 1) < 0.05, f"tau_c of a collision spike + exp(-t/8) is {tau_s:.2f} (~8)")
     results = {}
-    for key in ("L_EE", "L_DD", "L_ED", "lambda_0", "lambda_eq", "eta", "zeta"):
-        for kind, e in (("GK", tr[key]), ("EH", tr.get(f"{key}_EH"))):
-            dev = e["value"] - exact[key]
-            ok = abs(dev) <= 2 * e["se"] or abs(dev) <= 0.03 * abs(exact[key])
-            print(f"      {kind} {key:10s} {e['value']:.5g} +- {e['se']:.2g} exact {exact[key]:.5g} "
-                  f"({dev / e['se']:+.2f} SE, {100 * rel(e['value'], exact[key]):+.2f}%)  [{e['src']}]")
-            check(ok, f"{kind} recovers {key} within 2 SE or 3%")
-            results[f"{kind}_{key}"] = e
+    for key, kind, e in recovered(tr):
+        dev = e["value"] - exact[key]
+        ok = abs(dev) <= 2 * e["se"] or abs(dev) <= 0.03 * abs(exact[key])
+        print(f"      {kind} {key:10s} {e['value']:.5g} +- {e['se']:.2g} exact {exact[key]:.5g} "
+              f"({dev / e['se']:+.2f} SE, {100 * rel(e['value'], exact[key]):+.2f}%)  [{e['src']}]")
+        check(ok, f"{kind} recovers {key} within 2 SE or 3%")
+        results[f"{kind}_{key}"] = e
     e = tr["L_DD_geom_EH"]
     check(abs(e["value"] - exact["L_DD_geom"]) <= max(2 * e["se"], 0.03 * exact["L_DD_geom"]),
           "EH recovers the geometric-flux L_DD")
     check(abs(tr["D_self_MSD"] / 0.5 - 1) < 0.02, f"D_self from the MSD ({tr['D_self_MSD']:.4f}, window "
           f"{tr['D_self_window']})")
-    check(tr["zeta_full"]["value"] == tr["zeta_full"]["value"], "zeta_full reported")
+    check("whole run" in tr.get("D_self_note", "") and any("msd.json" in w for w in r["warnings"]),
+          "D_self notes and warns that the MSD ignores --skip (segments present)")
+    e = tr["zeta_full"]
+    print(f"      zeta_full {e['value']:.5g} +- {e['se']:.2g} exact {exact['zeta_full']:.5g}, lags "
+          f"{tr['zeta_full_lags']}  [{e['src']}]")
+    check(abs(e["value"] - exact["zeta_full"]) <= 3 * e["se"], "zeta_full (no slow part) = zeta within 3 SE")
+    # strict JSON from the CLI
+    jpath = root / "r.json"
+    p = subprocess.run([sys.executable, "-I", str(HERE / "analyse.py"), str(out), "--skip", str(skip),
+                        "--json", str(jpath)], capture_output=True, text=True, check=False)
+
+    def no_constants(name: str):
+        raise ValueError(f"non-standard JSON constant {name}")
+
+    ok = p.returncode == 0
+    if ok:
+        try:
+            json.loads(jpath.read_text(), parse_constant=no_constants)
+        except ValueError:
+            ok = False
+    check(ok, "analyse.py --json writes strict JSON (no NaN tokens)")
 
     # --- the old estimators on the same data
     print("      old estimators (window mean over (5, 20), single-lag EH at 20, non-symmetric IP):")
@@ -413,16 +454,38 @@ def test_synthetic(root: Path) -> dict:
     return r
 
 
+def recovered(tr: dict) -> list[tuple[str, str, dict]]:
+    """(exact key, kind, estimate) of the quantities checked for recovery."""
+    out = []
+    for key in ("L_EE", "L_DD", "L_ED", "lambda_0", "lambda_eq", "eta"):
+        out += [(key, "GK", tr[key]), (key, "EH", tr[f"{key}_EH"])]
+    out += [("zeta", "GK", tr["zeta_short_GK"]), ("zeta", "EH", tr["zeta"])]
+    return out
+
+
+def old_zeta_full(out: Path, t_run: float, temp: float) -> float:
+    """The former zeta_full: the GK running integral of the raw trace
+    correlation minus the squared global mean, up to the last lag <= T/10."""
+    gk = A.load_correlators(out)
+    lags, c, mean = gk.correlation()
+    run = A.running_integral(lags, c["Ptr"] - mean["Ptr"] ** 2) / (VOLUME * temp)
+    return float(run[np.searchsorted(lags, 0.1 * t_run, side="right") - 1])
+
+
 def test_no_segments(root: Path) -> None:
-    print("same run without correlators_segments (errors from EH blocks)")
+    print("run without correlators_segments (errors from EH blocks), slow chemical pressure, "
+          f"<PV> {P0_SLOW:g}")
+    t0 = time.time()
     rows = family_rows()
     out, exact = make_run(root / "B_emd" / "B7_r1", {"name": "B7", "params": rows["B7"]["params"]},
-                          segments=False, ramp=False, seed=11)
+                          segments=False, ramp=False, seed=11, slow=True)
+    print(f"      built in {time.time() - t0:.1f} s")
     r = A.analyse(out, skip=1000.0)
     tr = r["transport"]
     check(tr["gk_source"].startswith("correlators.json"), "falls back to correlators.json")
     check(any("whole run" in w for w in r["warnings"]), "warns that GK includes the whole run")
-    check(tr["L_EE"]["src"].startswith("EH jackknife") and tr["L_EE"]["se"] > 0, "GK errors from EH blocks")
+    check(tr["L_EE"]["src"].startswith("borrowed") and "EH jackknife" in tr["L_EE"]["src"]
+          and tr["L_EE"]["se"] > 0, f"GK errors borrowed from EH blocks, and labelled so ({tr['L_EE']['src']})")
     check(r["member"] == "B7" and r["dH"] == rows["B7"]["dH_vH_T1"], "--dH auto picks B7 in analyse")
     for key in ("L_EE", "L_DD", "L_ED", "lambda_0"):
         e = tr[key]
@@ -430,6 +493,18 @@ def test_no_segments(root: Path) -> None:
               f"({(e['value'] - exact[key]) / e['se']:+.2f} SE)  EH {tr[key + '_EH']['value']:.5g}")
         check(abs(e["value"] - exact[key]) <= max(2 * e["se"], 0.03 * abs(exact[key])),
               f"GK {key} within 2 SE or 3% ({100 * rel(e['value'], exact[key]):+.2f}%)")
+    # bulk viscosity with a slow chemical part on a large mean pressure
+    zs, zf = tr["zeta"], tr["zeta_full"]
+    t_run = N_SAMPLES * H - 1000.0
+    old = old_zeta_full(out, N_SAMPLES * H, r["T_measured"]["value"])
+    print(f"      tau_int(N_D) {tr['tau_ND_bound']:.1f} (true {TAU_CHEM:g}), zeta_full lags {tr['zeta_full_lags']}")
+    print(f"      zeta_short {zs['value']:.5g} +- {zs['se']:.2g} (fast part {exact['zeta']:.5g})")
+    print(f"      zeta_full  {zf['value']:.5g} +- {zf['se']:.2g} exact {exact['zeta_full']:.5g} "
+          f"({(zf['value'] - exact['zeta_full']) / zf['se']:+.2f} SE)  [{zf['src']}]")
+    print(f"      old zeta_full (GK to T/10 = {0.1 * t_run:.0f}) {old:.5g}: {100 * rel(old, exact['zeta_full']):+.0f}%")
+    check(abs(zf["value"] - exact["zeta_full"]) <= 3 * zf["se"], "zeta_full recovers the chemical part within 3 SE")
+    check(zf["value"] - zs["value"] > 3 * math.hypot(zf["se"], zs["se"]), "zeta_full - zeta_short shows the chemical part")
+    check(abs(rel(old, exact["zeta_full"])) > 0.05, "the old GK zeta_full (to T/10, raw mean) is off by > 5%")
 
 
 def test_aggregate(root: Path, r: dict) -> None:
@@ -441,6 +516,7 @@ def test_aggregate(root: Path, r: dict) -> None:
     for seg in r2["transport"]["segments"]:
         seg["L_EE"] *= 1.2
         seg["L_DD"] *= 0.9
+    r2["transport"]["zeta"]["value"] *= 1.1
     f1, f2 = root / "a1.json", root / "a2.json"
     f1.write_text(json.dumps([r]))
     f2.write_text(json.dumps([r2]))
@@ -465,6 +541,9 @@ def test_aggregate(root: Path, r: dict) -> None:
           f"jackknife over replicas x segments ({agg['lambda_0']['src']})")
     check(abs(agg["K_bound"]["value"] - r["statics"]["K_bound"]["value"]) < 1e-12 * agg["K_bound"]["value"],
           "pooled K of identical statics equals the single-run K")
+    z = 0.5 * (r["transport"]["zeta"]["value"] + r2["transport"]["zeta"]["value"])
+    check(abs(agg["zeta"]["value"] / z - 1) < 1e-12 and "2 replicas" in agg["zeta"]["src"]
+          and "segments" not in agg["zeta"]["src"], f"zeta pooled per replica, not per segment ({agg['zeta']['src']})")
     # the CLI end to end
     outdir = root / "agg"
     p = subprocess.run([sys.executable, "-I", str(HERE / "aggregate.py"), str(f1), str(f2), "--outdir", str(outdir)],
@@ -473,8 +552,46 @@ def test_aggregate(root: Path, r: dict) -> None:
           "aggregate.py CLI writes one CSV and one JSON per group")
 
 
+def seed_study(root: Path, seeds: int) -> None:
+    """Bias and error honesty over many seeds (runs half as long)."""
+    print(f"seed study: {seeds} seeds, run time {N_SAMPLES * H / 2:g}, with segments")
+    rows = family_rows()
+    dev: dict[str, list[float]] = {}
+    z: dict[str, list[float]] = {}
+    for k in range(seeds):
+        t0 = time.time()
+        out, exact = make_run(root / "S" / f"B7_r{k}", {"name": "B7", "params": rows["B7"]["params"]},
+                              ramp=False, seed=100 + k, n=N_SAMPLES // 2)
+        tr = A.analyse(out)["transport"]
+        for key, kind, e in recovered(tr) + [("zeta_full", "EH", tr["zeta_full"])]:
+            name = f"{kind} {key}"
+            dev.setdefault(name, []).append(rel(e["value"], exact[key]))
+            z.setdefault(name, []).append((e["value"] - exact[key]) / e["se"])
+        for part in out.iterdir():
+            part.unlink()
+        print(f"      seed {k}: {time.time() - t0:.1f} s")
+    print(f"      {'quantity':16s} {'mean dev %':>11s} {'+- sem':>7s} {'mean z':>7s} {'sd z':>6s}")
+    for name in dev:
+        d, zz = np.array(dev[name]), np.array(z[name])
+        sem = d.std(ddof=1) / math.sqrt(len(d))
+        print(f"      {name:16s} {100 * d.mean():+11.3f} {100 * sem:7.3f} {zz.mean():+7.2f} {zz.std(ddof=1):6.2f}")
+        check(abs(d.mean()) <= 3 * sem, f"{name}: mean deviation within 3 sem of 0")
+        if name == "GK zeta":   # zeta_short_GK is a cross-check only (raw-mean trace correlation)
+            continue
+        check(0.6 <= zz.std(ddof=1) <= 1.6, f"{name}: spread of deviation/SE {zz.std(ddof=1):.2f} in [0.6, 1.6]")
+
+
 def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--seeds", type=int, default=0,
+                    help="run only the seed study (bias and error honesty) with this many seeds")
+    args = ap.parse_args()
     t0 = time.time()
+    if args.seeds:
+        with tempfile.TemporaryDirectory() as tmp:
+            seed_study(Path(tmp), args.seeds)
+        print(f"{CHECKS} checks passed in {time.time() - t0:.0f} s")
+        return
     test_identities()
     test_tau_corrected_se()
     test_dh_auto()

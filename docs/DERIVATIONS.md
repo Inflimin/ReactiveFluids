@@ -170,7 +170,7 @@ input temperature (in NVE each dimer formed releases about `|Delta U| ~ 9.7`).
   `[G(t2) - G(t1)] / [2 (t2 - t1)]`, free of the `-tau/t` bias of
   `G(t)/(2t)` at a single lag. `eta` uses the symmetric off-diagonal
   integrals `(I_ab + I_ba)/2` and the normal differences `(I_aa - I_bb)/2`
-  (the GK channels), `zeta` the trace with the mean pressure drift removed,
+  (the GK channels), `zeta` the trace about its mean (see bulk viscosity),
   `L_ED` the cross product `<dI_J . dI_JD>`; the same with the geometric
   dimer flux (`IJG`, `r < 0.8`) gives `lambda_0_geom`, `lambda_R_geom`.
 * **Errors.** Statics: `max(SE of 20 blocks, sqrt(2 tau_int var / T_run))`,
@@ -181,22 +181,48 @@ input temperature (in NVE each dimer formed releases about `|Delta U| ~ 9.7`).
   error of `<N_D>`. A warning flags first- and last-quarter means of
   `N_D(bound)` differing by more than 3 SE (SE from the second half).
   Transport: jackknife over the correlator segments when they exist, else
-  over 10 time blocks of the EH origins (the GK value then takes the
-  relative EH error); every error carries its source.
-* **Bulk viscosity.** `zeta_short` integrates the `tr(PV)/3` correlation
-  up to `t2`, `zeta_full` up to the last lag `<= T_run/10`. In a reacting
-  mixture the pressure relaxes partly through the composition, on
-  `tau_chem ~ tau_int(N_D)` (printed with them); this chemical bulk
-  viscosity is in `zeta_full` but not in `zeta_short`, and it is only
-  resolved when `T_run >> 10 tau_chem`.
+  over 10 time blocks of the EH origins (the GK value then borrows the
+  relative EH error, and its label says so); every error carries its
+  source.
+* **Bulk viscosity.** rfmd correlates the raw `PV = tr(PV)/3`, whose mean
+  is ~8 times its standard deviation (pilot B7, `rho = 0.03`).
+  Subtracting the squared sample
+  mean from that correlation biases `C(t)` by `-Var(<PV>) = -2 tau_P var /
+  T_run` at every lag, and the products at lag `t` average over origins
+  whose mean differs from the global one by `O(sqrt(tau_P var t)/T_run)`,
+  an error multiplied by `2 <PV>`. Integrated to `T_run/10` this is
+  noise many times the value (`tools/test_analyse.py`: +19000 % for a
+  mean of 29 standard deviations). Both `zeta`s therefore come from
+  Einstein-Helfand on the trace: `dI - <PV> l` removes the mean exactly,
+  and `G(l)` is divided by `1 - l/T`, because the increments of a
+  diffusing integral about its sample mean have `<[dI - <PV> l]^2> = 2 D
+  l (1 - l/T)` (a Brownian bridge; the residual bias is `O(tau/T)`).
+  `zeta_short` (alias `zeta`) is the slope over the main window `[t1,
+  t2]`. In a reacting mixture the pressure also relaxes through the
+  composition, on `tau_chem ~ tau_int(N_D)` (printed); `zeta_full` is the
+  slope over `l1 = max(t2, 3 tau_int(N_D))`, `l2 = 3 l1`, which misses
+  `(e^-3 - e^-9)/6 = 0.8 %` of an exponential chemical part. When `l2`
+  would exceed `T_run/10` it is capped there (`l1 = l2/3`), and the
+  missed fraction (assuming an exponential) is reported and warned about
+  above 5 %. The chemical part is `zeta_full - zeta_short`; with
+  `tau_chem ~ 370` and `T_run = 2e4` a single run resolves it only
+  coarsely (`tools/test_analyse.py`: SE 11 % of `zeta_full` at `T_run =
+  5e5`, `tau_chem = 300`; the error scales as `T_run^-1/2`), so it is a
+  replica-pooled quantity. The GK value
+  `zeta_short_GK` is kept as a cross-check only.
 * **Self-diffusion** from the MSD slope over `[5 tau, min(50 tau,
-  T_run/10)]`, past the ballistic regime.
+  T_run/10)]`, past the ballistic regime. `msd.json` is cumulative from
+  the start of the sampling, so `--skip` never applies to it (noted in
+  the output, and warned about when segments make GK follow `--skip`).
 * **Delta H** (`--dH auto`): `dH_vH_T1` of the family row whose `eps_b`
   and `u_h` equal the run's potential (B6.5: -9.663 ... B20: -9.867; a
   fixed -9.68 would make `lambda_R(BB)` of B20 4 % low).
-* **Pooling** (`tools/aggregate.py`): `L_EE`, `L_ED`, `L_DD`, `eta`,
-  `zeta` are averaged over replicas (and segments) first, the ratios
-  formed from the averages, errors by jackknife over the units.
+* **Pooling** (`tools/aggregate.py`): `L_EE`, `L_ED`, `L_DD`, `eta` are
+  averaged over replicas (and segments) first, the ratios formed from the
+  averages, errors by jackknife over the units. `zeta` and `zeta_full` are
+  averaged over replicas only (per-replica EH values): a segment's own
+  mean would bias the trace by `-2 tau_P var / T_seg`, K times the
+  whole-run bias.
 
 Conductivities. In the energy representation the fluxes `J` and `J_D` are
 driven by `grad(1/T)` and by `-grad[(mu_D/2 - mu_M)/T]` (chemical potentials per
