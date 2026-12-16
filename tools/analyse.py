@@ -120,6 +120,8 @@ def kinetics(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int) -> dic
     lifetimes = []
     with path.open() as f:
         for row in csv.DictReader(f):
+            if row.get("lifetime") in (None, ""):   # a line still being written
+                continue
             kind = int(float(row["kind"]))
             if kind > 0:
                 assoc += 1
