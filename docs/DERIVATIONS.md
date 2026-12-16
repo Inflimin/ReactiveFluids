@@ -149,6 +149,90 @@ L_XY  = 1 / (3V)  int <X(0) . Y(t)> dt,          X, Y in {J, J_D}
 total momentum the monomer flux is `-J_D`. Einstein-Helfand forms use the time
 integrals of the same fluxes stored in `series.bin`.
 
+### Estimators (`tools/analyse.py`)
+
+All averages run over the analysed interval `t >= skip` (`--skip`, on the
+output clock, which starts at 0 when the sampling starts). The Green-Kubo
+correlators are cumulative from the start of the sampling: with
+`correlators_segments.*` the analysed correlator is the last snapshot minus
+the first snapshot at or after `skip`; without them GK and the MSD include
+the whole run and a warning says so. `T` in every formula is the measured
+kinetic temperature of the interval, `2 (K_tr + K_rot) / (5N - 3)`, not the
+input temperature (in NVE each dimer formed releases about `|Delta U| ~ 9.7`).
+
+* **Plateau window.** For each of the correlations of `J`, `J_D` and the
+  shear stress the decay time is the integral-weighted time
+  `tau_c = int t C dt / int C dt`, read at the first lag `t >= 1` with
+  `t >= 5 tau_c(t)`. For `C ~ exp(-t/tau)` it equals `int C/C(0) = tau`;
+  unlike `int C/C(0)` it is not fooled by the collisional part of the
+  heat-flux and stress correlations, which falls to ~20 % of `C(0)` within
+  0.01 and carries little of the integral. With `tau = max tau_c`, the
+  window is `t1 = 5 tau`, `t2 = 3 t1`, and the plateau is the time average
+  of the running integral over `[t1, t2]`. For an exponential the
+  truncation bias is `-(e^-5 - e^-15)/10 = -0.07 %`; the former fixed
+  window `(5, 20)` averaged over the grid points (including the rise) is
+  ~30 % low for `tau = 6-10` (measured in `tools/test_analyse.py`).
+  `--window T1 T2` overrides.
+* **Einstein-Helfand.** With `dI(l) = I(t + l) - I(t)` over all origins
+  `t`, `G(l) = <dA(l) . dB(l)>/components` grows as
+  `2 L_AB (l - tau_AB) + ...`; the estimate is half the slope
+  `[G(t2) - G(t1)] / [2 (t2 - t1)]`, free of the `-tau/t` bias of
+  `G(t)/(2t)` at a single lag. `eta` uses the symmetric off-diagonal
+  integrals `(I_ab + I_ba)/2` and the normal differences `(I_aa - I_bb)/2`
+  (the GK channels), `zeta` the trace about its mean (see bulk viscosity),
+  `L_ED` the cross product `<dI_J . dI_JD>`; the same with the geometric
+  dimer flux (`IJG`, `r < 0.8`) gives `lambda_0_geom`, `lambda_R_geom`.
+* **Errors.** Statics: `max(SE of 20 blocks, sqrt(2 tau_int var / T_run))`,
+  where `tau_int` (Sokal window) is corrected self-consistently for the
+  bias of the autocovariance about the sample mean (`rho -> (rho + b)/(1 +
+  b)`, `b = 2 tau_int/n`); values with `tau_int > T_run/40` are flagged.
+  `K` takes the larger of the block error of the ratio and the propagated
+  error of `<N_D>`. A warning flags first- and last-quarter means of
+  `N_D(bound)` differing by more than 3 SE (SE from the second half).
+  Transport: jackknife over the correlator segments when they exist, else
+  over 10 time blocks of the EH origins (the GK value then borrows the
+  relative EH error, and its label says so); every error carries its
+  source.
+* **Bulk viscosity.** rfmd correlates the raw `PV = tr(PV)/3`, whose mean
+  is ~8 times its standard deviation (pilot B7, `rho = 0.03`).
+  Subtracting the squared sample
+  mean from that correlation biases `C(t)` by `-Var(<PV>) = -2 tau_P var /
+  T_run` at every lag, and the products at lag `t` average over origins
+  whose mean differs from the global one by `O(sqrt(tau_P var t)/T_run)`,
+  an error multiplied by `2 <PV>`. Integrated to `T_run/10` this is
+  noise many times the value (`tools/test_analyse.py`: +19000 % for a
+  mean of 29 standard deviations). Both `zeta`s therefore come from
+  Einstein-Helfand on the trace: `dI - <PV> l` removes the mean exactly,
+  and `G(l)` is divided by `1 - l/T`, because the increments of a
+  diffusing integral about its sample mean have `<[dI - <PV> l]^2> = 2 D
+  l (1 - l/T)` (a Brownian bridge; the residual bias is `O(tau/T)`).
+  `zeta_short` (alias `zeta`) is the slope over the main window `[t1,
+  t2]`. In a reacting mixture the pressure also relaxes through the
+  composition, on `tau_chem ~ tau_int(N_D)` (printed); `zeta_full` is the
+  slope over `l1 = max(t2, 3 tau_int(N_D))`, `l2 = 3 l1`, which misses
+  `(e^-3 - e^-9)/6 = 0.8 %` of an exponential chemical part. When `l2`
+  would exceed `T_run/10` it is capped there (`l1 = l2/3`), and the
+  missed fraction (assuming an exponential) is reported and warned about
+  above 5 %. The chemical part is `zeta_full - zeta_short`; with
+  `tau_chem ~ 370` and `T_run = 2e4` a single run resolves it only
+  coarsely (`tools/test_analyse.py`: SE 11 % of `zeta_full` at `T_run =
+  5e5`, `tau_chem = 300`; the error scales as `T_run^-1/2`), so it is a
+  replica-pooled quantity. The GK value
+  `zeta_short_GK` is kept as a cross-check only.
+* **Self-diffusion** from the MSD slope over `[5 tau, min(50 tau,
+  T_run/10)]`, past the ballistic regime. `msd.json` is cumulative from
+  the start of the sampling, so `--skip` never applies to it (noted in
+  the output, and warned about when segments make GK follow `--skip`).
+* **Delta H** (`--dH auto`): `dH_vH_T1` of the family row whose `eps_b`
+  and `u_h` equal the run's potential (B6.5: -9.663 ... B20: -9.867; a
+  fixed -9.68 would make `lambda_R(BB)` of B20 4 % low).
+* **Pooling** (`tools/aggregate.py`): `L_EE`, `L_ED`, `L_DD`, `eta` are
+  averaged over replicas (and segments) first, the ratios formed from the
+  averages, errors by jackknife over the units. `zeta` and `zeta_full` are
+  averaged over replicas only (per-replica EH values): a segment's own
+  mean would bias the trace by `-2 tau_P var / T_seg`, K times the
+  whole-run bias.
+
 Conductivities. In the energy representation the fluxes `J` and `J_D` are
 driven by `grad(1/T)` and by `-grad[(mu_D/2 - mu_M)/T]` (chemical potentials per
 molecule, `mu_D` per dimer). Hence
