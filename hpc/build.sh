@@ -29,11 +29,11 @@ fi
 cpu=${RF_CPU:-x86-64-v3}
 target=${RF_TARGET_DIR:-target/$cpu}
 export RUSTFLAGS="-C target-cpu=$cpu"
+git_rev=$(git describe --always --dirty --abbrev=12)   # the tree that was checked above
 cargo build --release --bin rfmd --target-dir "$target"
 mkdir -p hpc/bin
 cp "$target/release/rfmd" "hpc/bin/rfmd-$cpu"
 ln -sf "rfmd-$cpu" hpc/bin/rfmd
-git_rev=$(git describe --always --dirty --abbrev=12)
 sha=$(sha256sum "hpc/bin/rfmd-$cpu" | cut -c1-64)
 cat >"hpc/bin/rfmd-$cpu.provenance.json" <<EOF
 {
