@@ -1,41 +1,276 @@
 {
  "family": "data/family_geometry.json",
  "base": {
-  "Integrator": "Rattle", "N": 1024, "Density": 0.03, "Temperature": 1.0, "Dimers": "auto", "Dt": 2.5e-4,
-  "Preparation": {"LangevinTime": 200.0, "Dt": 1.25e-4},
-  "Production": {"Time": 20000.0, "Ensemble": "Nve"}
+  "Integrator": "Rattle",
+  "N": 1024,
+  "Density": 0.02,
+  "Temperature": 1.0,
+  "Dimers": "auto",
+  "Dt": 0.00025,
+  "Preparation": {
+   "LangevinTime": 200.0,
+   "Dt": 0.000125
+  },
+  "Production": {
+   "Time": 20000.0,
+   "Ensemble": "Nve"
+  }
  },
  "groups": [
-  {"name": "A_thermo", "members": ["B6.5", "B7", "B8", "B9", "B10"], "replicas": 4,
-   "grid": {"Temperature": [0.9, 0.95, 1.0, 1.05, 1.1]},
-   "set": {"Production": {"Time": 10000.0, "Ensemble": {"Csvr": 1.0}}}},
-
-  {"name": "B_emd", "members": ["B7", "B8", "B9", "B10", "B20"], "replicas": 8},
-  {"name": "B_emd_density", "members": ["B7", "B20"], "replicas": 6, "grid": {"Density": [0.01, 0.02]}},
-  {"name": "B_emd_size", "members": ["B7", "B20"], "replicas": 2,
-   "set": {"N": 4096, "Production": {"Time": 10000.0}}},
-
-  {"name": "C_hex120", "members": ["B7", "B10", "B20"], "replicas": 2,
-   "set": {"N": 518, "BoxShape": [1, 1, 10],
-           "Hex": {"Slabs": 20, "Flux": 0.00125, "Bins": 80, "ProfileStride": 0.1, "BlockTime": 200.0}}},
-  {"name": "C_hex240", "members": ["B7", "B10", "B20"], "replicas": 2,
-   "set": {"N": 1037, "BoxShape": [1, 1, 20],
-           "Hex": {"Slabs": 20, "Flux": 0.000625, "Bins": 80, "ProfileStride": 0.1, "BlockTime": 200.0}}},
-  {"name": "C_hex480", "members": ["B7", "B10", "B20"], "replicas": 2,
-   "set": {"N": 2074, "BoxShape": [1, 1, 40],
-           "Hex": {"Slabs": 20, "Flux": 0.0003125, "Bins": 160, "ProfileStride": 0.1, "BlockTime": 200.0}}},
-  {"name": "C_hex960", "members": ["B7", "B10", "B20"], "replicas": 2,
-   "set": {"N": 4147, "BoxShape": [1, 1, 80],
-           "Hex": {"Slabs": 20, "Flux": 0.00015625, "Bins": 320, "ProfileStride": 0.1, "BlockTime": 200.0}}},
-  {"name": "C_hex240_flux2", "members": ["B7", "B20"], "replicas": 1,
-   "set": {"N": 1037, "BoxShape": [1, 1, 20],
-           "Hex": {"Slabs": 20, "Flux": 0.00125, "Bins": 80, "ProfileStride": 0.1, "BlockTime": 200.0}}},
-
-  {"name": "V_rotor", "members": ["B7"], "replicas": 16,
-   "set": {"Integrator": "Rotor", "N": 256, "Production": {"Time": 10000.0, "Ensemble": {"Csvr": 1.0}}}},
-  {"name": "V_rattle", "members": ["B7"], "replicas": 16,
-   "set": {"N": 256, "Production": {"Time": 10000.0, "Ensemble": {"Csvr": 1.0}}}},
-  {"name": "V_dt", "members": ["B7"], "replicas": 4,
-   "set": {"Dt": 1.25e-4, "Production": {"Time": 20000.0}}}
+  {
+   "name": "A_thermo",
+   "members": [
+    "B6.5",
+    "B7",
+    "B8",
+    "B9",
+    "B10"
+   ],
+   "replicas": 4,
+   "grid": {
+    "Temperature": [
+     0.9,
+     0.95,
+     1.0,
+     1.05,
+     1.1
+    ]
+   },
+   "set": {
+    "Production": {
+     "Time": 10000.0,
+     "Ensemble": {
+      "Csvr": 1.0
+     }
+    }
+   }
+  },
+  {
+   "name": "B_emd",
+   "members": [
+    "B7",
+    "B8",
+    "B9",
+    "B10",
+    "B20"
+   ],
+   "replicas": 8
+  },
+  {
+   "name": "B_emd_density",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 6,
+   "grid": {
+    "Density": [
+     0.01,
+     0.03
+    ]
+   }
+  },
+  {
+   "name": "B_emd_size",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 2,
+   "set": {
+    "N": 4096,
+    "Production": {
+     "Time": 10000.0
+    }
+   }
+  },
+  {
+   "name": "C_hex120",
+   "members": [
+    "B7",
+    "B10",
+    "B20"
+   ],
+   "replicas": 2,
+   "set": {
+    "N": 346,
+    "BoxShape": [
+     1,
+     1,
+     10
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.001,
+     "Bins": 80,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "C_hex240",
+   "members": [
+    "B7",
+    "B10",
+    "B20"
+   ],
+   "replicas": 2,
+   "set": {
+    "N": 691,
+    "BoxShape": [
+     1,
+     1,
+     20
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.0005,
+     "Bins": 80,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "C_hex480",
+   "members": [
+    "B7",
+    "B10",
+    "B20"
+   ],
+   "replicas": 2,
+   "set": {
+    "N": 1382,
+    "BoxShape": [
+     1,
+     1,
+     40
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.00025,
+     "Bins": 160,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "C_hex960",
+   "members": [
+    "B7",
+    "B10",
+    "B20"
+   ],
+   "replicas": 2,
+   "set": {
+    "N": 2765,
+    "BoxShape": [
+     1,
+     1,
+     80
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.000125,
+     "Bins": 320,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "C_hex1920",
+   "members": [
+    "B7",
+    "B10"
+   ],
+   "replicas": 1,
+   "set": {
+    "N": 5530,
+    "BoxShape": [
+     1,
+     1,
+     160
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 6.25e-05,
+     "Bins": 640,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "C_hex240_flux2",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 1,
+   "set": {
+    "N": 691,
+    "BoxShape": [
+     1,
+     1,
+     20
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.001,
+     "Bins": 80,
+     "ProfileStride": 0.1,
+     "BlockTime": 200.0
+    }
+   }
+  },
+  {
+   "name": "V_rotor",
+   "members": [
+    "B7"
+   ],
+   "replicas": 16,
+   "set": {
+    "Integrator": "Rotor",
+    "N": 256,
+    "Production": {
+     "Time": 10000.0,
+     "Ensemble": {
+      "Csvr": 1.0
+     }
+    }
+   }
+  },
+  {
+   "name": "V_rattle",
+   "members": [
+    "B7"
+   ],
+   "replicas": 16,
+   "set": {
+    "N": 256,
+    "Production": {
+     "Time": 10000.0,
+     "Ensemble": {
+      "Csvr": 1.0
+     }
+    }
+   }
+  },
+  {
+   "name": "V_dt",
+   "members": [
+    "B7"
+   ],
+   "replicas": 4,
+   "set": {
+    "Dt": 0.000125,
+    "Production": {
+     "Time": 20000.0
+    }
+   }
+  }
  ]
 }

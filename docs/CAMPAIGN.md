@@ -64,15 +64,15 @@ python3 tools/hex.py RUN/out --skip 4000
 
 ## Campaign `christmas2026`
 
-State point `T = 1`, `rho = 0.03` (homogeneous vapour; see the density screen in
-`docs/PILOT_RESULTS.md`), RATTLE dumbbells, `dt = 2.5e-4`.
+State point `T = 1`, `rho = 0.02` (homogeneous vapour; at `rho = 0.03` large systems
+show slowly relaxing clusters, see the density screen in `docs/PILOT_RESULTS.md`), RATTLE dumbbells, `dt = 2.5e-4`.
 
 | group | purpose |
 |---|---|
 | `A_thermo` | `K(T)`, van 't Hoff `Delta H` at finite density, rate constants `k_a`, `k_d` and their activation energies, five reactive members, five temperatures (CSVR) |
 | `B_emd` | Green-Kubo transport: shear and bulk viscosity, `lambda_0` (frozen), `lambda_eq`, `lambda_R`, `D_12`, Butler-Brokaw comparison, five members including the frozen control B20 (NVE) |
-| `B_emd_density` | density dependence of the above (ideal-gas assumption of Butler-Brokaw) |
+| `B_emd_density` | density dependence of the above at `rho = 0.01` and `0.03` (ideal-gas assumption of Butler-Brokaw) |
 | `B_emd_size` | finite-size check, `N = 4096` |
-| `C_hex*` | HEX NEMD at box lengths 120-960: the crossover from frozen to equilibrium conductivity as the box length passes the reaction penetration length `sqrt(D_12 tau_chem)` |
+| `C_hex*` | HEX NEMD at box lengths 120-1920 (`N = 2.88 Lz`, flux `0.1/Lz`): the crossover from frozen to equilibrium conductivity as the box length passes the reaction penetration length `sqrt(D_12 tau_chem)` |
 | `C_hex240_flux2` | linear response: double flux |
 | `V_*` | validation: rotor vs RATTLE sampling (16 + 16 replicas), timestep `1.25e-4` |
