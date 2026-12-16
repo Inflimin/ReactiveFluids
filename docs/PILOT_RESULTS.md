@@ -27,7 +27,7 @@ its initial value.
 | RATTLE | `2.5e-4` | 2000 tau | `6.8e-4` | `6e-5` |
 | RATTLE | `1.25e-4` | 200 tau | `2.4e-5` | |
 | rotor | `1.25e-4` | 200 tau | `8e-5` | |
-| rotor | `2.5e-4` | 200 tau | `3.4e-3` | `-1.6e-3` |
+| rotor | `2.5e-4` | 2000 tau | `3.4e-3` | `-1.6e-3` |
 | either | `1e-3` | | unstable | |
 
 *Provenance.* Output of `examples/dt_scan.rs` (`cargo run --release --example
@@ -40,10 +40,9 @@ default (`eps_b = 9.2444`, `u_h = -0.0900`), not the family row B7
 seed 11. Rows 1, 3, 6 from `rattle.txt` (200 tau = 800000 / 1600000 steps),
 row 2 from `long_rattle_2.5e-4.txt` (8000000 steps), row 4 from `rotor_b.txt`,
 row 6 also from `rotor_a.txt`. Row 5 (rotor, `2.5e-4`): the values
-`3.4e-3` and `-1.6e-3` are those of `long_rotor_2.5e-4.txt`, a **2000 tau**
+`3.4e-3` and `-1.6e-3` are those of `long_rotor_2.5e-4.txt`, a 2000 tau
 run (8000000 steps); the 200 tau run in `rotor_a.txt` gives `rms dE` `4.3e-4`
-and drift `-4.5e-3`. The run length in that row is therefore probably wrong
-(not changed here).
+and drift `-4.5e-3`. (The row first said 200 tau; corrected.)
 
 The fluctuation is set by the steep angular wall at the patch edge (`theta_max`
 with width `Delta theta = 3 degrees`). Both models have the same mass
@@ -75,7 +74,7 @@ the pair integral is `-8.6784` with variance `0.666`.
 
 | run | `<u_pair>` |
 |---|---|
-| rotor, 8 x 5000 tau, `dt = 1.25e-4` | `-8.6819 +- 0.0024` |
+| rotor, 8 x 5000 tau, `dt = 2.5e-4` | `-8.6819 +- 0.0024` |
 | RATTLE, 8 x 5000 tau, `dt = 2.5e-4` | `-8.6813 +- 0.0015` |
 | `dt` scan, 1500 tau each | `-8.683` to `-8.701` |
 
@@ -85,9 +84,7 @@ error over replicas. Rows 1-2: `runs/integ/{rotor,rattle}/B7_r0..r7`
 `c8b4884bb4f8-dirty`; B7 from `data/family_geometry.json`, N = 256,
 rho = 0.03, T = 1, CSVR tau = 1, 5000 tau, 50 tau Langevin at `dt = 1.25e-4`).
 The rotor runs of `runs/integ/rotor` have `Dt = 2.5e-4` in their
-`input.json`, not the `1.25e-4` written in row 1; the row's numbers
-(`-8.6819 +- 0.0024`) are those of these runs, so the `dt` in its label is
-probably wrong (not changed here). Row 3: `runs/dtbias/Rattle_{6.25e-5,
+`input.json` (the row first said `1.25e-4`; corrected). Row 3: `runs/dtbias/Rattle_{6.25e-5,
 1.25e-4,2.5e-4}` (git `c8b4884bb4f8-dirty`; `Params::default()` potential,
 N = 256, rho = 0.03, CSVR, 1500 tau) give -8.6893, -8.7007, -8.6833; the
 rotor runs of `runs/dtbias` (-8.664 to -8.692) are outside the quoted range,
@@ -110,9 +107,9 @@ replicas of 5000 tau under CSVR.
 | B10 | 18.19, 17.48, 16.09 | 17.25 | | |
 | B20 | 18.54, 18.29, 16.64 | 17.82 | | |
 
-*Provenance.* MC: Thijs Vlugt's Monte Carlo code, 27,000 cycles per seed as
-stated above; the code version, inputs and output files are not in this
-repository or under `runs/`: provenance unknown. MD: `nd_geom` of
+*Provenance.* MC: `reference/mc_runs/{n256,B10_n256,B20_n256}_s11..13`
+(inputs, code patches and per-cycle output; see its README), 27,000
+production cycles per seed, block means from `block_averages.txt`. MD: `nd_geom` of
 `summary.json` of `runs/integ/rattle/B7_r0..r7` and
 `runs/integ/rotor/B7_r0..r7` (see §1: git `c8b4884bb4f8-dirty`, inputs from
 `0d86f31`, B7 family row, N = 256, rho = 0.03, CSVR, 5000 tau, `Dt = 2.5e-4`
@@ -127,14 +124,18 @@ are the mean over the 8 replicas of `k_d` printed by
 * RATTLE agrees with MC. The rotor is lower by `1.9 +- 0.9` (2 sigma) and its
   dissociation rate is higher (`k_d = 1.77e-3` against `1.44e-3`). Both sample
   the same Boltzmann distribution in principle, so this is either a statistical
-  fluctuation or a rotor timestep effect. The `V_rotor` and `V_rattle` groups of
+  fluctuation or a rotor timestep effect. The rotor runs used `dt = 2.5e-4`,
+  where §1 shows the rotor's energy error is 5x RATTLE's and drifts, which
+  makes a timestep effect the more likely explanation. The `V_rotor` and `V_rattle` groups of
   the campaign (16 replicas each) decide it. Production uses RATTLE.
 
 At `rho = 0.02`, `N = 256`: MC seeds give 12.25 and 12.41 dimers (0.048 per
 molecule); MD with `N = 2048` gives 97.3 (0.0475 per molecule).
 
-*Provenance.* MC at rho = 0.02: provenance unknown (code version, cycles and
-inputs not recorded). MD: `runs/density/density/B7_Density0.02_r0`, see §3.
+At `rho = 0.02` the third MC seed gives 11.21; the three seeds average 11.95.
+
+*Provenance.* MC at rho = 0.02: `reference/mc_runs/n256r02_s31..33`, 36,000
+production cycles each. MD: `runs/density/density/B7_Density0.02_r0`, see §3.
 
 ## 3. Homogeneity: density screen
 
@@ -166,11 +167,11 @@ The dilute equilibrium constant is `K(T = 1) = 2.69`.
 
 At `rho = 0.03` the large system behaves differently from `N = 256`
 (`K = 2.34` against about 3.1), and two MC runs at `N = 2048` from different
-seeds disagree after 4000 cycles (116 and 135 dimers, energies per molecule
-`-0.76` and `-0.84`). (Provenance: the N = 256 value is not attributed to a
+seeds disagreed after 4000 cycles (116 and 135 dimers, energies per molecule
+`-0.76` and `-0.84`); after 47,600 cycles they give 134 and 142, and the
+means of eight consecutive parts of each run wander between 119 and 158. (Provenance: the N = 256 value is not attributed to a
 run; `runs/mdmc/n256_rattle_2.5e-4`, git `e93013284c21-dirty`, 10000 tau,
-gives `K_geom_ratio_of_means = 3.106`. The N = 2048 MC runs: provenance
-unknown.) Both point to slowly relaxing clusters near the
+gives `K_geom_ratio_of_means = 3.106`. The N = 2048 MC runs: `reference/mc_runs/n2048_s21`, `n2048_s22`.) Both point to slowly relaxing clusters near the
 vapour-liquid coexistence, which would make transport averages unreliable.
 
 **Decision:** the primary state point is `rho = 0.02`, `T = 1`. `rho = 0.01` and
@@ -191,12 +192,74 @@ it gives `h_ED / (Delta H / 2) = 1.05`, `lambda_R = 0.766`, Butler-Brokaw
 `0.689` and `lambda_0 = 0.562`, not the numbers above; the analysis version,
 window and run behind them are not recorded.
 
-## 5. Pending
+## 5. Reaction rates against barrier height
 
-Sections still to be filled from the running pilots:
+`N = 1024`, `rho = 0.03`, `T = 1`, CSVR (tau 1), RATTLE `dt = 2.5e-4`,
+5000 tau, one run per member. `k_d` is dissociations per bound dimer per unit
+time and `k_a` associations per pair of free molecules per unit volume per unit
+time (`tools/analyse.py`, kinetics section, Poisson errors).
 
-* Rate constants `k_d`, `k_a` and the chemical relaxation time for B6.5-B11
-  (`runs/pilot1/rates`).
-* Green-Kubo transport at `rho = 0.02` for B7 and B20 (`runs/pilot2/emd02`).
-* HEX conductivity at `Lz = 120` and `240` for B7 and B20 (`runs/pilot2/hex*`),
-  compared with `tools/brokaw.py`.
+| member | dimers | `K_geom` | `k_d` | `k_a` | dissociations |
+|---|---|---|---|---|---|
+| B6.5 | 69.1 | 3.00 | `2.57e-3` | `7.69e-3` | 887 |
+| B7 | 71.4 | 3.14 | `1.47e-3` | `4.70e-3` | 526 |
+| B8 | 61.4 | 2.58 | `6.38e-4` | `1.60e-3` | 196 |
+| B9 | 60.4 | 2.53 | `2.12e-4` | `5.36e-4` | 64 |
+| B10 | 66.5 | 2.86 | `6.9e-5 +- 1.5e-5` | `2.5e-4` | 21 |
+| B11 | 61.7 | 2.59 | `3.5e-5 +- 1.1e-5` | `7.2e-5` | 10 |
+
+A weighted fit of `ln k_d` against the barrier label gives a slope of
+`-0.98 +- 0.03` (weights: number of dissociations): the rate falls by a factor
+`e` per unit of barrier at `T = 1`, as for an activated process whose barrier is
+the label. Extrapolated, `k_d(B20) ~ 5e-9`: a B20 run of 20,000 tau with about
+60 dimers expects 0.006 dissociations, so B20 is chemically frozen on the time
+scale of the campaign, as intended for the frozen control.
+
+The equilibrium constants scatter between 2.5 and 3.1 with no trend in the
+barrier, beyond their block errors. At this density the dimer count of one
+run wanders by 10-20% between tenths of the run (e.g. B6.5: 59.5 to 78.9), the
+same slow cluster fluctuation that the MC shows at `N = 2048` (§3). This is a
+further reason for `rho = 0.02` as the primary state point; at `rho = 0.03` the
+statics need runs much longer than 5000 tau.
+
+*Provenance.* `runs/pilot1/rates/<member>_r0` (campaign `pilot1`, written by
+`hpc/make_campaign.py` at `266b38b`; binary `runs/rfmd_dtbias`, git `c8b4884bb4f8-dirty`), analysed at
+`e5e5929` with `python3 -I tools/analyse.py runs/pilot1/rates/<member>_r0/out`.
+The fit: `numpy` weighted least squares of `ln k_d` on the barrier label.
+
+## 6. HEX pilot at rho = 0.02
+
+Members B7 (reactive) and B20 (frozen), `Lz = 120` (`N = 346`, flux `1e-3`)
+and `Lz = 240` (`N = 691`, flux `5e-4`), 20 slabs, 6000 tau including the
+transient, one run each. `tools/hex.py` with its defaults (automatic skip,
+margin of one mean free path, 11.3 at this density).
+
+| run | `<T>` | `lambda_interior` | `lambda_e2e_slab` | `x_bound` cold / hot |
+|---|---|---|---|---|
+| B7, `Lz = 120` | 1.028 | `0.32 +- 0.03` | `0.33 +- 0.02` | 0.086 / 0.071 |
+| B20, `Lz = 120` | 1.012 | `0.45 +- 0.07` | `0.35 +- 0.02` | 0.091 / 0.074 |
+| B7, `Lz = 240` | 1.015 | `0.41 +- 0.07` | `0.44 +- 0.08` | 0.118 / 0.073 |
+| B20, `Lz = 240` | 1.004 | `0.59 +- 0.15` | `0.51 +- 0.09` | 0.090 / 0.085 |
+
+* The statistical errors of single 6000 tau runs are 10-25%, larger than the
+  reactive enhancement expected at these box lengths. The campaign has two
+  replicas of 20,000 tau per box (errors about 2x smaller); whether that
+  resolves `lambda_R` at `Lz <= 240` is the open question the pilot cannot
+  answer yet.
+* Only the reactive B7 at `Lz = 240` builds a significant composition gradient
+  (cold side richer in dimers, slope `3.1e-4 +- 0.95e-4` per sigma), the
+  signature of the reaction carrying heat. B20 shows none, as a frozen control
+  should.
+* The mean temperatures differ from 1 by up to 3%. In NVE the energy is fixed
+  at its value at the end of the Langevin preparation, whose kinetic part
+  fluctuates by `sqrt(2/(5N))` = 3.4% for `N = 346`. The analysis uses the
+  measured temperature.
+
+*Provenance.* `runs/pilot2/hex{120,240}/{B7,B20}_r0` (campaign `pilot2`, inputs
+written at `95472c2`, binary `runs/rfmd_dtbias`, git `c8b4884bb4f8-dirty`), analysed at `e5e5929` with
+`python3 -I tools/hex.py runs/pilot2/hex*/*/out`.
+
+## 7. Pending
+
+* Green-Kubo transport at `rho = 0.02` for B7 and B20 (`runs/pilot2/emd02`),
+  then the finite-rate prediction for the HEX boxes from `tools/brokaw.py`.

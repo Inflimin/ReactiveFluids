@@ -39,9 +39,8 @@ equilibrium constant is held fixed at `K(T = 1) = 2.691658`.
 
 ## Requirements
 
-* Rust: `hpc/build.sh` and `Cargo.toml` (`rust-version`) state Rust >= 1.87.
-  The code uses `if let ... && ...` chains, which became stable in Rust 1.88,
-  so 1.88 or newer is the safe choice. Tested here with rustc 1.97 only.
+* Rust >= 1.88 (`Cargo.toml`, `rust-version`): the code uses `if let ... && ...`
+  chains, stable since Rust 1.88. Tested here with rustc 1.97 only.
 * Python 3 with numpy, for the analysis tools in `tools/` and the campaign
   scripts in `hpc/`.
 

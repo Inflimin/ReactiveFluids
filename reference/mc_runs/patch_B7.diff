@@ -1,0 +1,95 @@
+Only in ../in/tar/PatchyMC/PatchyMC/Source: a.out
+diff -u ../in/tar/PatchyMC/PatchyMC/Source/commons.inc src/commons.inc
+--- ../in/tar/PatchyMC/PatchyMC/Source/commons.inc	2026-12-14 12:18:24.000000000 +0000
++++ src/commons.inc	2026-12-16 14:51:27.028343882 +0000
+@@ -1,6 +1,6 @@
+       Integer Maxpart
+ 
+-      Parameter (Maxpart = 256)
++      Parameter (Maxpart = 2048)
+ 
+       Integer Npart
+ 
+diff -u ../in/tar/PatchyMC/PatchyMC/Source/ran_uniform.f src/ran_uniform.f
+--- ../in/tar/PatchyMC/PatchyMC/Source/ran_uniform.f	2026-12-14 12:05:32.000000000 +0000
++++ src/ran_uniform.f	2026-12-16 14:51:27.040154223 +0000
+@@ -5,7 +5,8 @@
+ C     Mersene Twister Algorithm The Best Rng
+       
+       Double Precision Ran_Uniform,Genrand_Res53
+-      Integer Iff,T1
++      Integer Iff,T1,Slen
++      Character*32 Sbuf
+       Save Iff
+       Data Iff /0/
+ 
+@@ -16,6 +17,8 @@
+          
+          Call System_Clock(T1)
+          Call System_Clock(T1)
++         Call Get_Environment_Variable('MCSEED',Sbuf,Slen)
++         If(Slen.Gt.0) Read(Sbuf,*) T1
+          Call Init_Genrand(T1)
+ 
+          Write(6,*)
+diff -u ../in/tar/PatchyMC/PatchyMC/Source/sample.f src/sample.f
+--- ../in/tar/PatchyMC/PatchyMC/Source/sample.f	2026-12-14 12:05:32.000000000 +0000
++++ src/sample.f	2026-12-16 14:51:27.040270946 +0000
+@@ -6,16 +6,21 @@
+       Include 'commons.inc'
+ 
+       Integer I,Ic
+-      Double Precision Av1(3),Av2,Avmu1,Avmu2,Ran_Uniform,Xi,Yi
++      Double Precision Av1(3),Av2,Adim,Adim2,Bdim,Dx,Dy,Dz,R2,Ac,
++     &     Ndim,Avmu1,Avmu2,Ran_Uniform,Xi,Yi
+      $     ,Zi,Up,Myexp,Ox,Oy,Oz
+       
+-      Save Av1,Av2,Avmu1,Avmu2
++      Integer J
++      Save Av1,Av2,Avmu1,Avmu2,Adim,Adim2,Bdim
+ 
+       If(Ic.Eq.1) Then
+ 
+ C     Set Counters To Zero
+ 
+          Av2   = 0.0d0
++         Adim  = 0.0d0
++         Adim2 = 0.0d0
++         Bdim  = 0.0d0
+          Avmu1 = 0.0d0
+          Avmu2 = 0.0d0
+        
+@@ -35,6 +40,25 @@
+ 
+       Elseif(Ic.Eq.3) Then
+ 
++C     Count Pairs Closer Than 0.8 (Geometric Dimers)
++         Ndim = 0.0d0
++         Do I=1,Npart-1
++            Do J=I+1,Npart
++               Dx = Rx(I)-Rx(J)
++               Dy = Ry(I)-Ry(J)
++               Dz = Rz(I)-Rz(J)
++               Dx = Dx - Box*Dnint(Dx/Box)
++               Dy = Dy - Box*Dnint(Dy/Box)
++               Dz = Dz - Box*Dnint(Dz/Box)
++               R2 = Dx*Dx+Dy*Dy+Dz*Dz
++               If(R2.Lt.0.64d0) Ndim = Ndim + 1.0d0
++            Enddo
++         Enddo
++         Adim  = Adim + Ndim
++         Adim2 = Adim2 + Ndim*Ndim
++         Bdim  = Bdim + 1.0d0
++         Write(24,'(2e20.10)') Ndim, Etotal
++
+ C     Sample Chemical Potential Using Widom
+ 
+          Do I=1,100
+@@ -64,6 +88,7 @@
+          Write(6,*) '<Rho>                : ',Av1(2)/Av2
+          Write(6,*) '<N>                  : ',Av1(3)/Av2
+          Write(6,*) '<Mu> (Widom)         : ',-Dlog(Avmu1/Avmu2)/Beta
++         Write(6,*) '<Ndimer r<0.8>       : ',Adim/Max(1.0d0,Bdim)
+          Write(6,*)
+          Write(6,*)
+          

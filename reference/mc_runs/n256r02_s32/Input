@@ -1,0 +1,8 @@
+Ncycle   Ninit   Npart   Linit   Temp  Llj
+40000    4000    256     .true.   1.0   .false.
+Pdisp    Prot    Pswap   Pavb
+1        1       0       1
+Deltax   Deltar  Press/Fuga
+0.5      0.5       0.03
+Box
+23.3921

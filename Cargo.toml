@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Molecular dynamics of a reversibly dimerising patchy Lennard-Jones fluid (2A <=> A2)"
 license = "MIT"
-rust-version = "1.87"
+rust-version = "1.88"
 
 [dependencies]
 rand = "0.10.4"

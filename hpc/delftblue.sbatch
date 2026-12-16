@@ -35,7 +35,9 @@ MAX_RESUBMIT=${MAX_RESUBMIT:-12}
 RESUBMIT=${RESUBMIT:-0}
 k=$SLURM_ARRAY_TASK_ID
 if [ -d "$CAMPAIGN/elements" ]; then
-    list="$CAMPAIGN/elements/$k.txt"; first=0; count=$(grep -c . "$list")
+    list="$CAMPAIGN/elements/$k.txt"; first=0
+    [ -f "$list" ] || { echo "no element file $list (was the campaign repacked?)" >&2; exit 1; }
+    count=$(grep -c . "$list")
 else
     RUNS_PER_JOB=${RUNS_PER_JOB:-$SLURM_CPUS_PER_TASK}
     list="$CAMPAIGN/tasks.txt"; first=$(( k * RUNS_PER_JOB )); count=$RUNS_PER_JOB

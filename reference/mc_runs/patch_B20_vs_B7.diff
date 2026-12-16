@@ -1,0 +1,14 @@
+diff -u src/patchpotential.f src_B20/patchpotential.f
+--- src/patchpotential.f	2026-12-16 14:51:27.026367292 +0000
++++ src_B20/patchpotential.f	2026-12-16 15:37:01.136003579 +0000
+@@ -25,8 +25,8 @@
+       Double Precision Sig0, Eps0, Sigb, Epsb, Rh, Uh
+       Double Precision Tmax, Dth, Pi
+       Parameter (Sig0 = 1.0d0      , Eps0 = 1.0d0 )
+-      Parameter (Sigb = 0.534539d0 , Epsb = 9.2444d0)
+-      Parameter (Rh   = 0.85d0     , Uh   = -0.0900d0)
++      Parameter (Sigb = 0.534539d0 , Epsb = 9.35623207458585d0)
++      Parameter (Rh   = 0.85d0     , Uh   = 13.011872963622272d0)
+       Parameter (Tmax = 27.0d0     , Dth  = 3.0d0)
+       Parameter (Pi   = 3.14159265358979d0)
+ C

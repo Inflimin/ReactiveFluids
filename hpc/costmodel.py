@@ -24,9 +24,14 @@ HPC = Path(__file__).resolve().parent
 
 
 def run_hours(inp: dict, us: float) -> float:
-    """Predicted single-core wall time (h) of one rfmd input at `us` us/molecule-step."""
+    """Predicted single-core wall time (h) of one rfmd input at `us` us/molecule-step.
+
+    Counts the Langevin preparation, the unsampled equilibration and the production.
+    """
     prep = inp["Preparation"]
-    steps = prep["LangevinTime"] / prep.get("Dt", inp["Dt"]) + inp["Production"]["Time"] / inp["Dt"]
+    prod = inp["Production"]
+    steps = (prep["LangevinTime"] / prep.get("Dt", inp["Dt"])
+             + (prod.get("EquilibrationTime", 0.0) + prod["Time"]) / inp["Dt"])
     return inp["N"] * steps * us * 1e-6 / 3600
 
 

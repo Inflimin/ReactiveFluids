@@ -6,7 +6,7 @@
 #
 # x86-64-v3 runs on every DelftBlue compute node; on the DirectPatch engine it
 # was 15% faster than a native build there (directpatch PERFORMANCE_OPTIMIZATION.md).
-# Rust >= 1.87 is needed. Without a cluster module, install a user toolchain once:
+# Rust >= 1.88 is needed. Without a cluster module, install a user toolchain once:
 #   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal
 #
 # Provenance: the build refuses a working tree with uncommitted changes to

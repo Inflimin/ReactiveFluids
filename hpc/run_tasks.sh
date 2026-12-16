@@ -99,11 +99,12 @@ launcher() {
     cd "$d" || exit 1
     [ -f DONE ] && exit $ALREADY_DONE   # finished by another worker meanwhile
     rm -f FAILED
+    # Trap first, so a stop that arrives while the launch is recorded is not lost.
+    trap 'stopped=1; [ -n "$child" ] && kill -USR1 "$child" 2>/dev/null' USR1 TERM
     t=$(now)
     printf '{"event":"launch","id":"%s","time":"%s","host":"%s"%s,"rfmd":"%s","rfmd_sha256":"%s"}\n' \
         "$id" "$t" "$host" "$(slurm_fields)" "$bin" "$bin_sha" >>launches.jsonl
     echo "=== launch $t $host ===" >>stderr.log
-    trap 'stopped=1; [ -n "$child" ] && kill -USR1 "$child" 2>/dev/null' USR1 TERM
     "$bin" input.json >>stdout.log 2>>stderr.log &
     child=$!
     [ "$stopped" = 1 ] && kill -USR1 "$child" 2>/dev/null   # signal came before child=$!

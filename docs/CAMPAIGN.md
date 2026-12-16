@@ -65,11 +65,12 @@ python3 -I hpc/cost.py $HOME/scratch/xmas
 wall time stays below the `--time` limit minus 20% (`--margin`); `--elements
 E` overrides. `cost.py` prints the work, the core-hours Slurm charges
 (C x the wall time of each element) and the predicted wall time per element.
-At the default 0.09 us per molecule-step `christmas2026` is 371 core-h of
-work; packed onto 2 elements of 16 cores it is charged 373 core-h (11.6-11.8 h
-per element), against 645 core-h for the old layout of 15 consecutive blocks
-of 16 runs. More elements finish sooner but cost more, because one core of
-some element still holds the longest run (`C_hex1920`, 11.3 h).
+At the default 0.09 us per molecule-step `christmas2026` is 378 core-h of
+work (256 runs, preparation, equilibration and production counted); packed
+onto 2 elements of 16 cores it is charged 380 core-h (11.8-11.9 h per
+element), against 624 core-h for 16 consecutive blocks of 16 runs. More
+elements finish sooner but cost more, because one core of some element still
+holds the longest run (a `C_hex960` run, 10.9 h).
 
 Measure the speed on the cluster before submitting everything: submit only
 element 0 as a pilot, wait for the first checkpoint (30 min), read
@@ -84,7 +85,7 @@ hpc/submit.sh $HOME/scratch/xmas 16 --array=0 --account=research-FACULTY-DEPARTM
 ```
 
 ```bash
-hpc/submit.sh $HOME/scratch/xmas 16 --array=1-LAST
+hpc/submit.sh $HOME/scratch/xmas 16 --array=1-$(( $(ls $HOME/scratch/xmas/elements/*.txt | wc -l) - 1 ))
 ```
 
 `submit.sh CAMPAIGN [CORES] [sbatch options]` packs the campaign if
@@ -286,10 +287,6 @@ runs can be extended by raising `Production.Time` and resubmitting.
 | `V_dt` | B7 | 4, `dt = 1.25e-4` | timestep bias of the transport coefficients against `B_emd` B7 | unchanged |
 
 Work at the cost model of `hpc/cost.py` (0.09 us per molecule-step):
-378.3 core-h including the equilibration (345.5 core-h as `cost.py` prints
-it, since it counts only `Preparation` and `Production.Time`; the cost
-model used for packing must add `Production.EquilibrationTime`, or element
-wall times are under-predicted), against
-371.1 core-h for the previous version of the campaign, which had no
-equilibration. The longest run is a `C_hex960` run, 10.9 h with its
-equilibration.
+378.3 core-h including the equilibration, against 371.1 core-h for the
+previous version of the campaign, which had no equilibration. The longest run
+is a `C_hex960` run, 10.9 h with its equilibration.
