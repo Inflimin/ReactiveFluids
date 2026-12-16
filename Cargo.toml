@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 description = "Molecular dynamics of a reversibly dimerising patchy Lennard-Jones fluid (2A <=> A2)"
 license = "MIT"
-rust-version = "1.85"
+rust-version = "1.87"
 
 [dependencies]
 rand = "0.10.4"
@@ -32,6 +32,8 @@ must_use_candidate = "allow"
 missing_panics_doc = "allow"
 missing_errors_doc = "allow"
 too_many_lines = "allow"
+needless_range_loop = "allow"
+inline_always = "allow"
 
 [profile.release]
 codegen-units = 1
