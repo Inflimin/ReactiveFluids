@@ -8,9 +8,18 @@
 //! slab) is added to the molecules in the hot slab and removed from those in
 //! the cold slab by [`Engine::heat_exchange`]: a common scaling of the
 //! peculiar velocities and angular velocities. Momentum is conserved exactly
-//! and the slab energy changes by exactly `dQ`. The eHEX correction of
-//! Wirnsberger et al. (2015), derived for point particles, is not applied;
-//! the residual energy drift is measured and reported.
+//! and the slab energy changes by exactly `dQ` (test below). An exchange
+//! is skipped (nothing added, nothing removed) when a slab holds fewer than
+//! two molecules or the cold slab too little peculiar kinetic energy; the
+//! energy actually added is accumulated in [`Profiles::exchanged`] and
+//! written with every profile row, and `tools/hex.py` takes the flux from
+//! it. The eHEX correction of Wirnsberger et al. (2015), derived for point
+//! particles, is not applied. A run does not report the resulting energy
+//! drift separately: in NVE production the total energy is restored every
+//! `RestoreEvery` by scaling all velocities, and `summary.json` gives only
+//! the mean `|f - 1|` of those factors, which mixes the integrator and HEX
+//! contributions. The HEX part was measured once, with the restoration
+//! switched off: docs/DERIVATIONS.md §6.
 //!
 //! Profiles are accumulated on `bins` bins (a multiple of `slabs`) by the
 //! centre of mass of each molecule and written as one row per block of
