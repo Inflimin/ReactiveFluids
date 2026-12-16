@@ -279,6 +279,11 @@ struct Checkpoint {
     /// HEX profile accumulators (NEMD runs only).
     #[serde(default)]
     profiles: Option<Profiles>,
+    /// Length of `events.csv` in bytes at this checkpoint (0 in
+    /// checkpoints written before this field existed: then the file is
+    /// cut to `sampler.events_written` lines instead).
+    #[serde(default)]
+    events_bytes: u64,
 }
 
 /// FNV-1a of the input JSON (canonical serde form) without the fields
@@ -293,10 +298,83 @@ fn input_hash(input: &Input) -> u64 {
     s.bytes().fold(0xcbf2_9ce4_8422_2325, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3))
 }
 
+/// Replace `path` by `text` so that a crash at any moment leaves either the
+/// old or the new complete file: write a temporary file, flush it to disk,
+/// rename it over `path`, then flush the directory entry.
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     let tmp = path.with_extension("tmp");
-    std::fs::write(&tmp, text).map_err(|e| format!("{}: {e}", tmp.display()))?;
-    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))
+    write_synced(&tmp, text.as_bytes())?;
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))?;
+    sync_dir(path)
+}
+
+/// Write `bytes` to `path` and wait until they are on disk.
+fn write_synced(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let err = |e: std::io::Error| format!("{}: {e}", path.display());
+    let mut f = File::create(path).map_err(err)?;
+    f.write_all(bytes).map_err(err)?;
+    f.sync_all().map_err(err)
+}
+
+/// Flush the directory containing `path` (makes a rename durable). Some
+/// file systems refuse `fsync` on a directory (`EINVAL`); that is ignored.
+fn sync_dir(path: &Path) -> Result<(), String> {
+    let dir = match path.parent() {
+        Some(d) if !d.as_os_str().is_empty() => d,
+        _ => Path::new("."),
+    };
+    match File::open(dir).and_then(|d| d.sync_all()) {
+        Err(e) if e.kind() != std::io::ErrorKind::InvalidInput => Err(format!("{}: {e}", dir.display())),
+        _ => Ok(()),
+    }
+}
+
+/// File name of the checkpoint kept from the previous write.
+const PREVIOUS_CHECKPOINT: &str = "checkpoint.prev.json";
+
+/// Write the checkpoint crash-safely, keeping the previous one as
+/// `checkpoint.prev.json`. The output files only ever grow between
+/// checkpoints, so the previous checkpoint stays a valid restart point
+/// (the rows and events after it are truncated on restart).
+fn write_checkpoint(path: &Path, cp: &Checkpoint) -> Result<(), String> {
+    let text = serde_json::to_string(cp).map_err(|e| e.to_string())?;
+    let tmp = path.with_extension("tmp");
+    write_synced(&tmp, text.as_bytes())?;
+    if path.exists() {
+        // A crash between the two renames leaves only the previous
+        // checkpoint, which `load_checkpoint` falls back to.
+        let prev = path.with_file_name(PREVIOUS_CHECKPOINT);
+        std::fs::rename(path, &prev).map_err(|e| format!("{}: {e}", prev.display()))?;
+    }
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))?;
+    sync_dir(path)
+}
+
+/// Read the checkpoint at `path`. If it is missing or does not parse (a
+/// crash during a write on a file system without ordered metadata), fall
+/// back to `checkpoint.prev.json` with a warning on stderr. `Ok(None)`:
+/// neither exists, start afresh.
+fn load_checkpoint(path: &Path) -> Result<Option<Checkpoint>, String> {
+    let read = |p: &Path| -> Result<Checkpoint, String> {
+        let text = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))
+    };
+    let prev = path.with_file_name(PREVIOUS_CHECKPOINT);
+    let first = if path.exists() { Some(read(path)) } else { None };
+    match first {
+        Some(Ok(cp)) => Ok(Some(cp)),
+        _ if prev.exists() => {
+            let why = match &first {
+                Some(Err(e)) => e.clone(),
+                _ => format!("{} is missing", path.display()),
+            };
+            let cp = read(&prev)?;
+            eprintln!("warning: {why}; continuing from {} (step {})", prev.display(), cp.step);
+            Ok(Some(cp))
+        }
+        Some(Err(e)) => Err(e),
+        None => Ok(None),
+    }
 }
 
 /// Append-only binary file of little-endian f64 rows.
@@ -305,15 +383,25 @@ struct Rows {
 }
 
 impl Rows {
-    /// Open for appending after exactly `rows` rows of `cols` values
-    /// (truncating anything a crash wrote after the checkpoint).
+    /// Open for appending after exactly `rows` rows of `cols` values,
+    /// truncating anything written after the checkpoint. A file shorter
+    /// than `rows` rows is an error (it lost data the checkpoint counts on).
     fn open(path: &Path, rows: u64, cols: usize) -> Result<Rows, String> {
         let f = OpenOptions::new()
             .create(true)
             .append(true)
             .open(path)
             .map_err(|e| format!("{}: {e}", path.display()))?;
-        f.set_len(rows * cols as u64 * 8).map_err(|e| e.to_string())?;
+        let expected = rows * cols as u64 * 8;
+        let found = f.metadata().map_err(|e| format!("{}: {e}", path.display()))?.len();
+        if found < expected {
+            return Err(format!(
+                "{}: {found} bytes, but the checkpoint counts {rows} rows = {expected} bytes \
+                 (the file was truncated; delete the output directory to start over)",
+                path.display()
+            ));
+        }
+        f.set_len(expected).map_err(|e| format!("{}: {e}", path.display()))?;
         Ok(Rows { w: BufWriter::new(f) })
     }
 
@@ -324,8 +412,11 @@ impl Rows {
         Ok(())
     }
 
+    /// Write the buffer out and wait until it is on disk (before a
+    /// checkpoint that counts these rows is written).
     fn flush(&mut self) -> Result<(), String> {
-        self.w.flush().map_err(|e| e.to_string())
+        self.w.flush().map_err(|e| e.to_string())?;
+        self.w.get_ref().sync_data().map_err(|e| e.to_string())
     }
 }
 
@@ -385,15 +476,17 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let started = Instant::now();
 
     // --- state: checkpoint or fresh preparation ---------------------------
-    let mut cp: Checkpoint = if cp_path.exists() {
-        let text = std::fs::read_to_string(&cp_path).map_err(|e| e.to_string())?;
-        let cp: Checkpoint = serde_json::from_str(&text).map_err(|e| format!("checkpoint: {e}"))?;
+    let mut cp: Checkpoint = if let Some(cp) = load_checkpoint(&cp_path)? {
         if cp.input_hash != hash {
             return Err("checkpoint.json belongs to another input (delete it to start over)".into());
         }
         cp
+    } else if let Some(cp) = prepare(input, &ff, space, hash, stop)? {
+        cp
     } else {
-        prepare(input, &ff, space, hash, total)?
+        // Stopped during the preparation: no checkpoint is written; the
+        // rerun repeats the (deterministic) preparation from the seed.
+        return Ok(Outcome { finished: false, steps: 0 });
     };
     if cp.step >= total {
         return Ok(Outcome { finished: true, steps: cp.step });
@@ -431,7 +524,7 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
         _ => None,
     };
     let events_path = out.join("events.csv");
-    let mut events = open_events(&events_path, smp.events_written)?;
+    let mut events = open_events(&events_path, smp.events_written, cp.events_bytes)?;
     write_atomic(
         &out.join("series.json"),
         &serde_json::to_string_pretty(&serde_json::json!({
@@ -471,9 +564,8 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             p.exchanged += nemd::exchange(&mut eng, h, hex_dq);
         }
         if step.is_multiple_of(kin_k) || observe {
-            let short = eng.forces.short.clone();
-            eng.molecules();
-            kin.update(&short, &eng.mol, input.offset, u_h, t);
+            eng.molecules(); // brings `eng.mol` up to date
+            kin.update(&eng.forces.short, &eng.mol, input.offset, u_h, t);
         }
         if input.production.ensemble == Ensemble::Nve && step.is_multiple_of(restore_k) {
             let f = restore_energy(&mut eng, cp.energy_target);
@@ -535,6 +627,8 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 rows.flush()?;
             }
             events.flush().map_err(|e| e.to_string())?;
+            events.get_ref().sync_data().map_err(|e| e.to_string())?;
+            cp.events_bytes = events.get_ref().metadata().map_err(|e| e.to_string())?.len();
             cp.step = step;
             cp.mol = eng.molecules().clone();
             cp.dumbbells.clone_from(&eng.dumbbells);
@@ -542,7 +636,7 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             cp.kinetics = kin.clone();
             cp.sampler = smp.clone();
             cp.wall_seconds = wall0 + started.elapsed().as_secs_f64();
-            write_atomic(&cp_path, &serde_json::to_string(&cp).map_err(|e| e.to_string())?)?;
+            write_checkpoint(&cp_path, &cp)?;
             write_results(&out, input, &cp, &eng, &kin, obs_k as f64 * input.dt, msd_k as f64 * input.dt)?;
             last_cp = Instant::now();
             if stopping {
@@ -553,24 +647,52 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     Ok(Outcome { finished: true, steps: step })
 }
 
-fn open_events(path: &Path, written: u64) -> Result<BufWriter<File>, String> {
-    // Keep the header and exactly `written` event lines.
+/// Header line of `events.csv`.
+const EVENTS_HEADER: &str = "t,kind,i,j,energy,lifetime\n";
+
+/// Open `events.csv` for appending at the state of the checkpoint: cut to
+/// `bytes` bytes, or (`bytes == 0`: a fresh run or a checkpoint from
+/// before `events_bytes` existed) to the header and `written` lines. A file
+/// shorter than the checkpoint says is an error.
+fn open_events(path: &Path, written: u64, bytes: u64) -> Result<BufWriter<File>, String> {
+    let err = |e: std::io::Error| format!("{}: {e}", path.display());
+    if bytes > 0 {
+        let f = OpenOptions::new().append(true).open(path).map_err(err)?;
+        let found = f.metadata().map_err(err)?.len();
+        if found < bytes {
+            return Err(format!(
+                "{}: {found} bytes, but the checkpoint counts {bytes} bytes (the file was truncated)",
+                path.display()
+            ));
+        }
+        f.set_len(bytes).map_err(err)?;
+        return Ok(BufWriter::new(f));
+    }
     let text = std::fs::read_to_string(path).unwrap_or_default();
-    let mut keep = String::new();
-    for line in text.lines().take(1 + written as usize) {
+    let mut keep = String::from(EVENTS_HEADER);
+    let mut lines = 0;
+    for line in text.lines().skip(1).take(written as usize) {
         keep.push_str(line);
         keep.push('\n');
+        lines += 1;
     }
-    if keep.is_empty() {
-        keep = "t,kind,i,j,energy,lifetime\n".into();
+    if lines < written {
+        return Err(format!(
+            "{}: {lines} event lines, but the checkpoint counts {written} (the file was truncated)",
+            path.display()
+        ));
     }
-    std::fs::write(path, keep).map_err(|e| e.to_string())?;
-    let f = OpenOptions::new().append(true).open(path).map_err(|e| e.to_string())?;
+    write_atomic(path, &keep)?;
+    let f = OpenOptions::new().append(true).open(path).map_err(err)?;
     Ok(BufWriter::new(f))
 }
 
-/// Preparation from a fresh random state; returns the production start.
-fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) -> Result<Checkpoint, String> {
+/// Langevin steps between two looks at the stop flag in the preparation.
+const PREPARATION_STOP_CHECK: u64 = 1000;
+
+/// Preparation from a fresh random state; returns the production start,
+/// or `None` if `stop` was raised before it finished.
+fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &AtomicBool) -> Result<Option<Checkpoint>, String> {
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(input.seed);
     let (s, u) = init::random_gas(&ff.model, &space, input.n, input.dimers, input.temperature, &mut rng)?;
     let (v, w) = init::maxwell(&u, input.inertia, input.temperature, &mut rng);
@@ -580,7 +702,10 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
     let dt = p.dt.unwrap_or(input.dt);
     let steps = (p.langevin_time / dt).round() as u64;
     let t0 = Instant::now();
-    for _ in 0..steps {
+    for i in 0..steps {
+        if i % PREPARATION_STOP_CHECK == 0 && stop.load(Ordering::Relaxed) {
+            return Ok(None);
+        }
         eng.step_langevin(dt, input.temperature, p.friction, &mut rng);
     }
     // Kinetic energy to its canonical mean: the production energy.
@@ -603,8 +728,7 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
     kinetics.prime(&prod.forces.short, 0.0);
     let [p_, m_, levels] = input.sampling.correlator;
     let msd_blocks = ((input.production.time / input.sampling.msd_stride).max(10.0).log10()).ceil() as usize + 1;
-    let _ = total;
-    Ok(Checkpoint {
+    Ok(Some(Checkpoint {
         input_hash: hash,
         step: 0,
         mol: prod.molecules().clone(),
@@ -628,7 +752,8 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
         profiles: input.hex.as_ref().map(|h| Profiles::new(h.bins)),
         wall_seconds: 0.0,
         prep: prep_info,
-    })
+        events_bytes: 0,
+    }))
 }
 
 /// Scale all velocities so the total energy equals `target` exactly;
