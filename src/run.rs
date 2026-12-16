@@ -544,6 +544,7 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let ff = ForceField { model, offset: input.offset };
     let space = input.space();
     let hash = input_hash(input);
+    input.kinetics.check()?;
     let s = &input.sampling;
     let stride = |t: f64| ((t / input.dt).round() as u64).max(1);
     let (obs_k, ser_k, kin_k, msd_k, mod_k) = (
