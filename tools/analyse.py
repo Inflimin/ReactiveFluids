@@ -18,10 +18,11 @@ For each directory (the `Output` of a run) it prints and returns:
 * **Transport** (meaningful for NVE production only): Green-Kubo running
   integrals from `correlators.json`, read off as a plateau average over a
   time window, for the shear viscosity, bulk viscosity, the Onsager
-  coefficients L_EE, L_ED, L_DD of energy and dimer flux, and the thermal
-  conductivities lambda_frozen-flux = L_EE / T^2 (energy current at the
-  sampled species flux) and lambda_0 = (L_EE - L_ED^2 / L_DD) / T^2 (at
-  zero species flux). Einstein-Helfand values at the same window end are
+  coefficients L_EE, L_ED, L_DD of energy and dimer flux, the thermal
+  conductivities lambda_EE = L_EE / T^2 (local chemical equilibrium) and
+  lambda_0 = (L_EE - L_ED^2 / L_DD) / T^2 (zero dimer flux: frozen), their
+  difference lambda_R, the mutual diffusion coefficient D_12 and, with
+  --dH, the Butler-Brokaw prediction of lambda_R (docs/DERIVATIONS.md §5). Einstein-Helfand values at the same window end are
   given for comparison. Self-diffusion from the MSD slope.
 
 Formulas (reduced units, k_B = 1, molecule mass 1):
@@ -160,7 +161,7 @@ def plateau(lags: np.ndarray, run: np.ndarray, window: tuple[float, float]) -> f
 
 
 def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int,
-              window: tuple[float, float]) -> dict:
+              window: tuple[float, float], dh: float | None = None) -> dict:
     cj = json.loads((out / "correlators.json").read_text())
     ch = {name: k for k, name in enumerate(cj["channels"])}
     lags = np.array([row[0] for row in cj["lags_and_values"]])
@@ -192,6 +193,26 @@ def transport(out: Path, s: dict[str, np.ndarray], meta: dict, n_mol: int,
                lambda_EE=l_ee / t**2,
                lambda_0=(l_ee - l_ed**2 / l_dd) / t**2 if l_dd > 0 else float("nan"),
                h_ED=l_ed / l_dd if l_dd > 0 else float("nan"))
+    res["lambda_R"] = res["lambda_EE"] - res["lambda_0"]
+
+    # Mutual diffusion. With species D (dimers, mass 2) and M (mass 1),
+    # N_s = N_M + N_D species particles, x_D = N_D / N_s and zero momentum,
+    # the Maxwell-Stefan interdiffusion current is J_c = J_D (1 + x_D) / 2,
+    # so D_12 = (1 + x_D)^2 V L_DD / (4 N_s x_M x_D) (ideal mixture: the
+    # thermodynamic factor is 1; its finite-density correction is not applied).
+    nd = float(s["ND_bound"].mean())
+    n_s = n_mol - nd
+    x_d = nd / n_s
+    x_m = 1.0 - x_d
+    if x_d > 0:
+        res["x_D"] = x_d
+        res["D_12"] = (1 + x_d) ** 2 * v * l_dd / (4 * n_s * x_m * x_d)
+        # Butler-Brokaw with Delta H per dimer (k_B = 1):
+        #   lambda_R = n_s D_12 dH^2 x_M x_D / (T^2 (1 + x_D)^2)  =  (dH/2)^2 L_DD / T^2
+        if dh is not None:
+            res["dH"] = dh
+            res["lambda_R_BB"] = n_s / v * res["D_12"] * dh**2 * x_m * x_d / (t**2 * (1 + x_d) ** 2)
+            res["h_ED_over_dH_half"] = res["h_ED"] / (0.5 * dh)
 
     # Einstein-Helfand at the window end from the flux integrals.
     stride = meta["stride"]
@@ -241,7 +262,7 @@ def structure(out: Path, n_mol: int) -> dict:
 
 # ----------------------------------------------------------------------
 
-def analyse(out: Path, window: tuple[float, float]) -> dict:
+def analyse(out: Path, window: tuple[float, float], dh: float | None = None) -> dict:
     # Partial runs (before their first checkpoint) have no summary yet.
     summary_path = out / "summary.json"
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else {}
@@ -257,7 +278,7 @@ def analyse(out: Path, window: tuple[float, float]) -> dict:
            "kinetics": kinetics(out, s, meta, n_mol),
            "structure": structure(out, n_mol) if (out / "modes.json").exists() else {}}
     if inp["Production"]["Ensemble"] == "Nve" and (out / "correlators.json").exists():
-        res["transport"] = transport(out, s, meta, n_mol, window)
+        res["transport"] = transport(out, s, meta, n_mol, window, dh)
     return res
 
 
@@ -275,10 +296,13 @@ def main() -> None:
     ap.add_argument("--window", nargs=2, type=float, default=(5.0, 20.0),
                     help="plateau window for Green-Kubo integrals (time units)")
     ap.add_argument("--json", type=Path, help="write all results to this file")
+    ap.add_argument("--dH", type=float, default=None,
+                    help="reaction enthalpy per dimer (e.g. dU_vH - T from data/family_*.json) "
+                         "for the Butler-Brokaw prediction")
     args = ap.parse_args()
     results = []
     for out in args.runs:
-        r = analyse(out, tuple(args.window))
+        r = analyse(out, tuple(args.window), args.dH)
         results.append(r)
         print(f"== {r['run']}  [{r['label']}]  {r['integrator']} dt {r['dt']}  time {r['time']:.0f}")
         for section in ("statics", "kinetics", "structure", "transport"):

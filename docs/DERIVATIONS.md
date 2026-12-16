@@ -153,6 +153,27 @@ molecule, `mu_D` per dimer). Hence
   `h_ED = L_ED / L_DD` is the energy carried per unit dimer flux, to be compared
   with the reaction enthalpy per molecule (a check, not an independent input).
 
+Mutual diffusion. Counting species particles (`N_s = N_M + N_D`,
+`x_D = N_D / N_s`) and using zero total momentum (`sum_M v = -J_D`), the
+Maxwell-Stefan interdiffusion current is `J_c = x_M sum_D V_d - x_D sum_M v =
+J_D (1 + x_D)/2`, so
+
+```
+D_12 = (1 + x_D)^2 V L_DD / (4 N_s x_M x_D)
+```
+
+(ideal-mixture thermodynamic factor 1). Butler-Brokaw for `2A <-> A2` with
+`Delta H` per dimer (ideal gas: `Delta H = Delta U - kT`):
+
+```
+lambda_R(BB) = n_s D_12 Delta H^2 x_M x_D / (k T^2 (1 + x_D)^2) = (Delta H / 2)^2 L_DD / T^2
+```
+
+so the Onsager value `lambda_R = h_ED^2 L_DD / T^2` agrees with Butler-Brokaw
+exactly when the energy carried per unit dimer flux is `h_ED = Delta H / 2`.
+`Delta H` comes from the van 't Hoff slope of `K(T)` (quadrature or MC), not
+from the transport run, so the comparison is independent.
+
 `lambda_eq` from GK requires that the plateau of the integrals is reached before
 reactions change identities, i.e. velocity decorrelation (mean free time) must
 be fast compared with the bond lifetime `1/k_d`. The barrier family spans
