@@ -1,0 +1,5 @@
+/target
+/runs
+reference/thijs_fortran/pair_eval
+__pycache__/
+*.pyc

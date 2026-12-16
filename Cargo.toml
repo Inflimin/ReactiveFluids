@@ -1,0 +1,42 @@
+[package]
+name = "reactivefluids"
+version = "0.1.0"
+edition = "2024"
+description = "Molecular dynamics of a reversibly dimerising patchy Lennard-Jones fluid (2A <=> A2)"
+license = "MIT"
+rust-version = "1.85"
+
+[dependencies]
+rand = "0.10.4"
+rand_xoshiro = { version = "0.8.1", features = ["serde"] }
+rand_distr = "0.6.0"
+serde = { version = "1.0.229", features = ["derive"] }
+# float_roundtrip: exact float64 parsing, so checkpoints restart bit for bit.
+serde_json = { version = "1.0.154", features = ["float_roundtrip"] }
+# Graceful stop on the batch scheduler's SIGTERM / SIGINT.
+signal-hook = "0.4.6"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_possible_wrap = "allow"
+cast_precision_loss = "allow"
+cast_sign_loss = "allow"
+many_single_char_names = "allow"
+similar_names = "allow"
+doc_markdown = "allow"
+must_use_candidate = "allow"
+missing_panics_doc = "allow"
+missing_errors_doc = "allow"
+too_many_lines = "allow"
+
+[profile.release]
+codegen-units = 1
+lto = "fat"
+debug = 1
+
+[profile.test]
+opt-level = 2
