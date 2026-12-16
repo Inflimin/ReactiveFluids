@@ -123,6 +123,33 @@ impl MultiTau {
         out
     }
 
+    /// The lag (in samples) of every correlation slot, in the order of
+    /// [`MultiTau::raw_slots`] and of [`MultiTau::result`] (which skips
+    /// the slots with no counts yet). The grid is fixed by `p`, `m` and
+    /// `levels`: `p + (levels - 1) (p - p/m)` slots.
+    pub fn lag_grid(&self) -> Vec<usize> {
+        let mut lags = Vec::new();
+        for l in 0..self.levels {
+            let unit = self.m.pow(l as u32);
+            let kmin = if l == 0 { 0 } else { self.p / self.m };
+            lags.extend((kmin..self.p).map(|k| k * unit));
+        }
+        lags
+    }
+
+    /// The raw accumulators of every slot of [`MultiTau::lag_grid`]:
+    /// `(count, sums per channel)`. The correlation is `sums / count`.
+    /// Both are cumulative, so the difference of two snapshots is the
+    /// correlation sum of the samples in between (apart from the products
+    /// that straddle the boundary through the shift registers).
+    pub fn raw_slots(&self) -> impl Iterator<Item = (f64, &[f64])> + '_ {
+        let c = self.channels;
+        (0..self.levels).flat_map(move |l| {
+            let kmin = if l == 0 { 0 } else { self.p / self.m };
+            (kmin..self.p).map(move |k| (self.count[l][k], &self.corr[l][k * c..(k + 1) * c]))
+        })
+    }
+
     pub fn mean(&self) -> Vec<f64> {
         self.sum
             .iter()
@@ -158,5 +185,23 @@ mod tests {
                 c[0]
             );
         }
+    }
+
+    #[test]
+    fn raw_slots_rebuild_the_result() {
+        let mut mt = MultiTau::new(2, 8, 2, 4);
+        for t in 0..300 {
+            let x = t as f64 * 0.1;
+            mt.add(&[x.sin(), x.cos()]);
+        }
+        let grid = mt.lag_grid();
+        assert_eq!(grid.len(), 8 + 3 * (8 - 4));
+        let rebuilt: Vec<(usize, Vec<f64>)> = grid
+            .iter()
+            .zip(mt.raw_slots())
+            .filter(|(_, (n, _))| *n > 0.0)
+            .map(|(lag, (n, sums))| (*lag, sums.iter().map(|s| s / n).collect()))
+            .collect();
+        assert_eq!(rebuilt, mt.result());
     }
 }

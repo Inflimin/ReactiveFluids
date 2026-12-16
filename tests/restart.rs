@@ -302,3 +302,60 @@ fn a_finished_run_can_be_extended() {
         assert!(run(&other, &base, &never()).err().unwrap().contains("another input"));
     }
 }
+
+/// `SegmentTime`: the last snapshot of `correlators_segments.bin` is the
+/// final `correlators.json`; an interrupted run writes the same file.
+#[test]
+fn correlator_segments_rebuild_the_correlators_and_survive_restarts() {
+    let base = scratch("segments");
+    let make = |out: &str| -> Input {
+        let mut i = input(out, "\"Rattle\"", "");
+        i.sampling.segment_time = 1.0;
+        i
+    };
+    assert!(run(&make("whole"), &base, &never()).unwrap().finished);
+    let states = run_in_pieces(&make("pieces"), &base, 150);
+    assert!(states.len() >= 2, "only {} interruptions", states.len());
+    let read = |d: &str, f: &str| std::fs::read(base.join(d).join(f)).unwrap();
+    assert!(read("whole", "correlators_segments.bin") == read("pieces", "correlators_segments.bin"));
+
+    let layout: serde_json::Value = serde_json::from_slice(&read("whole", "correlators_segments.json")).unwrap();
+    let corr: serde_json::Value = serde_json::from_slice(&read("whole", "correlators.json")).unwrap();
+    let cols = layout["columns"].as_u64().unwrap() as usize;
+    let c = layout["channels"].as_array().unwrap().len();
+    let lags: Vec<f64> = layout["lags"].as_array().unwrap().iter().map(|v| v.as_f64().unwrap()).collect();
+    let bytes = read("whole", "correlators_segments.bin");
+    let rows: Vec<Vec<f64>> = bytes
+        .chunks(cols * 8)
+        .map(|r| r.chunks(8).map(|x| f64::from_le_bytes(x.try_into().unwrap())).collect())
+        .collect();
+    assert_eq!(rows.len(), 12);
+    let last = rows.last().unwrap();
+    assert_eq!(last[0], 60_000.0);
+    let close = |a: f64, b: f64| (a - b).abs() <= 1e-12 * a.abs().max(b.abs()).max(1e-300);
+    let samples = last[2];
+    assert_eq!(samples, corr["samples"].as_f64().unwrap());
+    let sums = &last[21..21 + c];
+    for (s, m) in sums.iter().zip(corr["means"].as_array().unwrap()) {
+        assert!(close(s / samples, m.as_f64().unwrap()));
+    }
+    let mut rebuilt = Vec::new();
+    for (k, lag) in lags.iter().enumerate() {
+        let at = 21 + c + k * (1 + c);
+        if last[at] > 0.0 {
+            rebuilt.push((*lag, last[at + 1..at + 1 + c].iter().map(|s| s / last[at]).collect::<Vec<f64>>()));
+        }
+    }
+    let stored = corr["lags_and_values"].as_array().unwrap();
+    assert_eq!(rebuilt.len(), stored.len());
+    for ((lag, v), s) in rebuilt.iter().zip(stored) {
+        assert!(close(*lag, s[0].as_f64().unwrap()));
+        for (a, b) in v.iter().zip(s[1].as_array().unwrap()) {
+            assert!(close(*a, b.as_f64().unwrap()), "lag {lag}: {a} vs {b}");
+        }
+    }
+    // The flux integrals of the last snapshot are those of the last series row.
+    let series = read("whole", "series.bin");
+    let tail: Vec<f64> = series[series.len() - 33 * 8..].chunks(8).map(|x| f64::from_le_bytes(x.try_into().unwrap())).collect();
+    assert_eq!(&last[3..21], &tail[15..33]);
+}

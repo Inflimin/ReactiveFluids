@@ -7,9 +7,13 @@
 //!    Boltzmann-distributed internal coordinates, Maxwell velocities.
 //! 2. **Preparation** (rigid rotor): Langevin BAOAB for `LangevinTime`,
 //!    then the kinetic energy is set to its canonical mean.
-//! 3. **Production** with the chosen integrator, either NVE (energy
+//! 3. **Equilibration** (optional, `EquilibrationTime`): the production
+//!    dynamics without sampling, to discard the chemical and thermal
+//!    transient.
+//! 4. **Production** with the chosen integrator, either NVE (energy
 //!    restored exactly every `RestoreEvery` time units to remove the slow
 //!    numerical drift; a scaling by `1 +- O(1e-5)`) or CSVR (isothermal).
+//!    The output clock `t` starts at 0 here.
 //!
 //! # Output (directory `Output`)
 //!
@@ -23,10 +27,14 @@
 //!   bound-dimer density and longitudinal momentum every `ModesStride`.
 //! * `events.csv`: association and dissociation events.
 //! * `correlators.json`: multi-tau autocorrelations of the fluxes.
+//! * `correlators_segments.bin` (+ `.json`, only with `SegmentTime`):
+//!   snapshots of the cumulative correlators and flux integrals.
 //! * `msd.json`: mean squared displacement of the centres of mass.
 //! * `summary.json`: averages, counts, drift, timings and provenance.
 //! * `checkpoint.json`: the complete state; a rerun with the same input
-//!   continues bit for bit.
+//!   continues bit for bit (also with a longer `Time`). Written
+//!   crash-safely, the previous one kept as `checkpoint.prev.json`; the
+//!   output files are cut back to the checkpoint on restart.
 
 use crate::correlator::MultiTau;
 use crate::engine::{Dumbbells, Engine, Integrator, Molecules};
@@ -188,6 +196,13 @@ pub struct Sampling {
     pub modes: Vec<u32>,
     /// Multi-tau correlator: `p` lags per level, averaging `m`, levels.
     pub correlator: [usize; 3],
+    /// Production time between snapshots of the cumulative correlators
+    /// and flux integrals in `correlators_segments.bin` (a multiple of
+    /// `ObserveStride`; counted in steps). Differences of consecutive
+    /// snapshots give Green-Kubo estimates of independent segments, hence
+    /// error bars from a single run. Default 0: no snapshots.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub segment_time: f64,
 }
 
 impl Default for Sampling {
@@ -200,6 +215,7 @@ impl Default for Sampling {
             modes_stride: 0.25,
             modes: vec![1, 2, 3],
             correlator: [16, 2, 24],
+            segment_time: 0.0,
         }
     }
 }
@@ -284,6 +300,9 @@ struct Sampler {
     series_rows: u64,
     modes_rows: u64,
     events_written: u64,
+    /// Rows in `correlators_segments.bin`.
+    #[serde(default)]
+    segment_rows: u64,
 }
 
 impl Sampler {
@@ -539,6 +558,10 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     if input.production.equilibration_time < 0.0 {
         return Err("Production.EquilibrationTime must not be negative".into());
     }
+    let seg_k = if s.segment_time > 0.0 { stride(s.segment_time) } else { 0 };
+    if s.segment_time < 0.0 || !seg_k.is_multiple_of(obs_k) {
+        return Err("Sampling.SegmentTime must be 0 (off) or a multiple of ObserveStride".into());
+    }
     let (prof_k, block_k) = input.hex.as_ref().map_or((0, 0), |h| (stride(h.profile_stride), stride(h.block_time)));
     let k = Strides { kin: kin_k, restore: restore_k };
     let hex_dq = input.hex.as_ref().map_or(0.0, |h| 2.0 * h.flux * space.l[0] * space.l[1] * input.dt * h.period as f64);
@@ -609,6 +632,18 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             _ => None,
         },
         events: open_events(&out.join("events.csv"), smp.events_written, cp.events_bytes)?,
+        segments: if seg_k > 0 {
+            let layout = segment_layout(&smp.corr, obs_k as f64 * input.dt);
+            let cols = layout["columns"].as_u64().expect("columns") as usize;
+            let mut info = layout;
+            info["segment_time"] = serde_json::json!(seg_k as f64 * input.dt);
+            info["volume"] = serde_json::json!(space.volume());
+            info["temperature"] = serde_json::json!(input.temperature);
+            write_atomic(&out.join("correlators_segments.json"), &serde_json::to_string_pretty(&info).unwrap())?;
+            Some(Rows::open(&out.join("correlators_segments.bin"), smp.segment_rows, cols)?)
+        } else {
+            None
+        },
     };
     write_atomic(
         &out.join("series.json"),
@@ -706,6 +741,12 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 }
             }
         }
+        if let Some(rows) = &mut files.segments
+            && step.is_multiple_of(seg_k)
+        {
+            rows.push(&segment_row(step, t, &smp))?;
+            smp.segment_rows += 1;
+        }
         if step.is_multiple_of(msd_k) {
             let m = eng.molecules();
             let pos: Vec<V3> = (0..m.n()).map(|i| m.unwrapped(i)).collect();
@@ -747,6 +788,7 @@ struct Outputs {
     modes: Rows,
     profiles: Option<Rows>,
     events: BufWriter<File>,
+    segments: Option<Rows>,
 }
 
 impl Outputs {
@@ -754,7 +796,7 @@ impl Outputs {
     fn sync(&mut self) -> Result<u64, String> {
         self.series.flush()?;
         self.modes.flush()?;
-        if let Some(rows) = &mut self.profiles {
+        for rows in [&mut self.profiles, &mut self.segments].into_iter().flatten() {
             rows.flush()?;
         }
         self.events.flush().map_err(|e| e.to_string())?;
@@ -762,6 +804,36 @@ impl Outputs {
         f.sync_data().map_err(|e| e.to_string())?;
         Ok(f.metadata().map_err(|e| e.to_string())?.len())
     }
+}
+
+/// The layout of a row of `correlators_segments.bin` (see
+/// [`segment_row`]); `h` is the time between correlator samples.
+fn segment_layout(corr: &MultiTau, h: f64) -> serde_json::Value {
+    let lags: Vec<f64> = corr.lag_grid().into_iter().map(|l| l as f64 * h).collect();
+    let c = corr.channels;
+    serde_json::json!({
+        "dtype": "<f8",
+        "columns": 3 + 18 + c + lags.len() * (1 + c),
+        "layout": "step, t, samples; flux integrals (IJ 3, IPV 9, IJD bound 3, IJD geometric 3, as in series.bin); \
+                   channel sums (mean = sum / samples); then per lag of `lags`: count, correlation sums per channel \
+                   (correlation = sums / count). All cumulative from the start of the sampling: the difference \
+                   of two rows is the segment between them.",
+        "channels": CORRELATOR_CHANNELS.to_vec(),
+        "lags": lags,
+    })
+}
+
+/// A snapshot of the cumulative correlator and flux integrals.
+fn segment_row(step: u64, t: f64, smp: &Sampler) -> Vec<f64> {
+    let corr = &smp.corr;
+    let mut row = vec![step as f64, t, corr.samples as f64];
+    row.extend_from_slice(&smp.integral);
+    row.extend_from_slice(&corr.sum);
+    for (count, sums) in corr.raw_slots() {
+        row.push(count);
+        row.extend_from_slice(sums);
+    }
+    row
 }
 
 /// The output clock: production starts at `t = 0`, so the equilibration
@@ -960,6 +1032,7 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &Atomi
             series_rows: 0,
             modes_rows: 0,
             events_written: 0,
+            segment_rows: 0,
         },
         energy_target,
         restores: 0,
