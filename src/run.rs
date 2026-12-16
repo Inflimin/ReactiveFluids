@@ -7,9 +7,13 @@
 //!    Boltzmann-distributed internal coordinates, Maxwell velocities.
 //! 2. **Preparation** (rigid rotor): Langevin BAOAB for `LangevinTime`,
 //!    then the kinetic energy is set to its canonical mean.
-//! 3. **Production** with the chosen integrator, either NVE (energy
+//! 3. **Equilibration** (optional, `EquilibrationTime`): the production
+//!    dynamics without sampling, to discard the chemical and thermal
+//!    transient.
+//! 4. **Production** with the chosen integrator, either NVE (energy
 //!    restored exactly every `RestoreEvery` time units to remove the slow
 //!    numerical drift; a scaling by `1 +- O(1e-5)`) or CSVR (isothermal).
+//!    The output clock `t` starts at 0 here.
 //!
 //! # Output (directory `Output`)
 //!
@@ -23,10 +27,17 @@
 //!   bound-dimer density and longitudinal momentum every `ModesStride`.
 //! * `events.csv`: association and dissociation events.
 //! * `correlators.json`: multi-tau autocorrelations of the fluxes.
+//! * `correlators_segments.bin` (+ `.json`, only with `SegmentTime`):
+//!   snapshots of the cumulative correlators and flux integrals.
 //! * `msd.json`: mean squared displacement of the centres of mass.
 //! * `summary.json`: averages, counts, drift, timings and provenance.
 //! * `checkpoint.json`: the complete state; a rerun with the same input
-//!   continues bit for bit.
+//!   continues bit for bit (also with a longer `Time`). Written
+//!   crash-safely, the previous one kept as `checkpoint.prev.json`; the
+//!   output files are cut back to the checkpoint on restart. To start a
+//!   run over, delete `checkpoint.json` and `checkpoint.prev.json` (or the
+//!   output directory); a leftover `checkpoint.prev.json` is used only when
+//!   `checkpoint.tmp` shows an interrupted checkpoint write.
 
 use crate::correlator::MultiTau;
 use crate::engine::{Dumbbells, Engine, Integrator, Molecules};
@@ -139,11 +150,36 @@ pub enum Ensemble {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(deny_unknown_fields, rename_all = "PascalCase")]
 pub struct Production {
+    /// Sampled production time. Not part of the input hash: raising it
+    /// and rerunning extends a finished or interrupted run (the result is
+    /// bit for bit that of a run with the longer time from the start; only
+    /// the block levels of the MSD, `msd.json`, keep the original length,
+    /// which is stored in the checkpoint). Lowering it below the steps
+    /// already done is an error.
     pub time: f64,
     pub ensemble: Ensemble,
     /// NVE: restore the total energy exactly every this many time units.
     #[serde(default = "restore")]
     pub restore_every: f64,
+    /// Time run with the production integrator and ensemble after the
+    /// preparation and before the sampling starts (the chemical and
+    /// thermal transient is discarded). It comes on top of `Time`. The
+    /// chemical state evolves throughout (bonds keep their age), but
+    /// nothing is sampled or written; at its end the correlators, flux
+    /// integrals, averages, MSD, event counters and HEX profiles start
+    /// afresh and the NVE energy target becomes the current total energy.
+    /// The output clock `t` starts at 0 with the sampling (the
+    /// equilibration runs at `t < 0`). Default 0: sampling starts right
+    /// after the preparation, as before this field existed.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub equilibration_time: f64,
+}
+
+/// Serde: leave a zero (default) out of the serialised input, so inputs
+/// without the newer optional fields keep their hash.
+#[allow(clippy::trivially_copy_pass_by_ref)] // the signature serde expects
+fn is_zero(x: &f64) -> bool {
+    *x == 0.0
 }
 
 fn restore() -> f64 {
@@ -164,6 +200,13 @@ pub struct Sampling {
     pub modes: Vec<u32>,
     /// Multi-tau correlator: `p` lags per level, averaging `m`, levels.
     pub correlator: [usize; 3],
+    /// Production time between snapshots of the cumulative correlators
+    /// and flux integrals in `correlators_segments.bin` (a multiple of
+    /// `ObserveStride`; counted in steps). Differences of consecutive
+    /// snapshots give Green-Kubo estimates of independent segments, hence
+    /// error bars from a single run. Default 0: no snapshots.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub segment_time: f64,
 }
 
 impl Default for Sampling {
@@ -176,6 +219,7 @@ impl Default for Sampling {
             modes_stride: 0.25,
             modes: vec![1, 2, 3],
             correlator: [16, 2, 24],
+            segment_time: 0.0,
         }
     }
 }
@@ -190,6 +234,11 @@ impl Input {
 
     fn steps(&self, t: f64) -> u64 {
         ((t / self.dt).round() as u64).max(1)
+    }
+
+    /// Time steps of the equilibration (may be 0).
+    fn equilibration_steps(&self) -> u64 {
+        (self.production.equilibration_time / self.dt).round() as u64
     }
 }
 
@@ -255,7 +304,28 @@ struct Sampler {
     series_rows: u64,
     modes_rows: u64,
     events_written: u64,
+    /// Rows in `correlators_segments.bin`.
+    #[serde(default)]
+    segment_rows: u64,
 }
+
+impl Sampler {
+    /// Zero all accumulated statistics (keeping the sizes and the row
+    /// counts of the output files).
+    fn reset_statistics(&mut self) {
+        let c = &self.corr;
+        self.corr = MultiTau::new(c.channels, c.p, c.m, c.levels);
+        self.integral = [0.0; 18];
+        self.last = None;
+        self.avg = Averages::default();
+        let blocks = self.msd_sum.len();
+        self.msd = OrderN::new(blocks, MSD_PER_BLOCK);
+        self.msd_sum = vec![vec![0.0; MSD_PER_BLOCK]; blocks];
+    }
+}
+
+/// Lags per block of the order-n MSD.
+const MSD_PER_BLOCK: usize = 10;
 
 // ----------------------------------------------------------------------
 // Checkpoint
@@ -279,12 +349,43 @@ struct Checkpoint {
     /// HEX profile accumulators (NEMD runs only).
     #[serde(default)]
     profiles: Option<Profiles>,
+    /// Length of `events.csv` in bytes at this checkpoint (0 in
+    /// checkpoints written before this field existed: then the file is
+    /// cut to `sampler.events_written` lines instead).
+    #[serde(default)]
+    events_bytes: u64,
+    /// Equilibration steps done (`Production.EquilibrationTime`).
+    #[serde(default)]
+    equilibration_step: u64,
+    /// `Production.Time` of the first run of this output (the MSD block
+    /// levels follow from it); `None` in checkpoints from before.
+    #[serde(default)]
+    production_time: Option<f64>,
+    /// Wall seconds spent in the equilibration and in the sampled
+    /// production (`wall_seconds` also includes the preparation).
+    #[serde(default)]
+    equilibration_wall_seconds: f64,
+    #[serde(default)]
+    production_wall_seconds: f64,
+    /// Largest `|sum_i v_i|` (total momentum, M = 1) seen at the series
+    /// rows of the production: the heat current is only meaningful in the
+    /// zero-momentum frame, so this should stay at round-off level.
+    #[serde(default)]
+    max_abs_momentum: f64,
 }
 
 /// FNV-1a of the input JSON (canonical serde form) without the fields
-/// that do not affect the trajectory (label, output directory, checkpoint
-/// interval): a restart must use the same physical input.
+/// that do not affect the trajectory up to a given step (label, output
+/// directory, checkpoint interval, production length): a restart must use
+/// the same physical input.
 fn input_hash(input: &Input) -> u64 {
+    let mut canonical = input.clone();
+    canonical.production.time = 0.0;
+    legacy_input_hash(&canonical)
+}
+
+/// The hash of checkpoints written before `Production.Time` left it.
+fn legacy_input_hash(input: &Input) -> u64 {
     let mut canonical = input.clone();
     canonical.label.clear();
     canonical.output.clear();
@@ -293,10 +394,85 @@ fn input_hash(input: &Input) -> u64 {
     s.bytes().fold(0xcbf2_9ce4_8422_2325, |h, b| (h ^ u64::from(b)).wrapping_mul(0x0100_0000_01b3))
 }
 
+/// Replace `path` by `text` so that a crash at any moment leaves either the
+/// old or the new complete file: write a temporary file, flush it to disk,
+/// rename it over `path`, then flush the directory entry.
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
     let tmp = path.with_extension("tmp");
-    std::fs::write(&tmp, text).map_err(|e| format!("{}: {e}", tmp.display()))?;
-    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))
+    write_synced(&tmp, text.as_bytes())?;
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))?;
+    sync_dir(path)
+}
+
+/// Write `bytes` to `path` and wait until they are on disk.
+fn write_synced(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    let err = |e: std::io::Error| format!("{}: {e}", path.display());
+    let mut f = File::create(path).map_err(err)?;
+    f.write_all(bytes).map_err(err)?;
+    f.sync_all().map_err(err)
+}
+
+/// Flush the directory containing `path` (makes a rename durable). Some
+/// file systems refuse `fsync` on a directory (`EINVAL`); that is ignored.
+fn sync_dir(path: &Path) -> Result<(), String> {
+    let dir = match path.parent() {
+        Some(d) if !d.as_os_str().is_empty() => d,
+        _ => Path::new("."),
+    };
+    match File::open(dir).and_then(|d| d.sync_all()) {
+        Err(e) if e.kind() != std::io::ErrorKind::InvalidInput => Err(format!("{}: {e}", dir.display())),
+        _ => Ok(()),
+    }
+}
+
+/// File name of the checkpoint kept from the previous write.
+const PREVIOUS_CHECKPOINT: &str = "checkpoint.prev.json";
+
+/// Write the checkpoint crash-safely, keeping the previous one as
+/// `checkpoint.prev.json`. The output files only ever grow between
+/// checkpoints, so the previous checkpoint stays a valid restart point
+/// (the rows and events after it are truncated on restart).
+fn write_checkpoint(path: &Path, cp: &Checkpoint) -> Result<(), String> {
+    let text = serde_json::to_string(cp).map_err(|e| e.to_string())?;
+    let tmp = path.with_extension("tmp");
+    write_synced(&tmp, text.as_bytes())?;
+    if path.exists() {
+        // A crash between the two renames leaves only the previous
+        // checkpoint, which `load_checkpoint` falls back to.
+        let prev = path.with_file_name(PREVIOUS_CHECKPOINT);
+        std::fs::rename(path, &prev).map_err(|e| format!("{}: {e}", prev.display()))?;
+    }
+    std::fs::rename(&tmp, path).map_err(|e| format!("{}: {e}", path.display()))?;
+    sync_dir(path)
+}
+
+/// Read the checkpoint at `path`. If it does not parse (a crash during a
+/// write on a file system without ordered metadata), or it is missing
+/// while `checkpoint.tmp` exists (a crash between the two renames of
+/// `write_checkpoint`), fall back to `checkpoint.prev.json` with a warning
+/// on stderr. `Ok(None)`: no checkpoint.json and no checkpoint.tmp, start
+/// afresh (a leftover `checkpoint.prev.json` is then ignored, so deleting
+/// checkpoint.json really starts over).
+fn load_checkpoint(path: &Path) -> Result<Option<Checkpoint>, String> {
+    let read = |p: &Path| -> Result<Checkpoint, String> {
+        let text = std::fs::read_to_string(p).map_err(|e| format!("{}: {e}", p.display()))?;
+        serde_json::from_str(&text).map_err(|e| format!("{}: {e}", p.display()))
+    };
+    let prev = path.with_file_name(PREVIOUS_CHECKPOINT);
+    let why = if path.exists() {
+        match read(path) {
+            Ok(cp) => return Ok(Some(cp)),
+            Err(e) if prev.exists() => e,
+            Err(e) => return Err(e),
+        }
+    } else if path.with_extension("tmp").exists() && prev.exists() {
+        format!("{} is missing after an interrupted checkpoint write", path.display())
+    } else {
+        return Ok(None);
+    };
+    let cp = read(&prev)?;
+    eprintln!("warning: {why}; continuing from {} (step {})", prev.display(), cp.step);
+    Ok(Some(cp))
 }
 
 /// Append-only binary file of little-endian f64 rows.
@@ -305,15 +481,25 @@ struct Rows {
 }
 
 impl Rows {
-    /// Open for appending after exactly `rows` rows of `cols` values
-    /// (truncating anything a crash wrote after the checkpoint).
+    /// Open for appending after exactly `rows` rows of `cols` values,
+    /// truncating anything written after the checkpoint. A file shorter
+    /// than `rows` rows is an error (it lost data the checkpoint counts on).
     fn open(path: &Path, rows: u64, cols: usize) -> Result<Rows, String> {
         let f = OpenOptions::new()
             .create(true)
             .append(true)
             .open(path)
             .map_err(|e| format!("{}: {e}", path.display()))?;
-        f.set_len(rows * cols as u64 * 8).map_err(|e| e.to_string())?;
+        let expected = rows * cols as u64 * 8;
+        let found = f.metadata().map_err(|e| format!("{}: {e}", path.display()))?.len();
+        if found < expected {
+            return Err(format!(
+                "{}: {found} bytes, but the checkpoint counts {rows} rows = {expected} bytes \
+                 (the file was truncated; delete the output directory to start over)",
+                path.display()
+            ));
+        }
+        f.set_len(expected).map_err(|e| format!("{}: {e}", path.display()))?;
         Ok(Rows { w: BufWriter::new(f) })
     }
 
@@ -324,8 +510,11 @@ impl Rows {
         Ok(())
     }
 
+    /// Write the buffer out and wait until it is on disk (before a
+    /// checkpoint that counts these rows is written).
     fn flush(&mut self) -> Result<(), String> {
-        self.w.flush().map_err(|e| e.to_string())
+        self.w.flush().map_err(|e| e.to_string())?;
+        self.w.get_ref().sync_data().map_err(|e| e.to_string())
     }
 }
 
@@ -377,25 +566,57 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             return Err("Hex: ProfileStride must be a multiple of ObserveStride, BlockTime of ProfileStride".into());
         }
     }
+    if input.production.equilibration_time < 0.0 {
+        return Err("Production.EquilibrationTime must not be negative".into());
+    }
+    let seg_k = if s.segment_time > 0.0 { stride(s.segment_time) } else { 0 };
+    if s.segment_time < 0.0 || !seg_k.is_multiple_of(obs_k) {
+        return Err("Sampling.SegmentTime must be 0 (off) or a multiple of ObserveStride".into());
+    }
     let (prof_k, block_k) = input.hex.as_ref().map_or((0, 0), |h| (stride(h.profile_stride), stride(h.block_time)));
+    let k = Strides { kin: kin_k, restore: restore_k };
     let hex_dq = input.hex.as_ref().map_or(0.0, |h| 2.0 * h.flux * space.l[0] * space.l[1] * input.dt * h.period as f64);
     let total = input.steps(input.production.time);
+    let eq_total = input.equilibration_steps();
     let qs = wave_vectors(&space, &s.modes);
     let cp_path = out.join("checkpoint.json");
     let started = Instant::now();
 
     // --- state: checkpoint or fresh preparation ---------------------------
-    let mut cp: Checkpoint = if cp_path.exists() {
-        let text = std::fs::read_to_string(&cp_path).map_err(|e| e.to_string())?;
-        let cp: Checkpoint = serde_json::from_str(&text).map_err(|e| format!("checkpoint: {e}"))?;
+    let mut cp: Checkpoint = if let Some(mut cp) = load_checkpoint(&cp_path)? {
         if cp.input_hash != hash {
-            return Err("checkpoint.json belongs to another input (delete it to start over)".into());
+            if cp.input_hash != legacy_input_hash(input) {
+                return Err(format!(
+                    "{}: checkpoint.json belongs to another input (delete checkpoint.json and \
+                     checkpoint.prev.json, or the whole output directory, to start over)",
+                    out.display()
+                ));
+            }
+            // Written before `Production.Time` left the hash: the same input.
+            cp.input_hash = hash;
+            cp.production_time = Some(input.production.time);
+        }
+        if cp.production_wall_seconds == 0.0 && cp.step > 0 {
+            // From before the per-phase timing: all but the preparation.
+            let prep = cp.prep["seconds"].as_f64().unwrap_or(0.0);
+            cp.production_wall_seconds = cp.wall_seconds - prep;
         }
         cp
+    } else if let Some(cp) = prepare(input, &ff, space, hash, stop)? {
+        cp
     } else {
-        prepare(input, &ff, space, hash, total)?
+        // Stopped during the preparation: no checkpoint is written; the
+        // rerun repeats the (deterministic) preparation from the seed.
+        return Ok(Outcome { finished: false, steps: 0 });
     };
-    if cp.step >= total {
+    if cp.step > total {
+        return Err(format!(
+            "Production.Time = {} is {total} steps, fewer than the {} steps already done \
+             (a run can be extended, not shortened)",
+            input.production.time, cp.step
+        ));
+    }
+    if cp.step == total {
         return Ok(Outcome { finished: true, steps: cp.step });
     }
     let wall0 = cp.wall_seconds;
@@ -411,27 +632,39 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     let mut kin = cp.kinetics.clone();
     let mut smp = cp.sampler.clone();
 
-    let mut series = Rows::open(&out.join("series.bin"), smp.series_rows, SERIES_COLUMNS.len())?;
-    let mode_cols = 1 + qs.len() * 8;
-    let mut modes = Rows::open(&out.join("modes.bin"), smp.modes_rows, mode_cols)?;
-    let mut profile_rows = match (&input.hex, &cp.profiles) {
-        (Some(h), Some(p)) => {
-            write_atomic(
-                &out.join("profiles.json"),
-                &serde_json::to_string_pretty(&serde_json::json!({
-                    "dtype": "<f8", "bins": h.bins, "lz": space.l[2], "area": space.l[0] * space.l[1],
-                    "flux": h.flux, "slabs": h.slabs, "block_time": block_k as f64 * input.dt,
-                    "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
-                    "bin_columns": nemd::BIN_COLUMNS.to_vec(),
-                }))
-                .unwrap(),
-            )?;
-            Some(Rows::open(&out.join("profiles.bin"), p.rows, 2 + nemd::BIN_COLUMNS.len() * h.bins)?)
-        }
-        _ => None,
+    let mut files = Outputs {
+        series: Rows::open(&out.join("series.bin"), smp.series_rows, SERIES_COLUMNS.len())?,
+        modes: Rows::open(&out.join("modes.bin"), smp.modes_rows, 1 + qs.len() * 8)?,
+        profiles: match (&input.hex, &cp.profiles) {
+            (Some(h), Some(p)) => {
+                write_atomic(
+                    &out.join("profiles.json"),
+                    &serde_json::to_string_pretty(&serde_json::json!({
+                        "dtype": "<f8", "bins": h.bins, "lz": space.l[2], "area": space.l[0] * space.l[1],
+                        "flux": h.flux, "slabs": h.slabs, "block_time": block_k as f64 * input.dt,
+                        "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
+                        "bin_columns": nemd::BIN_COLUMNS.to_vec(),
+                    }))
+                    .unwrap(),
+                )?;
+                Some(Rows::open(&out.join("profiles.bin"), p.rows, 2 + nemd::BIN_COLUMNS.len() * h.bins)?)
+            }
+            _ => None,
+        },
+        events: open_events(&out.join("events.csv"), smp.events_written, cp.events_bytes)?,
+        segments: if seg_k > 0 {
+            let layout = segment_layout(&smp.corr, obs_k as f64 * input.dt);
+            let cols = layout["columns"].as_u64().expect("columns") as usize;
+            let mut info = layout;
+            info["segment_time"] = serde_json::json!(seg_k as f64 * input.dt);
+            info["volume"] = serde_json::json!(space.volume());
+            info["temperature"] = serde_json::json!(input.temperature);
+            write_atomic(&out.join("correlators_segments.json"), &serde_json::to_string_pretty(&info).unwrap())?;
+            Some(Rows::open(&out.join("correlators_segments.bin"), smp.segment_rows, cols)?)
+        } else {
+            None
+        },
     };
-    let events_path = out.join("events.csv");
-    let mut events = open_events(&events_path, smp.events_written)?;
     write_atomic(
         &out.join("series.json"),
         &serde_json::to_string_pretty(&serde_json::json!({
@@ -450,42 +683,57 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     )?;
 
     let mut last_cp = Instant::now();
-    let u_h = input.potential.u_h;
+    // Wall time is booked to the phase (equilibration or production) at
+    // each checkpoint and at the end of the equilibration.
+    let mut tick = Instant::now();
+    let mut book = |seconds: &mut f64| {
+        *seconds += tick.elapsed().as_secs_f64();
+        tick = Instant::now();
+    };
+    let h_obs = obs_k as f64 * input.dt;
+    let h_msd = msd_k as f64 * input.dt;
+
+    // --- equilibration: production dynamics, nothing sampled --------------
+    let mut eq_step = cp.equilibration_step;
+    while eq_step < eq_total {
+        eq_step += 1;
+        let t = clock(eq_total - eq_step, input.dt);
+        advance(&mut eng, input, &k, hex_dq, eq_step, false, t, &mut rng, &mut kin, &mut cp);
+        kin.pending.clear();
+        if eq_step == eq_total {
+            book(&mut cp.equilibration_wall_seconds);
+            start_sampling(&mut cp, &mut eng, &mut kin, &mut smp, eq_total as f64 * input.dt);
+        }
+        let stopping = stop.load(Ordering::Relaxed);
+        if stopping || last_cp.elapsed().as_secs_f64() > input.checkpoint_every {
+            if eq_step < eq_total {
+                book(&mut cp.equilibration_wall_seconds);
+            }
+            cp.equilibration_step = eq_step;
+            cp.wall_seconds = wall0 + started.elapsed().as_secs_f64();
+            save(&out, &cp_path, input, &mut cp, &mut files, &mut eng, &rng, &kin, &smp, h_obs, h_msd)?;
+            last_cp = Instant::now();
+            if stopping {
+                return Ok(Outcome { finished: false, steps: 0 });
+            }
+        }
+    }
+    cp.equilibration_step = eq_step;
+
+    // --- production: dynamics and sampling --------------------------------
     let mut step = cp.step;
     while step < total {
-        let next = step + 1;
-        let observe = next.is_multiple_of(obs_k);
-        if observe {
-            eng.step::<true>(input.dt);
-        } else {
-            eng.step::<false>(input.dt);
-        }
-        step = next;
+        step += 1;
+        let observe = step.is_multiple_of(obs_k);
         let t = step as f64 * input.dt;
-        if let Ensemble::Csvr(tau) = input.production.ensemble {
-            eng.csvr(input.temperature, input.dt, tau, &mut rng);
-        }
-        if let (Some(h), Some(p)) = (&input.hex, &mut cp.profiles)
-            && step.is_multiple_of(h.period)
-        {
-            p.exchanged += nemd::exchange(&mut eng, h, hex_dq);
-        }
-        if step.is_multiple_of(kin_k) || observe {
-            let short = eng.forces.short.clone();
-            eng.molecules();
-            kin.update(&short, &eng.mol, input.offset, u_h, t);
-        }
-        if input.production.ensemble == Ensemble::Nve && step.is_multiple_of(restore_k) {
-            let f = restore_energy(&mut eng, cp.energy_target);
-            cp.restores += 1;
-            cp.restore_sum += (f - 1.0).abs();
-        }
+        advance(&mut eng, input, &k, hex_dq, step, observe, t, &mut rng, &mut kin, &mut cp);
         if observe {
-            sample(&mut eng, &kin, &mut smp, obs_k as f64 * input.dt);
+            sample(&mut eng, &kin, &mut smp, h_obs);
             if step.is_multiple_of(ser_k) {
                 let o = smp.last.expect("sampled");
                 let u_pot = eng.forces.energy;
                 let m = eng.molecules();
+                cp.max_abs_momentum = cp.max_abs_momentum.max(norm2(m.momentum()).sqrt());
                 let mut row = vec![
                     t,
                     u_pot,
@@ -498,14 +746,14 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                 row.extend_from_slice(&smp.integral[0..3]);
                 row.extend_from_slice(&smp.integral[3..12]);
                 row.extend_from_slice(&smp.integral[12..18]);
-                series.push(&row)?;
+                files.series.push(&row)?;
                 smp.series_rows += 1;
             }
             if step.is_multiple_of(mod_k) {
-                modes.push(&mode_row(&mut eng, &kin, &qs, t))?;
+                files.modes.push(&mode_row(&mut eng, &kin, &qs, t))?;
                 smp.modes_rows += 1;
             }
-            if let (Some(p), Some(rows)) = (&mut cp.profiles, &mut profile_rows) {
+            if let (Some(p), Some(rows)) = (&mut cp.profiles, &mut files.profiles) {
                 if step.is_multiple_of(prof_k) {
                     p.sample(&mut eng, &kin);
                 }
@@ -513,6 +761,12 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
                     rows.push(&p.take_row(t))?;
                 }
             }
+        }
+        if let Some(rows) = &mut files.segments
+            && step.is_multiple_of(seg_k)
+        {
+            rows.push(&segment_row(step, t, &smp))?;
+            smp.segment_rows += 1;
         }
         if step.is_multiple_of(msd_k) {
             let m = eng.molecules();
@@ -523,27 +777,16 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
             });
         }
         for ev in kin.pending.drain(..) {
-            writeln!(events, "{},{},{},{},{},{}", ev.t, ev.kind, ev.i, ev.j, ev.energy, ev.lifetime)
+            writeln!(files.events, "{},{},{},{},{},{}", ev.t, ev.kind, ev.i, ev.j, ev.energy, ev.lifetime)
                 .map_err(|e| e.to_string())?;
             smp.events_written += 1;
         }
         let stopping = stop.load(Ordering::Relaxed);
         if stopping || step == total || last_cp.elapsed().as_secs_f64() > input.checkpoint_every {
-            series.flush()?;
-            modes.flush()?;
-            if let Some(rows) = &mut profile_rows {
-                rows.flush()?;
-            }
-            events.flush().map_err(|e| e.to_string())?;
+            book(&mut cp.production_wall_seconds);
             cp.step = step;
-            cp.mol = eng.molecules().clone();
-            cp.dumbbells.clone_from(&eng.dumbbells);
-            cp.rng = rng.clone();
-            cp.kinetics = kin.clone();
-            cp.sampler = smp.clone();
             cp.wall_seconds = wall0 + started.elapsed().as_secs_f64();
-            write_atomic(&cp_path, &serde_json::to_string(&cp).map_err(|e| e.to_string())?)?;
-            write_results(&out, input, &cp, &eng, &kin, obs_k as f64 * input.dt, msd_k as f64 * input.dt)?;
+            save(&out, &cp_path, input, &mut cp, &mut files, &mut eng, &rng, &kin, &smp, h_obs, h_msd)?;
             last_cp = Instant::now();
             if stopping {
                 return Ok(Outcome { finished: false, steps: step });
@@ -553,24 +796,208 @@ pub fn run(input: &Input, base: &Path, stop: &Arc<AtomicBool>) -> Result<Outcome
     Ok(Outcome { finished: true, steps: step })
 }
 
-fn open_events(path: &Path, written: u64) -> Result<BufWriter<File>, String> {
-    // Keep the header and exactly `written` event lines.
+/// Step intervals of the dynamics: chemical-state updates (also on every
+/// observed step) and NVE energy restorations.
+struct Strides {
+    kin: u64,
+    restore: u64,
+}
+
+/// The output files written during production.
+struct Outputs {
+    series: Rows,
+    modes: Rows,
+    profiles: Option<Rows>,
+    events: BufWriter<File>,
+    segments: Option<Rows>,
+}
+
+impl Outputs {
+    /// Flush everything to disk; returns the length of `events.csv`.
+    fn sync(&mut self) -> Result<u64, String> {
+        self.series.flush()?;
+        self.modes.flush()?;
+        for rows in [&mut self.profiles, &mut self.segments].into_iter().flatten() {
+            rows.flush()?;
+        }
+        self.events.flush().map_err(|e| e.to_string())?;
+        let f = self.events.get_ref();
+        f.sync_data().map_err(|e| e.to_string())?;
+        Ok(f.metadata().map_err(|e| e.to_string())?.len())
+    }
+}
+
+/// The layout of a row of `correlators_segments.bin` (see
+/// [`segment_row`]); `h` is the time between correlator samples.
+fn segment_layout(corr: &MultiTau, h: f64) -> serde_json::Value {
+    let lags: Vec<f64> = corr.lag_grid().into_iter().map(|l| l as f64 * h).collect();
+    let c = corr.channels;
+    serde_json::json!({
+        "dtype": "<f8",
+        "columns": 3 + 18 + c + lags.len() * (1 + c),
+        "layout": "step, t, samples; flux integrals (IJ 3, IPV 9, IJD bound 3, IJD geometric 3, as in series.bin); \
+                   channel sums (mean = sum / samples); then per lag of `lags`: count, correlation sums per channel \
+                   (correlation = sums / count). All cumulative from the start of the sampling: the difference \
+                   of two rows is the segment between them.",
+        "channels": CORRELATOR_CHANNELS.to_vec(),
+        "lags": lags,
+    })
+}
+
+/// A snapshot of the cumulative correlator and flux integrals.
+fn segment_row(step: u64, t: f64, smp: &Sampler) -> Vec<f64> {
+    let corr = &smp.corr;
+    let mut row = vec![step as f64, t, corr.samples as f64];
+    row.extend_from_slice(&smp.integral);
+    row.extend_from_slice(&corr.sum);
+    for (count, sums) in corr.raw_slots() {
+        row.push(count);
+        row.extend_from_slice(sums);
+    }
+    row
+}
+
+/// The output clock: production starts at `t = 0`, so the equilibration
+/// step with `remaining` steps left ends at `t = -remaining dt`.
+fn clock(remaining: u64, dt: f64) -> f64 {
+    if remaining == 0 { 0.0 } else { -(remaining as f64 * dt) }
+}
+
+/// One time step of the production dynamics, the same in equilibration
+/// and production: integrator, CSVR thermostat, HEX exchange, chemical
+/// state, NVE energy restoration. `step` (from 1 in each phase) sets the
+/// strides; `t` is the output clock at the end of the step.
+#[allow(clippy::too_many_arguments)]
+fn advance(
+    eng: &mut Engine,
+    input: &Input,
+    k: &Strides,
+    hex_dq: f64,
+    step: u64,
+    observe: bool,
+    t: f64,
+    rng: &mut Xoshiro256PlusPlus,
+    kin: &mut Kinetics,
+    cp: &mut Checkpoint,
+) {
+    if observe {
+        eng.step::<true>(input.dt);
+    } else {
+        eng.step::<false>(input.dt);
+    }
+    if let Ensemble::Csvr(tau) = input.production.ensemble {
+        eng.csvr(input.temperature, input.dt, tau, rng);
+    }
+    if let (Some(h), Some(p)) = (&input.hex, &mut cp.profiles)
+        && step.is_multiple_of(h.period)
+    {
+        p.exchanged += nemd::exchange(eng, h, hex_dq);
+    }
+    if step.is_multiple_of(k.kin) || observe {
+        eng.molecules(); // brings `eng.mol` up to date
+        kin.update(&eng.forces.short, &eng.mol, input.offset, input.potential.u_h, t);
+    }
+    if input.production.ensemble == Ensemble::Nve && step.is_multiple_of(k.restore) {
+        let f = restore_energy(eng, cp.energy_target);
+        cp.restores += 1;
+        cp.restore_sum += (f - 1.0).abs();
+    }
+}
+
+/// End of the equilibration: everything sampled starts afresh, the
+/// dynamics continues. The bound partners are kept (bond ages run on);
+/// the event counters, the energy-restoration statistics and the HEX
+/// profile accumulators restart; the NVE energy target becomes the
+/// current total energy.
+fn start_sampling(cp: &mut Checkpoint, eng: &mut Engine, kin: &mut Kinetics, smp: &mut Sampler, time: f64) {
+    smp.reset_statistics();
+    kin.core_entries = 0;
+    kin.associations = 0;
+    kin.dissociations = 0;
+    kin.conflicts = 0;
+    kin.pending.clear();
+    cp.energy_target = eng.total_energy();
+    cp.restores = 0;
+    cp.restore_sum = 0.0;
+    if let Some(p) = &mut cp.profiles {
+        *p = Profiles::new(p.bins);
+    }
+    cp.prep["equilibration"] = serde_json::json!({
+        "time": time, "energy_target": cp.energy_target, "bound": kin.bound(), "geometric": kin.geometric(),
+    });
+}
+
+/// Write a checkpoint of the current state and the results so far.
+#[allow(clippy::too_many_arguments)]
+fn save(
+    out: &Path,
+    cp_path: &Path,
+    input: &Input,
+    cp: &mut Checkpoint,
+    files: &mut Outputs,
+    eng: &mut Engine,
+    rng: &Xoshiro256PlusPlus,
+    kin: &Kinetics,
+    smp: &Sampler,
+    h_obs: f64,
+    h_msd: f64,
+) -> Result<(), String> {
+    cp.events_bytes = files.sync()?;
+    cp.mol = eng.molecules().clone();
+    cp.dumbbells.clone_from(&eng.dumbbells);
+    cp.rng = rng.clone();
+    cp.kinetics = kin.clone();
+    cp.sampler = smp.clone();
+    write_checkpoint(cp_path, cp)?;
+    write_results(out, input, cp, eng, kin, h_obs, h_msd)
+}
+
+/// Header line of `events.csv`.
+const EVENTS_HEADER: &str = "t,kind,i,j,energy,lifetime\n";
+
+/// Open `events.csv` for appending at the state of the checkpoint: cut to
+/// `bytes` bytes, or (`bytes == 0`: a fresh run or a checkpoint from
+/// before `events_bytes` existed) to the header and `written` lines. A file
+/// shorter than the checkpoint says is an error.
+fn open_events(path: &Path, written: u64, bytes: u64) -> Result<BufWriter<File>, String> {
+    let err = |e: std::io::Error| format!("{}: {e}", path.display());
+    if bytes > 0 {
+        let f = OpenOptions::new().append(true).open(path).map_err(err)?;
+        let found = f.metadata().map_err(err)?.len();
+        if found < bytes {
+            return Err(format!(
+                "{}: {found} bytes, but the checkpoint counts {bytes} bytes (the file was truncated)",
+                path.display()
+            ));
+        }
+        f.set_len(bytes).map_err(err)?;
+        return Ok(BufWriter::new(f));
+    }
     let text = std::fs::read_to_string(path).unwrap_or_default();
-    let mut keep = String::new();
-    for line in text.lines().take(1 + written as usize) {
+    let mut keep = String::from(EVENTS_HEADER);
+    let mut lines = 0;
+    for line in text.lines().skip(1).take(written as usize) {
         keep.push_str(line);
         keep.push('\n');
+        lines += 1;
     }
-    if keep.is_empty() {
-        keep = "t,kind,i,j,energy,lifetime\n".into();
+    if lines < written {
+        return Err(format!(
+            "{}: {lines} event lines, but the checkpoint counts {written} (the file was truncated)",
+            path.display()
+        ));
     }
-    std::fs::write(path, keep).map_err(|e| e.to_string())?;
-    let f = OpenOptions::new().append(true).open(path).map_err(|e| e.to_string())?;
+    write_atomic(path, &keep)?;
+    let f = OpenOptions::new().append(true).open(path).map_err(err)?;
     Ok(BufWriter::new(f))
 }
 
-/// Preparation from a fresh random state; returns the production start.
-fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) -> Result<Checkpoint, String> {
+/// Langevin steps between two looks at the stop flag in the preparation.
+const PREPARATION_STOP_CHECK: u64 = 1000;
+
+/// Preparation from a fresh random state; returns the production start,
+/// or `None` if `stop` was raised before it finished.
+fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, stop: &AtomicBool) -> Result<Option<Checkpoint>, String> {
     let mut rng = Xoshiro256PlusPlus::seed_from_u64(input.seed);
     let (s, u) = init::random_gas(&ff.model, &space, input.n, input.dimers, input.temperature, &mut rng)?;
     let (v, w) = init::maxwell(&u, input.inertia, input.temperature, &mut rng);
@@ -580,7 +1007,10 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
     let dt = p.dt.unwrap_or(input.dt);
     let steps = (p.langevin_time / dt).round() as u64;
     let t0 = Instant::now();
-    for _ in 0..steps {
+    for i in 0..steps {
+        if i % PREPARATION_STOP_CHECK == 0 && stop.load(Ordering::Relaxed) {
+            return Ok(None);
+        }
         eng.step_langevin(dt, input.temperature, p.friction, &mut rng);
     }
     // Kinetic energy to its canonical mean: the production energy.
@@ -591,20 +1021,22 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
         *v = scale(*v, f);
     }
     let energy_target = eng.total_energy();
+    let eq_steps = input.equilibration_steps();
     let prep_info = serde_json::json!({
         "langevin_steps": steps, "dt": dt, "seconds": t0.elapsed().as_secs_f64(),
         "dimers_inserted": input.dimers, "energy_target": energy_target,
         "list_builds": eng.list.builds,
+        "equilibration_steps": eq_steps, "equilibration_time": eq_steps as f64 * input.dt,
     });
     // Production integrator.
     let mut prod = Engine::new(eng.mol.clone(), *ff, input.integrator, input.skin);
     prod.compute::<false>();
     let mut kinetics = Kinetics::new(input.n, input.kinetics);
-    kinetics.prime(&prod.forces.short, 0.0);
+    // Bonds present at the end of the preparation date from its time.
+    kinetics.prime(&prod.forces.short, clock(eq_steps, input.dt));
     let [p_, m_, levels] = input.sampling.correlator;
     let msd_blocks = ((input.production.time / input.sampling.msd_stride).max(10.0).log10()).ceil() as usize + 1;
-    let _ = total;
-    Ok(Checkpoint {
+    Ok(Some(Checkpoint {
         input_hash: hash,
         step: 0,
         mol: prod.molecules().clone(),
@@ -616,11 +1048,12 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
             integral: [0.0; 18],
             last: None,
             avg: Averages::default(),
-            msd: OrderN::new(msd_blocks, 10),
-            msd_sum: vec![vec![0.0; 10]; msd_blocks],
+            msd: OrderN::new(msd_blocks, MSD_PER_BLOCK),
+            msd_sum: vec![vec![0.0; MSD_PER_BLOCK]; msd_blocks],
             series_rows: 0,
             modes_rows: 0,
             events_written: 0,
+            segment_rows: 0,
         },
         energy_target,
         restores: 0,
@@ -628,7 +1061,13 @@ fn prepare(input: &Input, ff: &ForceField, space: Space, hash: u64, total: u64) 
         profiles: input.hex.as_ref().map(|h| Profiles::new(h.bins)),
         wall_seconds: 0.0,
         prep: prep_info,
-    })
+        events_bytes: 0,
+        equilibration_step: 0,
+        production_time: Some(input.production.time),
+        equilibration_wall_seconds: 0.0,
+        production_wall_seconds: 0.0,
+        max_abs_momentum: 0.0,
+    }))
 }
 
 /// Scale all velocities so the total energy equals `target` exactly;
@@ -820,6 +1259,23 @@ fn write_results(
         "preparation": cp.prep,
         "hex_energy_added": cp.profiles.as_ref().map(|p| p.exchanged),
     });
+    // Equilibration, production-only timing (the cost per molecule and
+    // step for hpc/cost.py), momentum check and where the run ran.
+    let more = serde_json::json!({
+        "equilibration_steps": cp.equilibration_step,
+        "equilibration_time": cp.equilibration_step as f64 * input.dt,
+        "equilibration_wall_seconds": cp.equilibration_wall_seconds,
+        "production_wall_seconds": cp.production_wall_seconds,
+        "us_per_molecule_step_production": cp.production_wall_seconds / (cp.step.max(1) as f64 * input.n as f64) * 1e6,
+        "max_abs_momentum": cp.max_abs_momentum,
+        "host": host_name(),
+        "slurm_job_id": std::env::var("SLURM_JOB_ID").ok(),
+        "slurm_array_task_id": std::env::var("SLURM_ARRAY_TASK_ID").ok(),
+    });
+    let mut summary = summary;
+    if let (Some(s), serde_json::Value::Object(m)) = (summary.as_object_mut(), more) {
+        s.extend(m);
+    }
     write_atomic(&out.join("summary.json"), &serde_json::to_string_pretty(&summary).unwrap())?;
     write_atomic(&out.join("input.used.json"), &serde_json::to_string_pretty(input).unwrap())?;
     // censored bonds (alive at the last checkpoint)
@@ -828,6 +1284,15 @@ fn write_results(
         let _ = writeln!(text, "{i},{j},{age}");
     }
     write_atomic(&out.join("censored.csv"), &text)
+}
+
+/// The name of the machine (Linux: the kernel's host name).
+fn host_name() -> String {
+    std::fs::read_to_string("/proc/sys/kernel/hostname")
+        .map(|s| s.trim().to_string())
+        .ok()
+        .or_else(|| std::env::var("HOSTNAME").ok())
+        .unwrap_or_else(|| "unknown".into())
 }
 
 /// Install SIGTERM/SIGINT/SIGUSR1 handlers that request a checkpointed
