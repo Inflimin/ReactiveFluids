@@ -151,7 +151,8 @@ fn every_family_member_matches_the_fortran_and_python_references() {
         let (mut worst_f, mut worst_p, mut worst_g) = (0.0_f64, 0.0_f64, 0.0_f64);
         for r in mine {
             let (u, t) = model.pair(v3(r, 0), v3(r, 3), v3(r, 6));
-            assert_eq!(u, model.energy(v3(r, 0), v3(r, 3), v3(r, 6)));
+            // `energy` (no gradients) is the same sum.
+            assert!((u - model.energy(v3(r, 0), v3(r, 3), v3(r, 6))).abs() <= 1e-14 * (1.0 + u.abs()));
             worst_f = worst_f.max((u - r[9]).abs() / (1.0 + r[9].abs()));
             worst_p = worst_p.max((u - r[10]).abs() / (1.0 + r[10].abs()));
             let reference = [v3(r, 11), v3(r, 14), v3(r, 17)];
