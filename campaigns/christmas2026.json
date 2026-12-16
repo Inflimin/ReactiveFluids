@@ -1,5 +1,8 @@
 {
  "family": "data/family_geometry.json",
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "DimersModel": "finite_density",
+ "finite_density": "data/finite_density_K.json",
  "base": {
   "Integrator": "Rattle",
   "N": 1024,

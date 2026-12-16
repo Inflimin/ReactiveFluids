@@ -1,0 +1,27 @@
+{
+ "description": "Equilibrium constant at finite density relative to the dilute limit, used by hpc/make_campaign.py ('Dimers': 'auto') to start runs at the measured equilibrium composition.",
+ "definition": "K = n_D / n_M^2 = N_D V / (N - 2 N_D)^2 with N_D the mean number of geometric dimers (centre distance r < 0.8, the MC convention of data/family_geometry.json), N molecules, V = N / Density. The factor used by make_campaign is c = K / K_ref_T1 with K_ref_T1 = 2.691657652114478 (data/family_geometry.json, reference.K_ref_T1). K is computed from 'dimers' and 'N'; 'K_doc' is the rounded value printed in docs/PILOT_RESULTS.md, kept only as a cross-check.",
+ "temperature": 1.0,
+ "member": "B7 (MD and MC). The barrier family is matched at finite density: B7, B10 and B20 give the same MC dimer count within the seed scatter of about +-0.6 (docs/PILOT_RESULTS.md section 2), so the same c(rho) is applied to every member.",
+ "temperature_dependence": "Not measured. make_campaign assumes c(rho) is independent of T on the grid 0.9-1.1 and multiplies it with the dilute van 't Hoff K(T) of each member (estimate).",
+ "lookup": "An entry whose 'N' equals the run's N is used; otherwise the entry with 'N': null (the large-system value) of that density. A density not in the table is an error.",
+ "densities": {
+  "0.01": [
+   {"N": null, "N_measured": 2048, "dimers": 50.6, "K_doc": 2.73,
+    "source": "docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)"}
+  ],
+  "0.02": [
+   {"N": null, "N_measured": 2048, "dimers": 97.3, "K_doc": 2.90,
+    "source": "docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)"},
+   {"N": 256, "N_measured": 256, "dimers": 12.33, "K_doc": null,
+    "source": "docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)"}
+  ],
+  "0.03": [
+   {"N": null, "N_measured": 2048, "dimers": 113.8, "K_doc": 2.34, "uncertain": true,
+    "source": "docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR)",
+    "note": "Depends on N (about 3.1 at N = 256) and is affected by slowly relaxing clusters near coexistence; two MC runs at N = 2048 gave 116 and 135 dimers. Used for N other than 256 only as a starting value; the reactive members relax from it, B20 keeps it."},
+   {"N": 256, "N_measured": 256, "dimers": 17.79, "K_doc": null,
+    "source": "docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)"}
+  ]
+ }
+}
