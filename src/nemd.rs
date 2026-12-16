@@ -52,7 +52,8 @@ fn hundred() -> f64 {
 
 impl Hex {
     pub fn check(&self) -> Result<(), String> {
-        if self.slabs < 2 || self.slabs % 2 != 0 || self.bins == 0 || self.bins % self.slabs != 0 || self.period == 0 {
+        let even = self.slabs >= 2 && self.slabs.is_multiple_of(2);
+        if !even || self.bins == 0 || !self.bins.is_multiple_of(self.slabs) || self.period == 0 {
             return Err("Hex: Slabs must be even, Bins a multiple of Slabs, Period >= 1".into());
         }
         Ok(())
@@ -182,7 +183,7 @@ mod tests {
             };
             let (h0, c0, p0) = (slab_energy(&mut eng, 2), slab_energy(&mut eng, 0), eng.molecules().momentum());
             let e0 = eng.total_energy();
-            assert_eq!(exchange(&mut eng, &hex, 0.7), 0.7);
+            assert!((exchange(&mut eng, &hex, 0.7) - 0.7).abs() < f64::EPSILON);
             let (h1, c1, p1) = (slab_energy(&mut eng, 2), slab_energy(&mut eng, 0), eng.molecules().momentum());
             assert!((h1 - h0 - 0.7).abs() < 1e-12 && (c0 - c1 - 0.7).abs() < 1e-12, "{integrator:?}");
             assert!((0..3).all(|k| (p1[k] - p0[k]).abs() < 1e-12));
