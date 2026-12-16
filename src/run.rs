@@ -230,6 +230,17 @@ struct Averages {
     pressure2: f64,
     max_bond_error: f64,
     max_rotor_error: f64,
+    /// Geometric dimer pairs (r < r_geom): count, sum of pair energies,
+    /// of their squares and of r (internal statistics; fast to converge,
+    /// so the sharpest test of timestep bias against exact quadrature).
+    #[serde(default)]
+    geom_pairs: f64,
+    #[serde(default)]
+    geom_pair_u: f64,
+    #[serde(default)]
+    geom_pair_u2: f64,
+    #[serde(default)]
+    geom_pair_r: f64,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -704,6 +715,13 @@ fn sample(eng: &mut Engine, kin: &Kinetics, smp: &mut Sampler, h: f64) {
     a.nd_bound += nb;
     a.pressure += ptr;
     a.pressure2 += ptr * ptr;
+    let rg2 = kin.cfg.r_geom * kin.cfg.r_geom;
+    for p in eng.forces.short.iter().filter(|p| p.r2 < rg2) {
+        a.geom_pairs += 1.0;
+        a.geom_pair_u += p.energy;
+        a.geom_pair_u2 += p.energy * p.energy;
+        a.geom_pair_r += p.r2.sqrt();
+    }
     a.max_bond_error = a.max_bond_error.max(eng.bond_error());
     a.max_rotor_error = a.max_rotor_error.max(m.rotor_errors().0);
 }
@@ -786,6 +804,10 @@ fn write_results(
         "nd_geom": nd, "nm_geom": nm,
         "K_geom_ratio_of_means": vol * nd / (nm * nm),
         "nd_bound": a.nd_bound / n,
+        "geom_pair_energy_mean": a.geom_pair_u / a.geom_pairs.max(1.0),
+        "geom_pair_energy_var": a.geom_pair_u2 / a.geom_pairs.max(1.0) - (a.geom_pair_u / a.geom_pairs.max(1.0)).powi(2),
+        "geom_pair_r_mean": a.geom_pair_r / a.geom_pairs.max(1.0),
+        "geom_pair_samples": a.geom_pairs,
         "associations": kin.associations, "dissociations": kin.dissociations,
         "core_entries": kin.core_entries, "conflicts": kin.conflicts,
         "bonds_alive": kin.censored(cp.step as f64 * input.dt).len(),
