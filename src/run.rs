@@ -756,10 +756,12 @@ fn write_results(
     write_atomic(&out.join("censored.csv"), &text)
 }
 
-/// Install SIGTERM/SIGINT handlers that request a checkpointed stop.
+/// Install SIGTERM/SIGINT/SIGUSR1 handlers that request a checkpointed
+/// stop (Slurm sends SIGUSR1 before the wall-time limit with
+/// `--signal=B:USR1@<seconds>`).
 pub fn stop_flag() -> Arc<AtomicBool> {
     let flag = Arc::new(AtomicBool::new(false));
-    for sig in [signal_hook::consts::SIGTERM, signal_hook::consts::SIGINT] {
+    for sig in [signal_hook::consts::SIGTERM, signal_hook::consts::SIGINT, signal_hook::consts::SIGUSR1] {
         signal_hook::flag::register(sig, Arc::clone(&flag)).expect("signal handler");
     }
     flag
