@@ -198,3 +198,42 @@ fn the_molecular_virial_is_sum_x_f_for_an_isolated_cluster() {
         assert!((w[k] - xf[k]).abs() < 1e-10 * scale_w, "component {k}: {} vs {}", w[k], xf[k]);
     }
 }
+
+/// Velocity Verlet with exact free rotation (rotor) and RATTLE are time
+/// reversible: flipping all velocities after `n` steps and integrating `n`
+/// more returns to the start (up to the growth of rounding errors).
+#[test]
+fn integrators_are_time_reversible() {
+    for integ in [Integrator::Rotor, Integrator::Rattle] {
+        let mut e = system(80, 7.5, 25, integ, 4);
+        let start = e.molecules().clone();
+        let steps = 400;
+        for _ in 0..steps {
+            e.step::<false>(1e-4);
+        }
+        // flip all velocities
+        e.molecules();
+        for v in e.mol.v.iter_mut().chain(e.mol.w.iter_mut()) {
+            *v = scale(*v, -1.0);
+        }
+        if let Some(d) = &mut e.dumbbells {
+            for v in d.v1.iter_mut().chain(d.v2.iter_mut()) {
+                *v = scale(*v, -1.0);
+            }
+        }
+        for _ in 0..steps {
+            e.step::<false>(1e-4);
+        }
+        let end = e.molecules().clone();
+        let mut dx = 0.0_f64;
+        let mut du = 0.0_f64;
+        let mut dv = 0.0_f64;
+        for i in 0..start.n() {
+            dx = dx.max(norm(sub(start.unwrapped(i), end.unwrapped(i))));
+            du = du.max(norm(sub(start.u[i], end.u[i])));
+            dv = dv.max(norm(add(start.v[i], end.v[i]))).max(norm(add(start.w[i], end.w[i])));
+        }
+        eprintln!("{integ:?}: reversibility errors x {dx:e} u {du:e} v,w {dv:e}");
+        assert!(dx < 1e-8 && du < 1e-8 && dv < 1e-6, "{integ:?} is not time reversible");
+    }
+}
