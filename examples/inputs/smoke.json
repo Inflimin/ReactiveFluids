@@ -1,0 +1,28 @@
+{
+ "Label": "smoke B7 (dW 7.0), rho 0.02, T 1, RATTLE",
+ "Potential": {
+  "eps_b": 9.24439936761328,
+  "sigma_b": 0.534539,
+  "r_h": 0.85,
+  "u_h": -0.09004453867930123,
+  "theta_max_deg": 27.0,
+  "dtheta_deg": 3.0,
+  "r_cut": 2.5
+ },
+ "Integrator": "Rattle",
+ "N": 256,
+ "Density": 0.02,
+ "Temperature": 1.0,
+ "Dimers": 11,
+ "Seed": 1,
+ "Dt": 0.00025,
+ "Preparation": {
+  "LangevinTime": 20.0,
+  "Dt": 0.000125
+ },
+ "Production": {
+  "Time": 200.0,
+  "Ensemble": "Nve"
+ },
+ "Output": "out"
+}
