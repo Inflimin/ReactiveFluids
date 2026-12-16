@@ -28,19 +28,29 @@ from __future__ import annotations
 
 import argparse
 import csv
-import importlib.util
 import json
 import math
 import re
 import sys
+import types
 from pathlib import Path
 
 import numpy as np
 
-_spec = importlib.util.spec_from_file_location("analyse", Path(__file__).resolve().parent / "analyse.py")
-analyse = importlib.util.module_from_spec(_spec)
-sys.modules["analyse"] = analyse
-_spec.loader.exec_module(analyse)
+
+def _load_analyse() -> types.ModuleType:
+    """tools/analyse.py, compiled from its source (python3 -I does not put
+    the script's directory on sys.path; compiling directly also avoids a
+    stale __pycache__ entry after an edit within the same second)."""
+    path = Path(__file__).resolve().parent / "analyse.py"
+    mod = types.ModuleType("analyse")
+    mod.__file__ = str(path)
+    sys.modules["analyse"] = mod   # dataclasses look the module up by name
+    exec(compile(path.read_text(), str(path), "exec"), mod.__dict__)  # noqa: S102 (our own file)
+    return mod
+
+
+analyse = _load_analyse()
 
 #: Label written by hpc/make_campaign.py: "<group> <name>_r<replica> (dW ...)".
 LABEL = re.compile(r"^(?P<group>\S+) (?P<name>\S+)_r(?P<rep>\d+)(?:\s|$)")

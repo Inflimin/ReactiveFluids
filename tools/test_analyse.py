@@ -21,7 +21,6 @@ below 0.5 % and a spread of deviation / SE of 0.85-1.23.
 
 from __future__ import annotations
 
-import importlib.util
 import itertools
 import json
 import math
@@ -29,6 +28,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import types
 from pathlib import Path
 
 import numpy as np
@@ -37,15 +37,18 @@ HERE = Path(__file__).resolve().parent
 
 
 def _load(name: str):
-    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
+    """Compile tools/<name>.py from source (never a cached .pyc, which can
+    be stale after an edit within the same second)."""
+    path = HERE / f"{name}.py"
+    mod = types.ModuleType(name)
+    mod.__file__ = str(path)
+    sys.modules[name] = mod   # dataclasses look the module up by name
+    exec(compile(path.read_text(), str(path), "exec"), mod.__dict__)  # noqa: S102 (our own file)
     return mod
 
 
-A = _load("analyse")
 AGG = _load("aggregate")
+A = sys.modules["analyse"]   # loaded by aggregate.py: one module, one GKData class
 
 CHECKS = 0
 
