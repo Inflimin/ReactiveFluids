@@ -17,7 +17,7 @@ git clone https://github.com/Inflimin/ReactiveFluids.git && cd ReactiveFluids
 hpc/build.sh
 ```
 
-`hpc/build.sh` needs Rust >= 1.87 (its header shows how to install a user
+`hpc/build.sh` needs Rust >= 1.88 (its header shows how to install a user
 toolchain). It refuses a working tree with uncommitted changes
 (`RF_ALLOW_DIRTY=1` overrides, for tests only) and writes
 `hpc/bin/rfmd-<cpu>.provenance.json` (git describe, `rustc -V`, RUSTFLAGS,
