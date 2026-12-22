@@ -5,3 +5,4 @@ __pycache__/
 *.pyc
 /.claude/
 /examples/inputs/out/
+/hpc/bin/

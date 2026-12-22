@@ -130,10 +130,13 @@ def initial_dimers(model: str, row: dict, inp: dict, fdk: FiniteDensityK | None)
 
 
 def git_state() -> tuple[str, bool]:
-    """(git describe of the repository, True if the tree has uncommitted changes)."""
+    """(git describe of the repository, True if a tracked file has uncommitted changes).
+
+    Untracked files (build output, scratch) do not count, as in hpc/build.sh.
+    """
     describe = subprocess.run(["git", "-C", str(REPO), "describe", "--always", "--dirty"],
                               capture_output=True, text=True).stdout.strip()
-    status = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"],
+    status = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain", "--untracked-files=no"],
                             capture_output=True, text=True)
     if status.returncode != 0:
         raise SystemExit(f"git status failed in {REPO}: {status.stderr.strip()}")
