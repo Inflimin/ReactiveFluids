@@ -34,8 +34,10 @@ cluster, so check once:
 - whether `sbatch` works from a compute node (the batch script resubmits
   itself from there; if not, use `hpc/resubmit.sh` from a login node);
 - `bash --version` on a compute node: the worker uses `wait -n -p` with
-  bash >= 5.1 and falls back to polling its runs once a second on older
-  bash (RHEL 8 has 4.4), which works but is slower to notice a finished run;
+  bash >= 5.1 patch 10 and polls its runs once a second on older bash (RHEL 9
+  has 5.1.8, whose `wait -n` breaks after a trapped signal: the worker would
+  spin forever after a stop; it now polls there, and falls back to polling if
+  `wait -n` misbehaves anyway);
 - that `flock` locks on the campaign file system are seen by all nodes
   (a Lustre client mounted with `localflock` would make them node-local).
 

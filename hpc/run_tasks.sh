@@ -29,9 +29,14 @@
 # Exit status: 3 if any run is unfinished (resubmit), else 1 if any run
 # FAILED, else 0 (every run DONE, or busy in another worker).
 #
-# Needs bash >= 4.3 and flock (util-linux). With bash >= 5.1 the worker waits
-# with `wait -n -p`; with older bash (RHEL 8 has 4.4) it polls its launchers
-# every second with `kill -0` instead. RF_WAIT_POLL=1 forces the polling path.
+# Needs bash >= 4.3 and flock (util-linux). With bash >= 5.1 patch 10 the
+# worker waits with `wait -n -p`; with older bash it polls its launchers every
+# second with `kill -0` instead. Patch 10 matters: before it, a `wait -n`
+# interrupted by a trapped signal (our USR1/TERM forward) breaks every later
+# `wait -n`, and the worker spins forever (seen on DelftBlue, bash 5.1.8 of
+# RHEL 9). As a second guard, a `wait -n` that returns without naming a child
+# and without a signal switches the worker to polling. RF_WAIT_POLL=1 forces
+# the polling path, RF_WAIT_POLL=0 forces `wait -n`.
 # RFMD overrides the binary (default hpc/bin/rfmd).
 set -uo pipefail
 
@@ -47,11 +52,11 @@ command -v flock >/dev/null || { echo "run_tasks: flock not found" >&2; exit 1; 
 bin=$(cd "$(dirname "$bin")" && pwd)/$(basename "$bin")   # launchers cd into the run directory
 bin_sha=$(sha256sum "$bin" | cut -c1-64)
 host=$(hostname)
-if [ "${RF_WAIT_POLL:-0}" = 1 ] || (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] < 501 )); then
-    poll=1
-else
-    poll=0
-fi
+case ${RF_WAIT_POLL:-} in
+    1) poll=1 ;;
+    0) poll=0 ;;   # force `wait -n` (tests of the guard below)
+    *) poll=$(( BASH_VERSINFO[0] * 10000 + BASH_VERSINFO[1] * 100 + BASH_VERSINFO[2] < 50110 )) ;;
+esac
 dirs=()
 [ "$count" -gt 0 ] && mapfile -t dirs < <(sed -n "$((first + 1)),$((first + count))p" "$list")
 
@@ -146,8 +151,14 @@ wait_any() {
         if [ "$poll" = 0 ]; then
             p=
             wait -n -p p "${!dir_of[@]}"; rc=$?
-            # A trapped signal interrupts wait (rc > 128, p not set): wait again.
-            [ -n "${p:-}" ] && { reaped_pid=$p; reaped_rc=$rc; }
+            if [ -n "${p:-}" ]; then
+                reaped_pid=$p; reaped_rc=$rc
+            elif [ "$rc" -le 128 ]; then
+                # Neither a child nor a trapped signal (rc > 128, wait again):
+                # this bash's `wait -n` is broken, so poll from now on.
+                echo "run_tasks: wait -n returned $rc without a child; polling instead" >&2
+                poll=1
+            fi
         else
             for p in "${!dir_of[@]}"; do
                 if ! kill -0 "$p" 2>/dev/null; then
