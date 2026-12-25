@@ -812,9 +812,12 @@ def structure(out: Path, n_mol: int, skip: float) -> dict:
     if len(raw) < 4:
         return {}
     res = {}
-    kmag = np.linalg.norm(qs, axis=1)
-    for k in sorted(set(np.round(kmag, 6))):
-        idx = np.where(np.isclose(kmag, k))[0]
+    # Group the wave vectors by |k| rounded to 6 decimals. (Comparing |k| with
+    # the rounded value by np.isclose missed small |k| in long HEX boxes, where
+    # rounding moves |k| by more than isclose's relative tolerance.)
+    kround = np.round(np.linalg.norm(qs, axis=1), 6)
+    for k in sorted(set(kround)):
+        idx = np.where(kround == k)[0]
         sk = np.mean([raw[:, 1 + 8 * i] ** 2 + raw[:, 2 + 8 * i] ** 2 for i in idx], axis=0) / n_mol
         h = len(sk) // 2
         res[f"S({k:.4f})"] = (float(sk.mean()), float(sk[:h].mean()), float(sk[h:].mean()))
