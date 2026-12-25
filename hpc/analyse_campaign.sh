@@ -17,8 +17,10 @@
 # and OUT_DIR.tar.gz next to it (a few MB, no trajectories). The analysis is
 # CPU-bound for some minutes: run it on a compute node, e.g.
 #
-#   srun --account=ACCOUNT --partition=compute-p1 --cpus-per-task=8 --time=01:00:00 \
-#        hpc/analyse_campaign.sh CAMPAIGN_DIR
+#   srun --account=ACCOUNT --partition=compute-p1 --ntasks=1 --cpus-per-task=8 \
+#        --mem-per-cpu=2G --time=01:00:00 hpc/analyse_campaign.sh CAMPAIGN_DIR
+#
+# (DelftBlue refuses srun without --ntasks and --mem-per-cpu.)
 #
 # Runs without summary.json are skipped and listed in logs/skipped.txt.
 # PARALLEL (default: SLURM_CPUS_PER_TASK, else 4) analyse.py processes run at once.
