@@ -31,7 +31,7 @@ out=${2:-$camp/analysis}
 repo=$(cd "$(dirname "$0")/.." && pwd)
 par=${PARALLEL:-${SLURM_CPUS_PER_TASK:-4}}
 python3 -I -c "import numpy" 2>/dev/null || {
-    echo "analyse_campaign: python3 has no numpy (on DelftBlue try: module load 2024r1 python py-numpy, or pip install --user numpy)" >&2; exit 1; }
+    echo "analyse_campaign: python3 has no numpy (on DelftBlue try: module load 2026 cpu python py-numpy, or pip install --user numpy)" >&2; exit 1; }
 mkdir -p "$out"/{runs,pooled,hex,inputs,summaries,logs}
 : >"$out/logs/skipped.txt"
 
