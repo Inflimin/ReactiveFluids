@@ -30,8 +30,12 @@ camp=$(cd "$1" && pwd)
 out=${2:-$camp/analysis}
 repo=$(cd "$(dirname "$0")/.." && pwd)
 par=${PARALLEL:-${SLURM_CPUS_PER_TASK:-4}}
-python3 -I -c "import numpy" 2>/dev/null || {
-    echo "analyse_campaign: python3 has no numpy (on DelftBlue try: module load 2026 cpu python py-numpy, or pip install --user numpy)" >&2; exit 1; }
+# Not `python3 -I`: it ignores PYTHONPATH, which is how environment modules
+# (DelftBlue: module load 2026 cpu python py-numpy) provide numpy. -P (Python
+# >= 3.11) still keeps the current directory off sys.path.
+if python3 -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then py=(python3 -P); else py=(python3); fi
+"${py[@]}" -c "import numpy" 2>/dev/null || {
+    echo "analyse_campaign: python3 has no numpy; load it before submitting (on DelftBlue: module load 2026 cpu python py-numpy)" >&2; exit 1; }
 mkdir -p "$out"/{runs,pooled,hex,inputs,summaries,logs}
 : >"$out/logs/skipped.txt"
 
@@ -52,17 +56,18 @@ done
 echo "analyse_campaign: ${#todo[@]} runs with a summary, $(wc -l <"$out/logs/skipped.txt") skipped; $par at a time"
 
 # 1. analyse.py per run (independent, so in parallel).
-export repo out
+pycmd="${py[*]}"   # the sh -c below sees no bash arrays; the words contain no spaces
+export repo out pycmd
 printf '%s\n' "${todo[@]}" | xargs -P "$par" -I{} sh -c '
     d=$1; g=$(basename "$(dirname "$d")"); r=$(basename "$d")
-    python3 -I "$repo/tools/analyse.py" "$d/out" --json "$out/runs/$g/$r.json" \
+    $pycmd "$repo/tools/analyse.py" "$d/out" --json "$out/runs/$g/$r.json" \
         >"$out/runs/$g/$r.txt" 2>&1 || echo "analyse.py failed: $d" >>"$out/logs/errors.txt"' _ {}
 
 # 2. aggregate.py per group, from the per-run JSON files.
 for gdir in "$out"/runs/*/; do
     g=$(basename "$gdir")
     ls "$gdir"*.json >/dev/null 2>&1 || continue
-    python3 -I "$repo/tools/aggregate.py" "$gdir"*.json --outdir "$out/pooled/$g" \
+    "${py[@]}" "$repo/tools/aggregate.py" "$gdir"*.json --outdir "$out/pooled/$g" \
         >"$out/logs/aggregate_$g.log" 2>&1 || echo "aggregate.py failed: $g" >>"$out/logs/errors.txt"
 done
 
@@ -71,12 +76,12 @@ for d in "${todo[@]}"; do
     [ -f "$d/out/profiles.json" ] || continue
     g=$(basename "$(dirname "$d")"); r=$(basename "$d")
     mkdir -p "$out/hex/$g"
-    python3 -I "$repo/tools/hex.py" "$d/out" --json "$out/hex/$g/$r.json" \
+    "${py[@]}" "$repo/tools/hex.py" "$d/out" --json "$out/hex/$g/$r.json" \
         >"$out/hex/$g/$r.txt" 2>&1 || echo "hex.py failed: $d" >>"$out/logs/errors.txt"
 done
 
 # 4. Campaign metadata and the archive.
-python3 -I "$repo/hpc/status.py" "$camp" >"$out/logs/status.log" 2>&1
+"${py[@]}" "$repo/hpc/status.py" "$camp" >"$out/logs/status.log" 2>&1
 for f in campaign.json status.csv packing.json sbatch_opts; do
     [ -f "$camp/$f" ] && cp "$camp/$f" "$out/"
 done
