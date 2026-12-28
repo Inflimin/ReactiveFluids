@@ -1,4 +1,4 @@
-# Handoff: analysis of the `christmas2026` campaign
+# Handover: analysis of the `christmas2026` campaign
 
 This file briefs a new Claude session (or a person) that takes over the
 analysis of the DelftBlue campaign `christmas2026`. It assumes nothing from
