@@ -28,7 +28,13 @@ solution) with input errors propagated by sampling, the penetration
 lengths and Damkohler numbers; controls (B10 as a second nearly frozen
 member, the B20 composition excess and its Soret expectation), and
 sensitivity estimates of the prediction to lambda_R(BB), to the measured
-run temperatures and to an effective k_d (Tables 4.7, 4.8).
+run temperatures and to an effective k_d (Tables 4.7, 4.8); the slab
+composition difference against the cell (Table 4.9); for the runs that
+reached hex.py's split-half fallback the conductivity implied by each half,
+the extension needed for the 3 tau1 rule (Table 4.10), and the distribution
+of the split-half z on stationary synthetic runs (tools/test_hex.py
+generator; about 30 s). A run kept whole with split-half |z| >= 3 is marked
+"borderline stationary" in Tables 4.2, 4.6 and in hex_lambda_vs_Lz.png.
 
 Writes figures to docs/figures/christmas2026/hex_*.png, every quoted
 number to results/christmas2026_report/04_hex.json, and prints markdown
@@ -66,6 +72,17 @@ THEORY_LZ = [120, 240, 480, 960, 1920, 3840]
 N_SAMPLES = 400
 SEED = 20261228
 COLORS = {"B6.5": "#d62728", "B7": "#1f77b4", "B10": "#2ca02c", "B20": "#555555"}
+#: A run that reached the split-half fallback of hex.py and kept all blocks
+#: (|z| < hex.DRIFT_Z = 5) is called borderline stationary when |z| >= 3
+#: (section 4.6: such runs should be looked at by eye).
+BORDERLINE_Z = 3.0
+#: Boxes with a frozen B20 control; for a box without B20 (960) the
+#: interior increment uses the B20 weighted mean over these boxes (B20
+#: lambda_interior does not depend on Lz there, chi^2 = 1.8 for 2 dof).
+B20_BOXES = ("C_hex120", "C_hex240", "C_hex480")
+#: Synthetic calibration of the split-half z (generator of tools/test_hex.py).
+CALIB_SEEDS = 1000
+CALIB_PHI = (0.9, 0.95)
 
 QUOTED: list[dict] = []
 
@@ -114,6 +131,15 @@ def load_runs() -> dict:
     return runs
 
 
+def borderline(r: dict) -> bool:
+    """True for a run that reached hex.py's split-half fallback, was kept
+    whole (stationary) and has BORDERLINE_Z <= |z| < DRIFT_Z."""
+    sh = r.get("split_half")
+    return (sh is not None and r.get("stationary") is not False
+            and str(r.get("skip_reason", "")).startswith("split-half")
+            and abs(sh["z"]) >= BORDERLINE_Z)
+
+
 def replicas(runs: dict, group: str, member: str) -> list[dict]:
     return [r for (g, m, _), r in sorted(runs.items()) if g == group and m == member and "failed" not in r]
 
@@ -144,6 +170,7 @@ def combined_table(runs: dict) -> dict:
             row["x_cold_minus_hot"] = (*combine(dx), len(reps))
             row["T_mean"] = float(np.mean([r["T_mean"] for r in reps]))
             row["last_third"] = any(r.get("stationary") is False for r in reps)
+            row["borderline"] = [r["split_half"]["z"] for r in reps if borderline(r)]
             tm = [r["T_measured"] for r in reps if "T_measured" in r]
             row["T_measured"] = (float(np.mean([t[0] for t in tm])),
                                  float(math.sqrt(sum(t[1] ** 2 for t in tm)) / len(tm))) if tm else None
@@ -244,6 +271,8 @@ def predict(v: dict, lz: float, geo: tuple[int, float, float]) -> dict:
     r = brokaw.hex_view(p, float(lz), 20, bins, margin, cells_per_bin=16, flux=flux)
     out = {k: r[k] for k in ESTIMATORS}
     out["dx_bound_dzeta"] = r["dx_bound_dzeta"] * 2.0 / (1.0 + p.xD) ** 2
+    # slab-mean x_D difference converted to x_bound (linear, d x_bound / d x_D = 2/(1+x_D)^2)
+    out["x_cold_minus_hot"] = (r["x_bound_cold"] - r["x_bound_hot"]) * 2.0 / (1.0 + p.xD) ** 2
     out["lambda_star"] = brokaw.lambda_star(p.lf, p.lr, lz / 4.0 / p.ell) if v["k_d"] > 0 else p.lf
     out["plate_to_plate"] = r["plate_to_plate"]
     out.update(chem_lengths(v, lz))
@@ -294,6 +323,8 @@ def table_runs(runs: dict) -> None:
             continue
         if r.get("stationary") is False:      # hex.py with the split-half fallback
             name += " (NOT STATIONARY: last third)"
+        elif borderline(r):
+            name += f" (borderline stationary: split-half z = {r['split_half']['z']:+.2f})"
         dx, dxe = r["dx_bound_dzeta"]
         tm = r.get("T_measured")
         print(f"| {g} | {name} | {f(*r['lambda_interior'])} | {f(*r['lambda_e2e_edge'])} | "
@@ -333,6 +364,8 @@ def table_combined(comb: dict) -> dict:
         quote(f"{g}/{m}/dx_bound_dzeta/mean", sm, se, f"results/christmas2026/hex/{g}/{m}_r*.json")
         if row["last_third"]:
             lab += " (a replica on its last third: NOT STATIONARY)"
+        for zb in row["borderline"]:
+            lab += f" (borderline stationary, split-half z = {zb:+.2f})"
         print(f"| {lab} | {m} | {n} | " + " | ".join(cells) +
               f" | {f(jm, je, 2)} | {dm:.4f} ± {de:.4f} | {sm * 1e5:.1f} ± {se * 1e5:.1f} | {sm / se:+.1f} |")
     pos = [row["x_cold_minus_hot"][0] > 0 for row in comb.values()]
@@ -453,21 +486,28 @@ def table_enhancement(inputs: dict, comb: dict) -> None:
     print("\n### Table 4.5 reactive increment over B20 in the same box\n")
     print("| Lz | member | estimator | HEX member - B20 | predicted cell - lambda_0 | z |")
     print("|---|---|---|---|---|---|")
+    b20w = wmean([comb[(g, "B20")]["lambda_interior"][:2] for g in B20_BOXES])
     for g, lz in GROUPS.items():
-        if (g, "B20") not in comb:
-            continue
+        has_b20 = (g, "B20") in comb
         for m in MEMBERS[:-1]:
             if (g, m) not in comb:
                 continue
-            for q in ("lambda_interior", "lambda_e2e_edge"):
-                a, b = comb[(g, m)][q], comb[(g, "B20")][q]
+            # without B20 in the box: interior only, against the B20 weighted
+            # mean over 120-480 (the B20 end-to-end values depend on Lz)
+            for q in ("lambda_interior", "lambda_e2e_edge") if has_b20 else ("lambda_interior",):
+                a = comb[(g, m)][q]
+                b = comb[(g, "B20")][q] if has_b20 else b20w
                 d, de = a[0] - b[0], math.hypot(a[1], b[1])
                 c, _, _, sd = inputs[m]["band"][lz][q]
                 pred = c - inputs[m]["lambda_0"][0]
                 psd = math.hypot(sd, inputs[m]["lambda_0"][1])   # upper bound: c and lambda_0 correlated
                 z = (d - pred) / math.hypot(de, psd)
-                print(f"| {lz} | {m} | {q} | {d:+.3f} ± {de:.3f} | {pred:+.3f} ± {psd:.3f} | {z:+.1f} |")
-                quote(f"increment/{m}/Lz{lz}/{q}/hex", d, de, f"results/christmas2026/hex/{g}/*.json")
+                lab = f"{lz}" if has_b20 else f"{lz} (B20: weighted mean 120-480)"
+                print(f"| {lab} | {m} | {q} | {d:+.3f} ± {de:.3f} | {pred:+.3f} ± {psd:.3f} | {z:+.1f} |")
+                quote(f"increment/{m}/Lz{lz}/{q}/hex", d, de, f"results/christmas2026/hex/{g}/*.json"
+                      + ("" if has_b20 else " + results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json"),
+                      "" if has_b20 else "no B20 run at this Lz: B20 weighted mean over 120-480")
+                quote(f"increment/{m}/Lz{lz}/{q}/z", z, None, f"results/christmas2026/hex/{g}/*.json + {inputs[m]['src']}")
                 quote(f"increment/{m}/Lz{lz}/{q}/pred", pred, psd, inputs[m]["src"],
                       "error neglects the correlation of cell and lambda_0 (conservative)")
 
@@ -713,7 +753,7 @@ def geminate_sensitivity(inputs: dict, geos: dict) -> None:
               "tau_int(N_D) flagged > T/40 in the runs; estimator unreliable (section 02)")
         v = central(inputs[m])
         w = dict(v, k_d=v["k_d"] / f)
-        for lz in (120, 240, 480):
+        for lz in (120, 240, 480, 960):
             pw = predict(w, lz, geos[lz])
             inc0 = inputs[m]["band"][lz]["lambda_interior"][0] - v["lambda_0"]
             inc1 = pw["lambda_interior"] - v["lambda_0"]
@@ -721,6 +761,191 @@ def geminate_sensitivity(inputs: dict, geos: dict) -> None:
             for k, val in (("ell", pw["ell"]), ("phi", pw["phi"]), ("lambda_star", pw["lambda_star"]),
                            ("pred_increment", inc1)):
                 quote(f"geminate/{m}/Lz{lz}/{k}_with_kd_over_f", val, None, inputs[m]["src"], "central inputs, k_d / f")
+
+
+
+def split_half_report(runs: dict, comb: dict, inputs: dict) -> None:
+    """The runs that reached hex.py's split-half fallback (the two reruns):
+    the conductivity implied by each half, lambda_h = F / |slope_h| (error
+    F se_h / slope_h^2; the half errors use the tau_int of the whole-series
+    residuals after removing a constant, a step and a trend, not the raw
+    tau_int(slope) of the whole-run error, and are 2-3 times too small,
+    section 4.6), the asymptote of the
+    relaxation fit a + b exp(-t / tau1) (lambda at t -> infinity = F / |a|,
+    an extrapolation), and the extension needed for hex.py's 3 tau1 rule
+    (3 tau1 must leave MIN_KEEP_FRACTION = 1/3 of the run, so the run must
+    be at least 4.5 tau1 long)."""
+    import hex as hexmod
+    keep = hexmod.MIN_KEEP_FRACTION
+    print("\n### Split-half reruns (hex.py fallback): conductivity implied by each half\n")
+    print("| run | blocks | tau1 | 3 tau1 / run | split-half z | lambda first half | lambda second half | "
+          "second - first | second / first | lambda whole run | fit asymptote F/abs(a) |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|")
+    for (g, m, rep), r in sorted(runs.items()):
+        sh = r.get("split_half")
+        if not sh or not str(r.get("skip_reason", "")).startswith("split-half"):
+            continue
+        name, src = f"{g}/{m}_r{rep}", r["src"]
+        fl = r["flux_measured"]
+        lam = []
+        for h in ("first", "second"):
+            sl, se = sh[h]
+            lam.append((fl / abs(sl), fl * se / sl**2))
+        d, de = lam[1][0] - lam[0][0], math.hypot(lam[0][1], lam[1][1])
+        ratio = lam[1][0] / lam[0][0]
+        rerr = ratio * math.hypot(lam[0][1] / lam[0][0], lam[1][1] / lam[1][0])
+        fit = r["relaxation"]
+        run_t = r["blocks_total"] * r["block_time"]
+        asym = fl / abs(fit["a"])
+        print(f"| {name} | {r['blocks_total']} | {fit['tau1']:.0f} | {3 * fit['tau1'] / run_t:.2f} | {sh['z']:+.2f} | "
+              f"{f(*lam[0])} | {f(*lam[1])} | {d:+.3f} ± {de:.3f} | {ratio:.2f} ± {rerr:.2f} | "
+              f"{f(*r['lambda_interior'])} | {asym:.3f} |")
+        for i, h in enumerate(("first", "second")):
+            quote(f"split_half/{name}/lambda_{h}_half", *lam[i], src,
+                  "F/|mean interior slope of the half|; nominal half errors (tau_int of detrended whole-series residuals, 2-3 times too small)")
+            quote(f"split_half/{name}/slope_{h}_half", *sh[h], src)
+        quote(f"split_half/{name}/z", sh["z"], None, src, "hex.py split-half test")
+        quote(f"split_half/{name}/lambda_second_minus_first", d, de, src)
+        quote(f"split_half/{name}/lambda_second_over_first", ratio, rerr, src)
+        quote(f"split_half/{name}/tau1", fit["tau1"], None, src, f"significance {fit['significance']:.1f}")
+        quote(f"split_half/{name}/run_time", run_t, None, src)
+        quote(f"split_half/{name}/fit_asymptote_lambda", asym, None, src,
+              "F/|a| of the fit a + b exp(-t/tau1): an extrapolation beyond the run")
+        quote(f"split_half/{name}/fit_start_lambda", fl / abs(fit["a"] + fit["b"]), None, src, "F/|a + b|")
+        # extension for the 3 tau1 rule
+        need = 3.0 * fit["tau1"] / (1.0 - keep)
+        ext_min = need - run_t
+        ext_rec = 1000.0 * math.ceil(3.0 * fit["tau1"] / 1000.0)
+        summ = RES / "summaries" / g / f"{m}_r{rep}.json"
+        wall = None
+        if summ.exists():
+            sm = load_json(summ)
+            wall = sm["production_wall_seconds"] / run_t
+        print(f"  {name}: 3 tau1 rule needs a run of >= {need:.0f} (extension >= {ext_min:.0f}); "
+              f"extension by 3 tau1 rounded up = {ext_rec:.0f} -> run {run_t + ext_rec:.0f}, "
+              f"window after a 3 tau1 skip {run_t + ext_rec - 3 * fit['tau1']:.0f}"
+              + (f"; production speed {wall:.3f} s per time unit -> {ext_rec * wall / 3600:.1f} h" if wall else ""))
+        quote(f"split_half/{name}/run_needed_for_3tau1_rule", need, None, src, "3 tau1 / (1 - 1/3)")
+        quote(f"split_half/{name}/extension_min", ext_min, None, src)
+        quote(f"split_half/{name}/extension_recommended", ext_rec, None, src, "3 tau1 rounded up to 1000")
+        quote(f"split_half/{name}/window_after_skip", run_t + ext_rec - 3 * fit["tau1"], None, src)
+        if wall:
+            quote(f"split_half/{name}/production_seconds_per_time_unit", wall, None, rel(summ))
+            quote(f"split_half/{name}/extension_wall_hours", ext_rec * wall / 3600, None, rel(summ),
+                  "same node speed as the original run, one core")
+        # each half against the reference conductivities of the member
+        lz = GROUPS.get(g)
+        if lz in inputs[m]["band"]:
+            c, _, _, sd = inputs[m]["band"][lz]["lambda_interior"]
+            refs = (("Brokaw cell", c, sd), ("lambda_0", *inputs[m]["lambda_0"]),
+                    ("lambda_eq", *inputs[m]["lambda_eq"]))
+            for i, h in enumerate(("first", "second")):
+                zz = [(lab, (lam[i][0] - v) / math.hypot(lam[i][1], e)) for lab, v, e in refs]
+                print(f"  {name} {h} half {lam[i][0]:.3f} ± {lam[i][1]:.3f}: " +
+                      ", ".join(f"z vs {lab} {z:+.1f}" for lab, z in zz))
+                for lab, z in zz:
+                    quote(f"split_half/{name}/lambda_{h}_half_z_vs_{lab.replace(' ', '_')}", z, None,
+                          f"{src} + {inputs[m]['src']}")
+        # The half errors come from detrended residuals (tau_int_blocks of the
+        # split_half record), not from the raw series that sets the whole-run
+        # error (tau_int_slope_blocks). Factor by which they are smaller than
+        # sqrt(2) x the whole-run slope error implied by lambda_interior, and
+        # the comparisons with the half errors scaled by 2 (synthetic
+        # calibration, sd of z 1.9-2.4) and by that factor.
+        lw, lwe = r["lambda_interior"]
+        se_whole = fl * lwe / lw**2
+        k_whole = math.sqrt(2.0) * se_whole / sh["first"][1]
+        print(f"  {name}: half-error tau_int {sh['tau_int_blocks']:.2f} blocks (detrended) vs "
+              f"tau_int(slope) {r['tau_int_slope_blocks']:.2f} (raw, whole run); sqrt(2) x whole-run slope "
+              f"error {math.sqrt(2.0) * se_whole:.3g} = {k_whole:.2f} x half error {sh['first'][1]:.3g}; "
+              f"split-half z / {k_whole:.2f} = {sh['z'] / k_whole:+.2f}")
+        quote(f"split_half/{name}/tau_int_blocks_half_errors", sh["tau_int_blocks"], None, src,
+              "from residuals after removing constant, step and trend")
+        quote(f"split_half/{name}/half_error_factor_vs_whole_run", k_whole, None, src,
+              "sqrt(2) x whole-run slope error (from lambda_interior) / half slope error")
+        quote(f"split_half/{name}/z_scaled_by_whole_run_factor", sh["z"] / k_whole, None, src)
+        if lz in inputs[m]["band"]:
+            for kk, lab in ((2.0, "x2"), (k_whole, "x_whole_run_factor")):
+                for i, h in enumerate(("first", "second")):
+                    z = (lam[i][0] - c) / math.hypot(kk * lam[i][1], sd)
+                    print(f"    {h} half vs Brokaw cell with half error x {kk:.2f}: z {z:+.2f}")
+                    quote(f"split_half/{name}/lambda_{h}_half_z_vs_Brokaw_cell_err_{lab}", z, None,
+                          f"{src} + {inputs[m]['src']}", f"half error scaled by {kk:.2f}")
+
+
+def split_half_calibration(observed: dict) -> None:
+    """Distribution of the split-half z on stationary synthetic runs (the
+    slow-fluctuation generator of tools/test_hex.py, 120 blocks like the
+    Lz = 960 run) for two correlation times of the fluctuation: overall and
+    among the seeds that reach the fallback, how often |z| >= the observed
+    |z| of each rerun."""
+    import tempfile
+    import hex as hexmod
+    import test_hex
+    print("\nSplit-half z on stationary synthetic runs (tools/test_hex.py generator, 120 blocks):")
+    src = "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-" + str(999 + CALIB_SEEDS)
+    with tempfile.TemporaryDirectory() as tmp:
+        for phi in CALIB_PHI:
+            zs, fb, ti = [], [], []
+            for seed in range(1000, 1000 + CALIB_SEEDS):
+                d = Path(tmp) / f"p{phi}_{seed}"
+                test_hex.write_run(d, seed, nblocks=120, amp_sd=0.15, amp_phi=phi, relax=False)
+                r = hexmod.analyse(d)
+                zs.append(r["split_half"]["z"])
+                fb.append(r["skip_reason"].startswith("split-half"))
+                ti.append(r["tau_int_slope_blocks"])
+            sdz = float(np.std(zs, ddof=1))
+            zs, fb = np.abs(np.array(zs)), np.array(fb)
+            print(f"  phi {phi}: median tau_int(slope) {np.median(ti):.1f} blocks, sd of z {sdz:.2f}; "
+                  f"P(|z| >= 3) {np.mean(zs >= 3):.3f}; "
+                  f"reach fallback {fb.sum()} of {len(zs)}")
+            tag = f"split_half_calibration/phi{phi}"
+            quote(f"{tag}/median_tau_int_slope_blocks", float(np.median(ti)), None, src)
+            quote(f"{tag}/sd_z", sdz, None, src, "1 for a unit normal")
+            quote(f"{tag}/fraction_abs_z_ge_3", float(np.mean(zs >= 3)), None, src)
+            quote(f"{tag}/n_fallback", int(fb.sum()), None, src, f"of {len(zs)} seeds")
+            for name, zobs in observed.items():
+                a = float(np.mean(zs >= abs(zobs)))
+                b = int((fb & (zs >= abs(zobs))).sum())
+                print(f"    |z| >= {abs(zobs):.2f} ({name}): {a:.3f} of all seeds, {b} of {fb.sum()} "
+                      f"fallback seeds ({b / max(1, fb.sum()):.2f})")
+                quote(f"{tag}/{name}/fraction_all", a, None, src, f"|z| >= {abs(zobs):.2f}")
+                quote(f"{tag}/{name}/fraction_of_fallback", b / max(1, fb.sum()), None, src,
+                      f"{b} of {fb.sum()} seeds that reach the fallback")
+
+
+def composition_vs_brokaw(comb: dict, inputs: dict) -> None:
+    """Slab composition difference x_cold - x_hot against the Brokaw cell
+    (which has no Soret term) for every reactive cell, and the member minus
+    B20 in the same box (for Lz = 960, without a B20 run, minus the B20
+    weighted mean over 120-480, which is compatible with a constant)."""
+    b20w = wmean([comb[(g, "B20")]["x_cold_minus_hot"][:2] for g in B20_BOXES])
+    print("\n### Table 4.9 slab composition difference x_cold - x_hot against the Brokaw cell\n")
+    print("| Lz | member | HEX x_cold - x_hot | B20 reference | HEX - B20 | Brokaw cell | z (HEX - B20 vs cell) | z (HEX vs cell, no B20 subtracted) |")
+    print("|---|---|---|---|---|---|---|---|")
+    for g, lz in GROUPS.items():
+        for m in MEMBERS[:-1]:
+            if (g, m) not in comb:
+                continue
+            mu, e = comb[(g, m)]["x_cold_minus_hot"][:2]
+            if (g, "B20") in comb:
+                bv, be = comb[(g, "B20")]["x_cold_minus_hot"][:2]
+                blab = f"{bv:.4f} ± {be:.4f}"
+            else:
+                bv, be = b20w[:2]
+                blab = f"{bv:.4f} ± {be:.4f} (weighted mean 120-480)"
+            c, _, _, sd = inputs[m]["band"][lz]["x_cold_minus_hot"]
+            d, de = mu - bv, math.hypot(e, be)
+            z1 = (d - c) / math.hypot(de, sd)
+            z2 = (mu - c) / math.hypot(e, sd)
+            print(f"| {lz} | {m} | {mu:.4f} ± {e:.4f} | {blab} | {d:+.4f} ± {de:.4f} | {c:.4f} ± {sd:.4f} | {z1:+.1f} | {z2:+.1f} |")
+            src = f"results/christmas2026/hex/{g}/{m}_r*.json + {inputs[m]['src']}"
+            quote(f"composition_vs_brokaw/{m}/Lz{lz}/pred_x_cold_minus_hot", c, sd, inputs[m]["src"],
+                  "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2")
+            quote(f"composition_vs_brokaw/{m}/Lz{lz}/hex_minus_B20", d, de, src,
+                  "" if (g, "B20") in comb else "B20 weighted mean over 120-480 (no B20 at this Lz)")
+            quote(f"composition_vs_brokaw/{m}/Lz{lz}/z_minus_B20_vs_cell", z1, None, src)
+            quote(f"composition_vs_brokaw/{m}/Lz{lz}/z_hex_vs_cell", z2, None, src, "no B20 subtracted")
 
 
 # ----------------------------------------------------------------------
@@ -772,6 +997,21 @@ def fig_lambda(comb: dict, runs: dict, inputs: dict) -> None:
                                 mfc="white" if single else COLORS[m], mec="k", capsize=3, label=lab)
                     if comb[(g, m)]["last_third"]:
                         ax.annotate("last third", (lz, mu), textcoords="offset points", xytext=(5, 5), fontsize=7)
+                    for zb in comb[(g, m)]["borderline"]:
+                        ax.annotate(f"borderline stationary\n(split-half z = {zb:+.1f})", (lz, mu),
+                                    textcoords="offset points", xytext=(18, -48), fontsize=7,
+                                    arrowprops=dict(arrowstyle="-", lw=0.5, color="0.4"))
+                    if q == "lambda_interior":
+                        # conductivity implied by each half of a borderline run
+                        for r in replicas(runs, g, m):
+                            if not borderline(r):
+                                continue
+                            fl = r["flux_measured"]
+                            for h, mk in (("first", "^"), ("second", "v")):
+                                sl, se = r["split_half"][h]
+                                ax.errorbar(lz * 1.10, fl / abs(sl), yerr=fl * se / sl**2, fmt=mk, ms=5,
+                                            color=COLORS[m], mfc="white", capsize=2, lw=0.8,
+                                            label=f"{h} half of a borderline run")
             logx(ax, THEORY_LZ)
             ax.set_ylim(0.25, 1.25)
             ax.grid(alpha=0.3)
@@ -823,17 +1063,24 @@ def fig_composition(comb: dict, runs: dict, inputs: dict) -> None:
     ax.grid(alpha=0.3)
 
     ax = axes[1]
+    b20w = wmean([comb[(g, "B20")]["x_cold_minus_hot"][:2] for g in B20_BOXES])
+    ax.axhspan(b20w[0] - b20w[1], b20w[0] + b20w[1], color=COLORS["B20"], alpha=0.15, lw=0,
+               label="B20 weighted mean 120-480 (± 1 se)")
+    lz4 = np.array(THEORY_LZ[:4], float)
     for m in MEMBERS:
         pts = [(lz, comb[(g, m)]["x_cold_minus_hot"]) for g, lz in GROUPS.items() if (g, m) in comb]
         off = 1 + 0.03 * (MEMBERS.index(m) - 1.5)
         ax.errorbar([p[0] * off for p in pts], [p[1][0] for p in pts], yerr=[p[1][1] for p in pts],
-                    fmt="o", color=COLORS[m], capsize=3, label=m)
+                    fmt="o", color=COLORS[m], capsize=3, label=f"{m} HEX")
+        if m != "B20":
+            ax.plot(lz4, [inputs[m]["band"][L]["x_cold_minus_hot"][0] for L in THEORY_LZ[:4]], "-",
+                    color=COLORS[m], lw=1.0, label=f"{m} Brokaw cell")
     ax.axhline(0, color="k", lw=0.7)
     logx(ax, THEORY_LZ[:4])
     ax.set_xlabel("box length Lz (reduced units)")
     ax.set_ylabel("x_bound(cold slab) - x_bound(hot slab)")
-    ax.set_title("bound fraction: cold minus hot slab")
-    ax.legend(fontsize=8)
+    ax.set_title("bound fraction: cold minus hot slab\n(lines: Brokaw cell, no Soret term; B20 cell = 0)", fontsize=10)
+    ax.legend(fontsize=7, ncol=2)
     ax.grid(alpha=0.3)
 
     ax = axes[2]
@@ -889,8 +1136,9 @@ def fig_temperature(runs: dict) -> None:
     ax.axhline(1.0, color="k", lw=0.8)
     from matplotlib.lines import Line2D
     handles = [Line2D([], [], marker="o", ls="", color=COLORS[m], label=m) for m in MEMBERS]
-    handles += [Line2D([], [], marker="o", ls="", mfc="none", color="k", label="hex.py failed"),
-                Line2D([], [], marker="o", ls="", ms=12, mfc="none", mec="orange", mew=1.5,
+    if any("failed" in r for r in rows):
+        handles.append(Line2D([], [], marker="o", ls="", mfc="none", color="k", label="hex.py failed"))
+    handles += [Line2D([], [], marker="o", ls="", ms=12, mfc="none", mec="orange", mew=1.5,
                        label="analyse.py FLAG tau_int > T/40"),
                 Line2D([], [], marker="x", ls="", color="k", label="hex.py folded-profile <T>")]
     ax.legend(handles=handles, fontsize=7, loc="upper left", bbox_to_anchor=(1.01, 1.0), borderaxespad=0)
@@ -898,8 +1146,9 @@ def fig_temperature(runs: dict) -> None:
     ax.set_xticklabels([f"{r['group'].replace('C_hex', '')} {r['member']}_r{r['rep']}" for r in rows],
                        rotation=90, fontsize=7)
     ax.set_ylabel("mean temperature (reduced units)")
-    ax.set_title("HEX runs: T_measured (circles, analyse.py, tau_int error; open = hex.py failed) "
-                 "and folded-profile <T> (crosses)", fontsize=9)
+    ax.set_title("HEX runs: T_measured (circles, analyse.py, tau_int error"
+                 + ("; open = hex.py failed" if any("failed" in r for r in rows) else "")
+                 + ") and folded-profile <T> (crosses)", fontsize=9)
     ax.grid(alpha=0.3)
     fig.tight_layout()
     fig.savefig(FIG / "hex_temperature.png", dpi=150)
@@ -939,6 +1188,10 @@ def main() -> None:
     lambda_r_bb(inputs, geos)
     temperature_sensitivity(inputs, comb, geos)
     geminate_sensitivity(inputs, geos)
+    composition_vs_brokaw(comb, inputs)
+    split_half_report(runs, comb, inputs)
+    split_half_calibration({f"{g}/{m}_r{rep}": r["split_half"]["z"] for (g, m, rep), r in sorted(runs.items())
+                            if str(r.get("skip_reason", "")).startswith("split-half")})
     jc = next(r for r in runs.values() if "failed" not in r)["jump_fraction_conduction"]
     quote("jump_fraction_conduction", jc, None, "results/christmas2026/hex/*/*.json", "pure conduction, uniform slab sources")
     print(f"\njump fraction of pure conduction: {jc:.4f}")

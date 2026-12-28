@@ -565,11 +565,74 @@
    "note": ""
   },
   {
-   "name": "C_hex240/B6.5_r0/failed",
-   "value": null,
+   "name": "C_hex240/B6.5_r0/lambda_interior",
+   "value": 0.6514249278808366,
+   "error": 0.0863862794915342,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/lambda_e2e_edge",
+   "value": 0.6354185072946048,
+   "error": 0.05930349124385178,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/lambda_e2e_slab",
+   "value": 0.584239176383146,
+   "error": 0.05194000274129517,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/jump_fraction",
+   "value": 0.1928229390063848,
+   "error": 0.06838882242547406,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/x_bound_hot",
+   "value": 0.08823031896245088,
+   "error": 0.005261267706000259,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/x_bound_cold",
+   "value": 0.10828779343544946,
+   "error": 0.006808285814718763,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/dx_bound_dzeta",
+   "value": 0.000139075345811092,
+   "error": 8.742454658798373e-05,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/T_mean_hex",
+   "value": 0.9959449569362514,
    "error": null,
-   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.txt",
-   "note": "/scratch/yizewu/xmas/C_hex240/B6.5_r0/out: only 2 blocks start after skip 19526.2"
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B6.5_r0/T_measured",
+   "value": 0.9935532061336453,
+   "error": 0.007167637804413726,
+   "source": "results/christmas2026/runs/C_hex240/B6.5_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex240/B6.5_r0/tau_int_slope_blocks",
+   "value": 1.5789770574086497,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
   },
   {
    "name": "C_hex240/B6.5_r1/lambda_interior",
@@ -1762,11 +1825,74 @@
    "note": ""
   },
   {
-   "name": "C_hex960/B7_r0/failed",
-   "value": null,
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/lambda_interior",
+   "value": 0.8487165088374152,
+   "error": 0.139871675187004,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/lambda_e2e_edge",
+   "value": 0.792019624239089,
+   "error": 0.05616607512900421,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/lambda_e2e_slab",
+   "value": 0.7899819299410826,
+   "error": 0.07991491901310659,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/jump_fraction",
+   "value": 0.1622836017165609,
+   "error": 0.15639382327772572,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/x_bound_hot",
+   "value": 0.08458697121873143,
+   "error": 0.005222716813333936,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/x_bound_cold",
+   "value": 0.12184508501307369,
+   "error": 0.0048077172273485215,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/dx_bound_dzeta",
+   "value": 8.42701752598229e-05,
+   "error": 1.3372692048911836e-05,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/T_mean_hex",
+   "value": 0.997279776467401,
    "error": null,
-   "source": "results/christmas2026/hex/C_hex960/B7_r0.txt",
-   "note": "/scratch/yizewu/xmas/C_hex960/B7_r0/out: only 0 blocks start after skip 43438.3"
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/T_measured",
+   "value": 0.9945618162086776,
+   "error": 0.002473619944693722,
+   "source": "results/christmas2026/runs/C_hex960/B7_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex960/B7_r0 (borderline stationary: split-half z = -4.66)/tau_int_slope_blocks",
+   "value": 5.976141233603615,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
   },
   {
    "name": "C_hex960/B10_r0/lambda_interior",
@@ -2008,43 +2134,43 @@
   },
   {
    "name": "C_hex240/B6.5/lambda_interior/mean",
-   "value": 0.5272901206636376,
-   "error": 0.03819027517094241,
+   "value": 0.5893575242722371,
+   "error": 0.04722575145516946,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
-   "note": "mean of 1 replicas"
+   "note": "mean of 2 replicas; replica z +1.31"
   },
   {
    "name": "C_hex240/B6.5/lambda_e2e_edge/mean",
-   "value": 0.4899821843578405,
-   "error": 0.03417002946738171,
+   "value": 0.5627003458262226,
+   "error": 0.0342216853307641,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
-   "note": "mean of 1 replicas"
+   "note": "mean of 2 replicas; replica z +2.12"
   },
   {
    "name": "C_hex240/B6.5/lambda_e2e_slab/mean",
-   "value": 0.47198417204089255,
-   "error": 0.02680746599358233,
+   "value": 0.5281116742120193,
+   "error": 0.02922500691942956,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
-   "note": "mean of 1 replicas"
+   "note": "mean of 2 replicas; replica z +1.92"
   },
   {
    "name": "C_hex240/B6.5/jump_fraction/mean",
-   "value": 0.194398419029403,
-   "error": 0.058280006871186105,
+   "value": 0.19361067901789392,
+   "error": 0.04492657964292553,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
    "note": ""
   },
   {
    "name": "C_hex240/B6.5/x_cold_minus_hot/mean",
-   "value": 0.002291706902103119,
-   "error": 0.008460999648820135,
+   "value": 0.011174590687550848,
+   "error": 0.006033701365381709,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
    "note": "hot and cold errors combined as independent"
   },
   {
    "name": "C_hex240/B6.5/dx_bound_dzeta/mean",
-   "value": -2.1600132560946825e-05,
-   "error": 7.022950886636918e-05,
+   "value": 5.873760662507259e-05,
+   "error": 5.606967821765603e-05,
    "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
    "note": ""
   },
@@ -2385,6 +2511,48 @@
    "note": ""
   },
   {
+   "name": "C_hex960/B7/lambda_interior/mean",
+   "value": 0.8487165088374152,
+   "error": 0.139871675187004,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B7/lambda_e2e_edge/mean",
+   "value": 0.792019624239089,
+   "error": 0.05616607512900421,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B7/lambda_e2e_slab/mean",
+   "value": 0.7899819299410826,
+   "error": 0.07991491901310659,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B7/jump_fraction/mean",
+   "value": 0.1622836017165609,
+   "error": 0.15639382327772572,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7/x_cold_minus_hot/mean",
+   "value": 0.037258113794342254,
+   "error": 0.007098655918582386,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex960/B7/dx_bound_dzeta/mean",
+   "value": 8.42701752598229e-05,
+   "error": 1.3372692048911836e-05,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json",
+   "note": ""
+  },
+  {
    "name": "C_hex960/B10/lambda_interior/mean",
    "value": 0.5403756316614483,
    "error": 0.06453240595683546,
@@ -2428,10 +2596,10 @@
   },
   {
    "name": "x_cold_minus_hot/positive_cells",
-   "value": 14.0,
+   "value": 15.0,
    "error": null,
    "source": "results/christmas2026/hex/*/*.json",
-   "note": "of 14 (group, member) cells"
+   "note": "of 15 (group, member) cells"
   },
   {
    "name": "B7/lambda_interior/rise_120_to_480",
@@ -2449,24 +2617,24 @@
   },
   {
    "name": "replica_z_rms/lambda_interior",
-   "value": 1.0393393704315967,
+   "value": 1.0630153919029943,
    "error": null,
    "source": "results/christmas2026/hex/*/*.json",
-   "note": "12 replica pairs; 1 if the hex.py errors are right"
+   "note": "13 replica pairs; 1 if the hex.py errors are right"
   },
   {
    "name": "replica_z_rms/lambda_e2e_edge",
-   "value": 1.1574993532877567,
+   "value": 1.2585987147956745,
    "error": null,
    "source": "results/christmas2026/hex/*/*.json",
-   "note": "12 replica pairs; 1 if the hex.py errors are right"
+   "note": "13 replica pairs; 1 if the hex.py errors are right"
   },
   {
    "name": "replica_z_rms/lambda_e2e_slab",
-   "value": 1.170383482832241,
+   "value": 1.2442484724397416,
    "error": null,
    "source": "results/christmas2026/hex/*/*.json",
-   "note": "12 replica pairs; 1 if the hex.py errors are right"
+   "note": "13 replica pairs; 1 if the hex.py errors are right"
   },
   {
    "name": "T_measured/mean_over_runs",
@@ -3002,7 +3170,7 @@
   },
   {
    "name": "hex_vs_brokaw_z/B6.5/Lz240/lambda_interior",
-   "value": -6.47786754517314,
+   "value": -4.387455969530661,
    "error": null,
    "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
@@ -3016,7 +3184,7 @@
   },
   {
    "name": "hex_vs_brokaw_z/B6.5/Lz240/lambda_e2e_edge",
-   "value": -6.872068817064175,
+   "value": -5.119793895096753,
    "error": null,
    "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
@@ -3030,7 +3198,7 @@
   },
   {
    "name": "hex_vs_brokaw_z/B6.5/Lz240/dx_bound_dzeta",
-   "value": -3.8531580093899973,
+   "value": -3.3893747871725117,
    "error": null,
    "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
@@ -3421,6 +3589,13 @@
    "note": "brokaw.hex_view, 400 samples"
   },
   {
+   "name": "hex_vs_brokaw_z/B7/Lz960/lambda_interior",
+   "value": -0.9084519763526444,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
    "name": "brokaw_pred/B7/Lz960/lambda_e2e_edge",
    "value": 0.9292723116404841,
    "error": 0.019254240435586746,
@@ -3428,11 +3603,25 @@
    "note": "brokaw.hex_view, 400 samples"
   },
   {
+   "name": "hex_vs_brokaw_z/B7/Lz960/lambda_e2e_edge",
+   "value": -2.3116362919571474,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
    "name": "brokaw_pred/B7/Lz960/dx_bound_dzeta",
    "value": 9.596190309671445e-05,
    "error": 2.3914299327006634e-06,
    "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
    "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz960/dx_bound_dzeta",
+   "value": -0.8606453487499537,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
   },
   {
    "name": "brokaw_pred/B7/Lz960/phi",
@@ -4198,6 +4387,13 @@
    "note": ""
   },
   {
+   "name": "increment/B6.5/Lz120/lambda_interior/z",
+   "value": -2.246665162452313,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
    "name": "increment/B6.5/Lz120/lambda_interior/pred",
    "value": 0.08972874884060578,
    "error": 0.030037555486730916,
@@ -4209,6 +4405,13 @@
    "value": 0.006314893854244719,
    "error": 0.021380711396753006,
    "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_e2e_edge/z",
+   "value": -1.6674855294833584,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
   },
   {
@@ -4226,6 +4429,13 @@
    "note": ""
   },
   {
+   "name": "increment/B7/Lz120/lambda_interior/z",
+   "value": -1.329494974286551,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
    "name": "increment/B7/Lz120/lambda_interior/pred",
    "value": 0.05852385596686971,
    "error": 0.023154464152485253,
@@ -4237,6 +4447,13 @@
    "value": -0.010854996261308814,
    "error": 0.02074851041667112,
    "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_e2e_edge/z",
+   "value": -1.7747591607709792,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
    "note": ""
   },
   {
@@ -4254,6 +4471,13 @@
    "note": ""
   },
   {
+   "name": "increment/B10/Lz120/lambda_interior/z",
+   "value": -1.5719159244054577,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
    "name": "increment/B10/Lz120/lambda_interior/pred",
    "value": 0.0035186543176939367,
    "error": 0.025725386530181447,
@@ -4268,6 +4492,13 @@
    "note": ""
   },
   {
+   "name": "increment/B10/Lz120/lambda_e2e_edge/z",
+   "value": -0.6006778219029433,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
    "name": "increment/B10/Lz120/lambda_e2e_edge/pred",
    "value": 0.0027038774034596758,
    "error": 0.02572125173811491,
@@ -4276,9 +4507,16 @@
   },
   {
    "name": "increment/B6.5/Lz240/lambda_interior/hex",
-   "value": -0.025295188260632262,
-   "error": 0.058549304088095486,
+   "value": 0.03677221534796726,
+   "error": 0.06480582915196298,
    "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_interior/z",
+   "value": -2.587093955386828,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
   },
   {
@@ -4290,9 +4528,16 @@
   },
   {
    "name": "increment/B6.5/Lz240/lambda_e2e_edge/hex",
-   "value": -0.024889149068848593,
-   "error": 0.043655044477336556,
+   "value": 0.04782901239953352,
+   "error": 0.04369548879912357,
    "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_e2e_edge/z",
+   "value": -2.37566029231843,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
    "note": ""
   },
   {
@@ -4310,6 +4555,13 @@
    "note": ""
   },
   {
+   "name": "increment/B7/Lz240/lambda_interior/z",
+   "value": -1.0479297206875018,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
    "name": "increment/B7/Lz240/lambda_interior/pred",
    "value": 0.16751294737987377,
    "error": 0.023757484321079735,
@@ -4321,6 +4573,13 @@
    "value": 0.07111878596876786,
    "error": 0.05018720045077151,
    "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_e2e_edge/z",
+   "value": -1.0846853062562372,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
    "note": ""
   },
   {
@@ -4338,6 +4597,13 @@
    "note": ""
   },
   {
+   "name": "increment/B10/Lz240/lambda_interior/z",
+   "value": 0.15407777984068421,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
    "name": "increment/B10/Lz240/lambda_interior/pred",
    "value": 0.01310408651045869,
    "error": 0.02582191872780867,
@@ -4349,6 +4615,13 @@
    "value": -0.010809188989324037,
    "error": 0.04129091474763826,
    "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz240/lambda_e2e_edge/z",
+   "value": -0.43945942494664847,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
    "note": ""
   },
   {
@@ -4366,6 +4639,13 @@
    "note": ""
   },
   {
+   "name": "increment/B7/Lz480/lambda_interior/z",
+   "value": -2.4425373069314467,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
    "name": "increment/B7/Lz480/lambda_interior/pred",
    "value": 0.3209968122322887,
    "error": 0.02474880699882541,
@@ -4377,6 +4657,13 @@
    "value": 0.10382194216892493,
    "error": 0.06533173704639691,
    "source": "results/christmas2026/hex/C_hex480/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_e2e_edge/z",
+   "value": -2.26694300341903,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
    "note": ""
   },
   {
@@ -4394,6 +4681,13 @@
    "note": ""
   },
   {
+   "name": "increment/B10/Lz480/lambda_interior/z",
+   "value": -1.6218807297043802,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
    "name": "increment/B10/Lz480/lambda_interior/pred",
    "value": 0.04698022500267196,
    "error": 0.02682018623266686,
@@ -4408,9 +4702,58 @@
    "note": ""
   },
   {
+   "name": "increment/B10/Lz480/lambda_e2e_edge/z",
+   "value": -1.4144234647025697,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
    "name": "increment/B10/Lz480/lambda_e2e_edge/pred",
    "value": 0.03894998738160693,
    "error": 0.026486118392631198,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz960/lambda_interior/hex",
+   "value": 0.2985681101554287,
+   "error": 0.1422875988688447,
+   "source": "results/christmas2026/hex/C_hex960/*.json + results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "no B20 run at this Lz: B20 weighted mean over 120-480"
+  },
+  {
+   "name": "increment/B7/Lz960/lambda_interior/z",
+   "value": -0.7754400886666547,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz960/lambda_interior/pred",
+   "value": 0.41065944679273014,
+   "error": 0.02548510224979636,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz960/lambda_interior/hex",
+   "value": -0.009772767020538198,
+   "error": 0.06961398344312962,
+   "source": "results/christmas2026/hex/C_hex960/*.json + results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "no B20 run at this Lz: B20 weighted mean over 120-480"
+  },
+  {
+   "name": "increment/B10/Lz960/lambda_interior/z",
+   "value": -1.96832179187139,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz960/lambda_interior/pred",
+   "value": 0.14242745192806938,
+   "error": 0.03366048458755059,
    "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
    "note": "error neglects the correlation of cell and lambda_0 (conservative)"
   },
@@ -4724,8 +5067,8 @@
   },
   {
    "name": "x_cold_minus_hot/C_hex240/B6.5_minus_B20",
-   "value": -2.8071953548869377e-05,
-   "error": 0.009513448457502807,
+   "value": 0.00885481183189886,
+   "error": 0.007437925696243355,
    "source": "results/christmas2026/hex/C_hex240/{B6.5,B20}_r*.json",
    "note": ""
   },
@@ -4983,8 +5326,8 @@
   },
   {
    "name": "T_sensitivity/B6.5/Lz240/T_member",
-   "value": 0.9946988882825657,
-   "error": 0.0052286457829527596,
+   "value": 0.9941260472081055,
+   "error": 0.004436039010729349,
    "source": "results/christmas2026/runs/C_hex240/B6.5_r*.json",
    "note": ""
   },
@@ -5004,21 +5347,21 @@
   },
   {
    "name": "T_sensitivity/B6.5/Lz240/pred_increment_at_T",
-   "value": 0.22745120023757537,
+   "value": 0.22778955553673474,
    "error": 0.033026596347329275,
    "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
    "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
   },
   {
    "name": "T_sensitivity/B6.5/Lz240/z_at_T",
-   "value": -3.759884467191997,
+   "value": -2.62616686789295,
    "error": null,
    "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
    "note": ""
   },
   {
    "name": "T_sensitivity/B6.5/Lz240/pred_increment_at_T_kd_fixed",
-   "value": 0.23334872106021742,
+   "value": 0.23435722916140622,
    "error": null,
    "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
    "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
@@ -5283,6 +5626,34 @@
    "note": "central inputs, k_d / f"
   },
   {
+   "name": "geminate/B6.5/Lz960/ell_with_kd_over_f",
+   "value": 39.61237373271,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz960/phi_with_kd_over_f",
+   "value": 6.058712906715296,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz960/lambda_star_with_kd_over_f",
+   "value": 0.924471809243855,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz960/pred_increment_with_kd_over_f",
+   "value": 0.40665670550840927,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
    "name": "geminate/B7/f_tauint_over_tauchem",
    "value": 2.0043315544655975,
    "error": 0.415525257223193,
@@ -5372,6 +5743,846 @@
    "error": null,
    "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
    "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz960/ell_with_kd_over_f",
+   "value": 56.991296205420966,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz960/phi_with_kd_over_f",
+   "value": 4.211169353561244,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz960/lambda_star_with_kd_over_f",
+   "value": 0.8505867737596335,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz960/pred_increment_with_kd_over_f",
+   "value": 0.37382234169001305,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz120/pred_x_cold_minus_hot",
+   "value": 0.010137602305102583,
+   "error": 0.0004985700391400001,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz120/hex_minus_B20",
+   "value": -0.006443718681422385,
+   "error": 0.006573231801155464,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz120/z_minus_B20_vs_cell",
+   "value": -2.515327334117832,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz120/z_hex_vs_cell",
+   "value": -1.0632637828072304,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz120/pred_x_cold_minus_hot",
+   "value": 0.0072043308732376524,
+   "error": 0.0003733457550850561,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz120/hex_minus_B20",
+   "value": -0.00840065879139551,
+   "error": 0.006625051349000504,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz120/z_minus_B20_vs_cell",
+   "value": -2.3517206234415924,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz120/z_hex_vs_cell",
+   "value": -0.852401572651018,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz120/pred_x_cold_minus_hot",
+   "value": 0.0004598733994945845,
+   "error": 5.4586506526281865e-05,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz120/hex_minus_B20",
+   "value": -0.008043392786802259,
+   "error": 0.006351557462684346,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz120/z_minus_B20_vs_cell",
+   "value": -1.338719239717533,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz120/z_hex_vs_cell",
+   "value": 0.6398347840879038,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz240/pred_x_cold_minus_hot",
+   "value": 0.022772523125442503,
+   "error": 0.0008482652901399492,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz240/hex_minus_B20",
+   "value": 0.00885481183189886,
+   "error": 0.007437925696243355,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz240/z_minus_B20_vs_cell",
+   "value": -1.8591305029428573,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B6.5/Lz240/z_hex_vs_cell",
+   "value": -1.9034730063286467,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz240/pred_x_cold_minus_hot",
+   "value": 0.01870977565819392,
+   "error": 0.0007752199808572792,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz240/hex_minus_B20",
+   "value": 0.0042294616694541695,
+   "error": 0.0060341513099681585,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz240/z_minus_B20_vs_cell",
+   "value": -2.3801646849104445,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz240/z_hex_vs_cell",
+   "value": -2.8587505063691268,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz240/pred_x_cold_minus_hot",
+   "value": 0.0017768656536928413,
+   "error": 0.00020532726100080522,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz240/hex_minus_B20",
+   "value": 0.010095313456924895,
+   "error": 0.006859233150142293,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz240/z_minus_B20_vs_cell",
+   "value": 1.2121943032026148,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz240/z_hex_vs_cell",
+   "value": 2.0042162626486237,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz480/pred_x_cold_minus_hot",
+   "value": 0.03156674123561786,
+   "error": 0.0009801059815812163,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz480/hex_minus_B20",
+   "value": 0.020002223579916253,
+   "error": 0.007026780959993293,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz480/z_minus_B20_vs_cell",
+   "value": -1.6299979504676885,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz480/z_hex_vs_cell",
+   "value": -0.36091134120118235,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz480/pred_x_cold_minus_hot",
+   "value": 0.006256362700843912,
+   "error": 0.000657108748174241,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz480/hex_minus_B20",
+   "value": 0.0032965896064133596,
+   "error": 0.007748539823185394,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz480/z_minus_B20_vs_cell",
+   "value": -0.38061199241019716,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz480/z_hex_vs_cell",
+   "value": 1.033037762471376,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz960/pred_x_cold_minus_hot",
+   "value": 0.03919521032533574,
+   "error": 0.0010283603159327213,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz960/hex_minus_B20",
+   "value": 0.029569963051843368,
+   "error": 0.007540870927429169,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "B20 weighted mean over 120-480 (no B20 at this Lz)"
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz960/z_minus_B20_vs_cell",
+   "value": -1.2647047471243857,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B7/Lz960/z_hex_vs_cell",
+   "value": -0.2700630416233109,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz960/pred_x_cold_minus_hot",
+   "value": 0.016958486209718713,
+   "error": 0.0013734969585402976,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view slab means, x_D difference times 2/(1+x_D)^2"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz960/hex_minus_B20",
+   "value": -0.006016298015109918,
+   "error": 0.007503086436317914,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "B20 weighted mean over 120-480 (no B20 at this Lz)"
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz960/z_minus_B20_vs_cell",
+   "value": -3.011994209761751,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "composition_vs_brokaw/B10/Lz960/z_hex_vs_cell",
+   "value": -2.1258316134156723,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "no B20 subtracted"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half",
+   "value": 0.7735367208978302,
+   "error": 0.1058906425598447,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "F/|mean interior slope of the half|; nominal half errors (tau_int of detrended whole-series residuals, 2-3 times too small)"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/slope_first_half",
+   "value": -0.0006463817240379817,
+   "error": 8.84841976446552e-05,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half",
+   "value": 0.5626103262556955,
+   "error": 0.05601587335186251,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "F/|mean interior slope of the half|; nominal half errors (tau_int of detrended whole-series residuals, 2-3 times too small)"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/slope_second_half",
+   "value": -0.0008887145790377589,
+   "error": 8.84841976446552e-05,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/z",
+   "value": -1.936562794667431,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "hex.py split-half test"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_minus_first",
+   "value": -0.2109263946421347,
+   "error": 0.11979401591527306,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_over_first",
+   "value": 0.7273220663689809,
+   "error": 0.12311381358660207,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/tau1",
+   "value": 6508.718240674484,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "significance 10.4"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/run_time",
+   "value": 20000.0,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/fit_asymptote_lambda",
+   "value": 0.49315142481998153,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "F/|a| of the fit a + b exp(-t/tau1): an extrapolation beyond the run"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/fit_start_lambda",
+   "value": 2.2707168688257524,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "F/|a + b|"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/run_needed_for_3tau1_rule",
+   "value": 29289.23208303518,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "3 tau1 / (1 - 1/3)"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/extension_min",
+   "value": 9289.232083035178,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/extension_recommended",
+   "value": 20000.0,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "3 tau1 rounded up to 1000"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/window_after_skip",
+   "value": 20473.845277976547,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/production_seconds_per_time_unit",
+   "value": 0.29856606807075,
+   "error": null,
+   "source": "results/christmas2026/summaries/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/extension_wall_hours",
+   "value": 1.6587003781708334,
+   "error": null,
+   "source": "results/christmas2026/summaries/C_hex240/B6.5_r0.json",
+   "note": "same node speed as the original run, one core"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half_z_vs_Brokaw_cell",
+   "value": -0.47185796476345016,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half_z_vs_lambda_0",
+   "value": 1.607836486402755,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half_z_vs_lambda_eq",
+   "value": -2.3642874415901356,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half_z_vs_Brokaw_cell",
+   "value": -4.260805747856321,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half_z_vs_lambda_0",
+   "value": -0.6250697893130388,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half_z_vs_lambda_eq",
+   "value": -7.319692950504847,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/tau_int_blocks_half_errors",
+   "value": 0.6642005423862908,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "from residuals after removing constant, step and trend"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/half_error_factor_vs_whole_run",
+   "value": 1.6268042837697039,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": "sqrt(2) x whole-run slope error (from lambda_interior) / half slope error"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/z_scaled_by_whole_run_factor",
+   "value": -1.190409205328585,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half_z_vs_Brokaw_cell_err_x2",
+   "value": -0.24095192040345864,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "half error scaled by 2.00"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half_z_vs_Brokaw_cell_err_x2",
+   "value": -2.2829179528882797,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "half error scaled by 2.00"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_first_half_z_vs_Brokaw_cell_err_x_whole_run_factor",
+   "value": -0.29514664385810274,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "half error scaled by 1.63"
+  },
+  {
+   "name": "split_half/C_hex240/B6.5_r0/lambda_second_half_z_vs_Brokaw_cell_err_x_whole_run_factor",
+   "value": -2.771808191477349,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "half error scaled by 1.63"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half",
+   "value": 1.143521646743611,
+   "error": 0.12051619995375869,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "F/|mean interior slope of the half|; nominal half errors (tau_int of detrended whole-series residuals, 2-3 times too small)"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/slope_first_half",
+   "value": -0.00010931144196734857,
+   "error": 1.1520376229768361e-05,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half",
+   "value": 0.6747602215031725,
+   "error": 0.04196194335811284,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "F/|mean interior slope of the half|; nominal half errors (tau_int of detrended whole-series residuals, 2-3 times too small)"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/slope_second_half",
+   "value": -0.00018525099160107111,
+   "error": 1.1520376229768361e-05,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/z",
+   "value": -4.661077853300048,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "hex.py split-half test"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_minus_first",
+   "value": -0.4687614252404384,
+   "error": 0.12761253520592644,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_over_first",
+   "value": 0.590072101760974,
+   "error": 0.07220726246208967,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/tau1",
+   "value": 14479.424315138538,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "significance 19.8"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/run_time",
+   "value": 24000.0,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/fit_asymptote_lambda",
+   "value": 0.5472328088568589,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "F/|a| of the fit a + b exp(-t/tau1): an extrapolation beyond the run"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/fit_start_lambda",
+   "value": 2.007828960919936,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "F/|a + b|"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/run_needed_for_3tau1_rule",
+   "value": 65157.40941812342,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "3 tau1 / (1 - 1/3)"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/extension_min",
+   "value": 41157.40941812342,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/extension_recommended",
+   "value": 44000.0,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "3 tau1 rounded up to 1000"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/window_after_skip",
+   "value": 24561.727054584386,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/production_seconds_per_time_unit",
+   "value": 1.3471070429441252,
+   "error": null,
+   "source": "results/christmas2026/summaries/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/extension_wall_hours",
+   "value": 16.464641635983753,
+   "error": null,
+   "source": "results/christmas2026/summaries/C_hex960/B7_r0.json",
+   "note": "same node speed as the original run, one core"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half_z_vs_Brokaw_cell",
+   "value": 1.3632407417543015,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half_z_vs_lambda_0",
+   "value": 4.746580529503377,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half_z_vs_lambda_eq",
+   "value": 1.110590933214078,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half_z_vs_Brokaw_cell",
+   "value": -6.5189052175018265,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half_z_vs_lambda_0",
+   "value": 2.4108299202324335,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half_z_vs_lambda_eq",
+   "value": -7.230029740073447,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/tau_int_blocks_half_errors",
+   "value": 0.8894630275036308,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "from residuals after removing constant, step and trend"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/half_error_factor_vs_whole_run",
+   "value": 2.9796333411754836,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": "sqrt(2) x whole-run slope error (from lambda_interior) / half slope error"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/z_scaled_by_whole_run_factor",
+   "value": -1.564312557820025,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half_z_vs_Brokaw_cell_err_x2",
+   "value": 0.6883934746581737,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "half error scaled by 2.00"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half_z_vs_Brokaw_cell_err_x2",
+   "value": -3.5062364920642164,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "half error scaled by 2.00"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_first_half_z_vs_Brokaw_cell_err_x_whole_run_factor",
+   "value": 0.4629133359753943,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "half error scaled by 2.98"
+  },
+  {
+   "name": "split_half/C_hex960/B7_r0/lambda_second_half_z_vs_Brokaw_cell_err_x_whole_run_factor",
+   "value": -2.3880889366508122,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "half error scaled by 2.98"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/median_tau_int_slope_blocks",
+   "value": 3.588552788786769,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": ""
+  },
+  {
+   "name": "split_half_calibration/phi0.9/sd_z",
+   "value": 1.9096156628645593,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "1 for a unit normal"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/fraction_abs_z_ge_3",
+   "value": 0.099,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": ""
+  },
+  {
+   "name": "split_half_calibration/phi0.9/n_fallback",
+   "value": 94.0,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "of 1000 seeds"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/C_hex240/B6.5_r0/fraction_all",
+   "value": 0.271,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "|z| >= 1.94"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/C_hex240/B6.5_r0/fraction_of_fallback",
+   "value": 0.9893617021276596,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "93 of 94 seeds that reach the fallback"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/C_hex960/B7_r0/fraction_all",
+   "value": 0.024,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "|z| >= 4.66"
+  },
+  {
+   "name": "split_half_calibration/phi0.9/C_hex960/B7_r0/fraction_of_fallback",
+   "value": 0.19148936170212766,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "18 of 94 seeds that reach the fallback"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/median_tau_int_slope_blocks",
+   "value": 4.478205800779232,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": ""
+  },
+  {
+   "name": "split_half_calibration/phi0.95/sd_z",
+   "value": 2.4142143023922946,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "1 for a unit normal"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/fraction_abs_z_ge_3",
+   "value": 0.191,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": ""
+  },
+  {
+   "name": "split_half_calibration/phi0.95/n_fallback",
+   "value": 176.0,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "of 1000 seeds"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/C_hex240/B6.5_r0/fraction_all",
+   "value": 0.393,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "|z| >= 1.94"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/C_hex240/B6.5_r0/fraction_of_fallback",
+   "value": 0.9772727272727273,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "172 of 176 seeds that reach the fallback"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/C_hex960/B7_r0/fraction_all",
+   "value": 0.058,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "|z| >= 4.66"
+  },
+  {
+   "name": "split_half_calibration/phi0.95/C_hex960/B7_r0/fraction_of_fallback",
+   "value": 0.2840909090909091,
+   "error": null,
+   "source": "tools/test_hex.py write_run (amp_sd 0.15, relax False, 120 blocks), seeds 1000-1999",
+   "note": "50 of 176 seeds that reach the fallback"
   },
   {
    "name": "jump_fraction_conduction",

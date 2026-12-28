@@ -449,7 +449,9 @@ Source: `runs/*/*.txt` (lines containing `FLAG` or `WARNING:`),
   placed the start of the stationary interval at 19526, near the end of
   a 20000 tau run, and at 43438, beyond the end of the C_hex960 run
   (24000 tau sampled after 15000 tau of equilibration). These failures belong to the
-  HEX section and the hex.py fix of ANALYSIS_HANDOVER §2.
+  HEX section and the hex.py fix of ANALYSIS_HANDOVER §2. Both runs were reanalysed with
+  the fixed hex.py and are now in section 4 (4.6: B7 at Lz = 960 is borderline
+  stationary).
 
 ### 1.7 Integrator check: V_rotor against V_rattle
 
@@ -578,4 +580,5 @@ Sources: `pooled/V_dt/V_dt__B7.json`, `pooled/B_emd/B_emd__B7.json`
   from the replica scatter by a factor 0.5-3.5 between cells (median about
   1.4). Use the replica-pooled errors.
 * **Open:** the `--skip 2000` comparison of the handover needs the raw data
-  on the cluster. hex.py failed on 2 runs (HEX section).
+  on the cluster. hex.py failed on 2 runs in the archive; both were reanalysed with the
+  fixed tool (section 4.6).

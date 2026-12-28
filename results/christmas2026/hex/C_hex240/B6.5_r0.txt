@@ -1,1 +1,17 @@
-/scratch/yizewu/xmas/C_hex240/B6.5_r0/out: only 2 blocks start after skip 19526.2
+== /scratch/yizewu/xmas/C_hex240/B6.5_r0/out: Lz 240, 80 bins, 20 slabs, <T> 0.9959, n 0.02, mean free path 11.3
+   flux nominal 0.0005  measured 0.0005
+   relaxation tau1 6509 (significance 10.4); skip 0 -> 100 of 100 blocks of 200
+   skip reason: split-half test: halves agree; stationary True; split-half slopes -0.0006464 +- 8.8e-05 / -0.0008887 +- 8.8e-05 (z = -1.94)
+   interior margin 11.3 sigma = 4 bins; tau_int(slope) 1.58 blocks
+   lambda_interior            0.65142 +- 0.086
+   lambda_e2e_edge            0.63542 +- 0.059
+   lambda_e2e_slab            0.58424 +- 0.052
+   jump_fraction              0.19282 +- 0.068
+   jump_fraction_conduction   0.035714
+   x_bound_hot                0.08823 +- 0.0053
+   x_bound_cold               0.10829 +- 0.0068
+   dx_bound_dzeta             0.00013908 +- 8.7e-05
+   lambda_interior margin 5   0.65549 +- 0.076
+   lambda_interior margin 10  0.65142 +- 0.086
+   lambda_interior margin 20  0.64826 +- 0.11
+   WARNING 3 tau1 = 19526.2 would leave less than 0.33 of the run 20000 (significance 10.4), but the mean interior slopes of the two halves agree (z = -1.94, |z| < 5): treated as a slow fluctuation, nothing skipped
