@@ -3,6 +3,7 @@
 
     python3 tools/hex.py RUN/out [RUN/out ...] [--skip auto|T]
                          [--margin-length L] [--json [FILE]]
+    python3 tools/hex.py RUN/out [...] --stationarity [--segments N]
 
 Input: `profiles.json` and `profiles.bin` written by `rfmd` (src/nemd.rs,
 src/run.rs). One row per block: `t_end`, the energy added to the hot slab
@@ -24,9 +25,49 @@ What it does (docs/DERIVATIONS.md §6 has the derivations):
 3. **Stationarity (`--skip auto`, the default).** The per-block interior
    slope is fitted to `a + b exp(-t/tau1)` (block averages of the
    exponential); blocks that start before `3 tau1` are dropped. A warning
-   is printed when the fit finds no significant transient, when `tau1`
-   hits the edge of the search range, or when less than 1/3 of the run is
-   left. `--skip T` (a number) drops the blocks starting before `T` instead.
+   is printed when the fit finds no significant transient (nothing is
+   skipped) or when less than 1/3 of the run is left. `--skip T` (a
+   number) drops the blocks starting before `T` instead.
+
+   *Fallback when the transient is as long as the run.* If `3 tau1` would
+   leave less than `MIN_KEEP_FRACTION` (1/3) of the run, or `tau1` sits at
+   the upper end of the search range, the fit cannot tell a relaxation
+   from a slow fluctuation: in a stationary run the interior slope is
+   correlated over the slowest thermal (and chemical) mode, which in long
+   boxes is not short against the run, and fitting `tau1` over a grid then
+   finds "significant" transients by chance (the residual autocorrelation
+   that normalises the significance is underestimated after a slow
+   component has been fitted away). Before this fallback such runs either
+   aborted ("only N blocks start after skip") or lost two thirds of the
+   data. Now a split-half test decides: the mean interior slope of the
+   first and second half of the run (by blocks) differ by `z` combined
+   standard errors (errors from the variance and `tau_int` of the whole
+   series after removing a constant, a step between the halves and a
+   linear trend, i.e. under the hypothesis of stationarity plus whatever
+   change the test looks for). If `|z| < DRIFT_Z` (5) the halves agree, the fitted
+   transient is treated as a fluctuation and nothing is skipped
+   (warning). Otherwise the run is flagged NOT STATIONARY
+   (`"stationary": false` in the JSON) and only the last third is used,
+   as before. The skip decision is recorded in `skip_reason` and the
+   split-half numbers in `split_half`.
+   *Calibration.* With only 5-10 correlation times per run the
+   `tau_int` error underestimates the true error of the half means, so
+   `z` is wider than a unit normal: on the stationary generator of
+   `tools/test_hex.py` (`SLOW`, `tau_int` about 10 of 100 blocks; 300
+   seeds) its standard deviation is 1.9 and |z| > 3 in 11 % of the seeds.
+   The threshold is therefore 5, not 3. Of those 300 stationary seeds 38
+   have a fit significance >= 9, 20 reach the fallback and 2 of these
+   20 (0.7 % of all seeds) are flagged NOT STATIONARY; with 3 it would be
+   16 of 20. A linear drift of the profile amplitude by 40 % over the run
+   is flagged in 16 of 20 seeds, by 60 % or more in 20 of 20. (The
+   earlier version of this test, with each half's mean removed and
+   threshold 3, flagged 8 of the 20 stationary fallback runs.) A flagged
+   run loses two thirds of its data but stays unbiased; an undetected
+   drift biases it. The `--stationarity` output should always be
+   looked at for runs that reach the fallback.
+   `--stationarity [--segments N]` prints diagnostics of the temperature
+   profile in N consecutive segments of the run (default 4) without
+   applying any skip, so it works for runs that the analysis rejects.
 4. **Errors.** Every block-level quantity is a correlated series; its
    standard error is `sqrt(2 tau_int var / n)` with Sokal's integrated
    autocorrelation time `tau_int` (automatic window, c = 5), in units of
@@ -83,6 +124,15 @@ EDGE_BINS = 2
 MARGIN_SCAN = (5.0, 10.0, 20.0)
 #: Relative deviation of measured from nominal flux that triggers a warning.
 FLUX_TOLERANCE = 1e-3
+#: Significance of the relaxation fit above which a transient is considered.
+SIGNIFICANCE_MIN = 9.0
+#: Smallest fraction of the run that `--skip auto` keeps without the split-half test.
+MIN_KEEP_FRACTION = 1.0 / 3.0
+#: |z| of the split-half test above which a run counts as drifting. Not 3:
+#: the split-half z is not a unit normal when the correlation time is not
+#: short against the run (see `split_half` and the module docstring,
+#: item 3, for the calibration).
+DRIFT_Z = 5.0
 
 
 # ----------------------------------------------------------------------
@@ -282,6 +332,15 @@ def mean_se(x: np.ndarray) -> tuple[float, float, float]:
     return float(x.mean()), se, t
 
 
+def segment_mean_se(x: np.ndarray, tau: float) -> tuple[float, float, float]:
+    """Mean and standard error of a segment with a given `tau_int` (from
+    the whole series; `stationarity`)."""
+    x = np.asarray(x, float)
+    n = len(x)
+    se = math.sqrt(2.0 * tau * x.var(ddof=1) / n) if n > 1 else float("nan")
+    return float(x.mean()), se, float(tau)
+
+
 def ratio(num: float, den: tuple[float, float, float]) -> tuple[float, float]:
     """`num / den` with the error of the denominator propagated."""
     v = num / den[0]
@@ -319,26 +378,107 @@ def relaxation_fit(t0: np.ndarray, t1: np.ndarray, y: np.ndarray) -> dict:
     }
 
 
+def split_half(y: np.ndarray) -> dict:
+    """Means of the first and the second half of a block series and their
+    difference in combined standard errors, `z = (second - first) /
+    sqrt(se1^2 + se2^2)`. The errors use one variance and one `tau_int`
+    for both halves, from the residuals of the whole series after a fit
+    of a constant, a step between the halves and a linear trend: `tau_int`
+    of a half alone is biased low when the correlation time is not short
+    against the half, the raw whole series would count a drift as noise
+    (on 100 blocks its `z` never exceeds 3, however large the drift), and
+    removing only the two half means leaves a linear drift inside each
+    half in the residuals, which caps `z` near 5. Even so `tau_int` is
+    biased low when the correlation time is not short against the run, so
+    `z` is wider than a unit normal; see `DRIFT_Z`."""
+    y = np.asarray(y, float)
+    n = len(y)
+    h = n // 2
+    m1, m2 = float(y[:h].mean()), float(y[h:].mean())
+    if n < 6:
+        return {"first": [m1, float("nan")], "second": [m2, float("nan")], "z": 0.0,
+                "tau_int_blocks": float("nan")}
+    t = np.arange(n) - 0.5 * (n - 1)
+    a = np.vstack([np.ones(n), (np.arange(n) >= h).astype(float), t]).T
+    coef, *_ = np.linalg.lstsq(a, y, rcond=None)
+    r = y - a @ coef
+    ti = tau_int(r)
+    var = float(r @ r) / (n - 3)
+    s1, s2 = math.sqrt(2.0 * ti * var / h), math.sqrt(2.0 * ti * var / (n - h))
+    comb = math.hypot(s1, s2)
+    z = (m2 - m1) / comb if comb > 0 else (0.0 if m2 == m1 else math.inf)
+    return {"first": [m1, s1], "second": [m2, s2], "z": float(z), "tau_int_blocks": float(ti)}
+
+
+def choose_skip(t0: np.ndarray, t1: np.ndarray, slopes: np.ndarray, fit: dict,
+                block: float) -> tuple[float, str, bool, dict, str | None]:
+    """The `--skip auto` decision (module docstring, item 3).
+
+    Returns `(skip_t, reason, stationary, split, warning)`; `split` is the
+    split-half test of the whole series (always computed)."""
+    run_time = t1[-1] - t0[0]
+    split = split_half(slopes)
+    if fit["significance"] < SIGNIFICANCE_MIN:
+        return 0.0, "no significant transient", True, split, (
+            f"no significant transient in the interior slope (significance "
+            f"{fit['significance']:.3g}); nothing skipped")
+    at_edge = fit["edge"] and fit["tau1"] > block
+    limit = t0[0] + (1.0 - MIN_KEEP_FRACTION) * run_time
+    if not at_edge and 3.0 * fit["tau1"] <= limit:
+        return 3.0 * fit["tau1"], "3 tau1", True, split, None
+    what = (f"relaxation time {fit['tau1']:.3g} at the upper end of the search range" if at_edge
+            else f"3 tau1 = {3.0 * fit['tau1']:.6g} would leave less than "
+                 f"{MIN_KEEP_FRACTION:.2g} of the run {run_time:.6g}")
+    if abs(split["z"]) < DRIFT_Z:
+        return 0.0, "split-half test: halves agree", True, split, (
+            f"{what} (significance {fit['significance']:.3g}), but the mean interior slopes of the "
+            f"two halves agree (z = {split['z']:+.2f}, |z| < {DRIFT_Z:g}): treated as a slow "
+            f"fluctuation, nothing skipped")
+    return limit, "split-half test: drift, last third", False, split, (
+        f"NOT STATIONARY: {what} and the two halves differ (z = {split['z']:+.2f}); only the "
+        f"last third is used")
+
+
 # ----------------------------------------------------------------------
 # Analysis of one run
 # ----------------------------------------------------------------------
 
-def analyse(out: Path, skip: str | float = "auto", margin_length: float | None = None) -> dict:
+@dataclass
+class Blocks:
+    """The block series of one run, folded, before any skip."""
+
+    meta: dict
+    g: Geometry
+    area: float
+    block: float
+    nominal: float
+    t0: np.ndarray            # block start times
+    t1: np.ndarray            # block end times
+    energy: np.ndarray        # energy exchanged in each block
+    tf: np.ndarray            # folded temperature (blocks x folded bins)
+    xf: np.ndarray            # folded x_bound
+    density: np.ndarray       # number density per block
+    margin_length: float
+    mb: int                   # interior margin in bins
+    warnings: list
+
+
+def prepare(out: Path, margin_length: float | None = None) -> Blocks:
+    """Read a run and fold its block profiles (shared by `analyse` and
+    `stationarity`)."""
     meta, raw = load(out)
     if len(raw) < 4:
         raise SystemExit(f"{out}: only {len(raw)} profile blocks")
     g = Geometry(meta["lz"], meta["bins"], meta["slabs"])
     area = cross_section(meta, out)
     block = float(meta["block_time"])
-    nominal = float(meta["flux"])
     warnings: list[str] = []
 
-    # Block boundaries and the measured flux of every block (the first
+    # Block boundaries and the energy exchanged in every block (the first
     # block starts at t_end - block_time; `exchanged` starts at 0).
     t1 = raw[:, 0]
     t0 = np.concatenate([[t1[0] - block], t1[:-1]])
     energy = np.diff(raw[:, 1], prepend=0.0)
-    flux_block = energy / (2.0 * area * (t1 - t0))
 
     temp = (3.0 * per_bin(meta, raw, "T_trans") + 2.0 * per_bin(meta, raw, "T_rot")) / 5.0
     tf = fold(temp, g.bins, g.slabs)
@@ -352,23 +492,26 @@ def analyse(out: Path, skip: str | float = "auto", margin_length: float | None =
         mb = max(0, (g.half - 2 * g.slab_bins - 4) // 2)
         warnings.append(f"margin {margin_length:.3g} leaves < 4 interior bins; using {mb} bins")
         margin_length = mb * g.bin_width
+    return Blocks(meta, g, area, block, float(meta["flux"]), t0, t1, energy, tf, xf, density,
+                  margin_length, mb, warnings)
+
+
+def analyse(out: Path, skip: str | float = "auto", margin_length: float | None = None) -> dict:
+    b = prepare(out, margin_length)
+    g, area, block, nominal = b.g, b.area, b.block, b.nominal
+    t0, t1, energy, tf, xf, density = b.t0, b.t1, b.energy, b.tf, b.xf, b.density
+    margin_length, mb, warnings = b.margin_length, b.mb, list(b.warnings)
+    flux_block = energy / (2.0 * area * (t1 - t0))
     slopes_all = differences(tf, xf, g, mb)["slope"]
 
     # Stationarity.
     fit = relaxation_fit(t0, t1, slopes_all)
     run_time = t1[-1] - t0[0]
+    skip_t, skip_reason, stationary, split, warn = choose_skip(t0, t1, slopes_all, fit, block)
     if skip != "auto":
-        skip_t = float(skip)
-    elif fit["significance"] < 9.0:
-        skip_t = 0.0
-        warnings.append(f"no significant transient in the interior slope (significance "
-                        f"{fit['significance']:.3g}); nothing skipped")
-    elif fit["edge"] and fit["tau1"] > block:
-        skip_t = t0[0] + 2.0 * run_time / 3.0
-        warnings.append(f"not stationary: relaxation time {fit['tau1']:.3g} at the upper end of the "
-                        f"search range; only the last third is used")
-    else:
-        skip_t = 3.0 * fit["tau1"]
+        skip_t, skip_reason, stationary, warn = float(skip), "given", True, None
+    if warn:
+        warnings.append(warn)
     keep = t0 >= skip_t - 1e-9 * block
     if keep.sum() < 4:
         raise SystemExit(f"{out}: only {int(keep.sum())} blocks start after skip {skip_t:.6g}")
@@ -387,8 +530,9 @@ def analyse(out: Path, skip: str | float = "auto", margin_length: float | None =
     d = {k: mean_se(v) for k, v in differences(tk, xk, g, mb).items()}
     lam_int = ratio(-flux, d["slope"])
     res = {
-        "run": str(out), "blocks": n_keep, "blocks_total": int(len(raw)), "block_time": block,
-        "skip": skip_t, "relaxation": fit,
+        "run": str(out), "blocks": n_keep, "blocks_total": int(len(t1)), "block_time": block,
+        "skip": skip_t, "skip_reason": skip_reason, "stationary": stationary,
+        "split_half": split, "relaxation": fit,
         "lz": g.lz, "bins": g.bins, "slabs": g.slabs, "area": area,
         "flux_nominal": nominal, "flux_measured": flux,
         "flux_block_min_max": [float(flux_block[keep].min()), float(flux_block[keep].max())],
@@ -430,6 +574,10 @@ def report(r: dict) -> None:
     print(f"   flux nominal {r['flux_nominal']:.6g}  measured {r['flux_measured']:.6g}")
     print(f"   relaxation tau1 {f['tau1']:.4g} (significance {f['significance']:.3g}); "
           f"skip {r['skip']:.6g} -> {r['blocks']} of {r['blocks_total']} blocks of {r['block_time']:g}")
+    sh = r["split_half"]
+    print(f"   skip reason: {r['skip_reason']}; stationary {r['stationary']}; split-half slopes "
+          f"{sh['first'][0]:.4g} +- {sh['first'][1]:.2g} / {sh['second'][0]:.4g} +- {sh['second'][1]:.2g}"
+          f" (z = {sh['z']:+.2f})")
     print(f"   interior margin {r['margin_length']:.3g} sigma = {r['margin_bins']} bins; "
           f"tau_int(slope) {r['tau_int_slope_blocks']:.3g} blocks")
     for k in ("lambda_interior", "lambda_e2e_edge", "lambda_e2e_slab", "jump_fraction",
@@ -439,6 +587,62 @@ def report(r: dict) -> None:
         print(f"   {'lambda_interior margin ' + m:26s} {fmt(v)}")
     for w in r["warnings"]:
         print(f"   WARNING {w}")
+
+
+def stationarity(out: Path, segments: int = 4, margin_length: float | None = None) -> dict:
+    """Diagnostics of the temperature profile over the run, without any
+    skip: the relaxation fit, the split-half test and, in `segments`
+    consecutive parts of the run, the mean interior slope, the conductivity
+    `lambda_interior` (measured flux of the segment), the slab-mean
+    temperatures and the mean temperature. The error of a segment mean is
+    `sqrt(2 tau_int var / n)` with `tau_int` of the *whole* series of that
+    quantity and the variance within the segment: a segment has only
+    10-30 blocks, on which Sokal's `tau_int` alone is biased low and
+    erratic. The segment errors are rough (factor ~1.5) in any case."""
+    b = prepare(out, margin_length)
+    d = differences(b.tf, b.xf, b.g, b.mb)
+    fit = relaxation_fit(b.t0, b.t1, d["slope"])
+    skip_t, reason, stationary, split, warn = choose_skip(b.t0, b.t1, d["slope"], fit, b.block)
+    sb = b.g.slab_bins
+    t_hot, t_cold = b.tf[:, :sb].mean(1), b.tf[:, b.g.half - sb:].mean(1)
+    series = {"slope": d["slope"], "T_hot": t_hot, "T_cold": t_cold, "T_mean": b.tf.mean(1),
+              "x_cold_minus_hot": d["x_cold"] - d["x_hot"]}
+    taus = {k: tau_int(v) for k, v in series.items()}
+    rows = []
+    for idx in np.array_split(np.arange(len(b.t1)), segments):
+        flux = float(b.energy[idx].sum() / (2.0 * b.area * (b.t1[idx] - b.t0[idx]).sum()))
+        row = {k: segment_mean_se(v[idx], taus[k]) for k, v in series.items()}
+        row.update(t0=float(b.t0[idx[0]]), t1=float(b.t1[idx[-1]]), blocks=int(len(idx)),
+                   lambda_interior=ratio(-flux, row["slope"]))
+        rows.append(row)
+    return {"run": str(out), "lz": b.g.lz, "block_time": b.block, "blocks": int(len(b.t1)),
+            "run_time": float(b.t1[-1] - b.t0[0]), "relaxation": fit,
+            "tau_int_slope_blocks": tau_int(d["slope"]), "split_half": split,
+            "auto_skip": skip_t, "auto_skip_reason": reason, "stationary": stationary,
+            "auto_warning": warn, "segments": rows}
+
+
+def report_stationarity(s: dict) -> None:
+    f = s["relaxation"]
+    print(f"== stationarity {s['run']}: Lz {s['lz']:.4g}, {s['blocks']} blocks of {s['block_time']:g}"
+          f" (run {s['run_time']:.6g})")
+    print(f"   relaxation fit of the interior slope: tau1 {f['tau1']:.4g}, significance "
+          f"{f['significance']:.3g}, edge {f['edge']}, a {f['a']:.4g}, b {f['b']:.4g}")
+    print(f"   tau_int(slope) {s['tau_int_slope_blocks']:.3g} blocks "
+          f"= {s['tau_int_slope_blocks'] * s['block_time']:.4g} time units")
+    sh = s["split_half"]
+    print(f"   split-half slope {sh['first'][0]:.4g} +- {sh['first'][1]:.2g} / "
+          f"{sh['second'][0]:.4g} +- {sh['second'][1]:.2g}, z = {sh['z']:+.2f}")
+    print(f"   --skip auto: skip {s['auto_skip']:.6g} ({s['auto_skip_reason']}); stationary {s['stationary']}")
+    if s["auto_warning"]:
+        print(f"   WARNING {s['auto_warning']}")
+    print(f"   {'t0':>8s} {'t1':>8s} {'dT/dzeta':>22s} {'lambda_interior':>18s} {'T_hot':>17s}"
+          f" {'T_cold':>17s} {'<T>':>17s} {'x_cold - x_hot':>20s}")
+    for r in s["segments"]:
+        print(f"   {r['t0']:8.6g} {r['t1']:8.6g} {r['slope'][0]:11.4e} +- {r['slope'][1]:7.1e}"
+              f" {fmt(r['lambda_interior']):>18s} {r['T_hot'][0]:8.5f} +- {r['T_hot'][1]:5.1e}"
+              f" {r['T_cold'][0]:8.5f} +- {r['T_cold'][1]:5.1e} {r['T_mean'][0]:8.5f} +- {r['T_mean'][1]:5.1e}"
+              f" {r['x_cold_minus_hot'][0]:+9.2e} +- {r['x_cold_minus_hot'][1]:7.1e}")
 
 
 def main() -> None:
@@ -453,7 +657,21 @@ def main() -> None:
                          "(default: one mean free path at the measured density)")
     ap.add_argument("--json", nargs="?", const="-", default=None, metavar="FILE",
                     help="write the results as JSON to FILE, or to stdout without FILE")
+    ap.add_argument("--stationarity", action="store_true",
+                    help="only print stationarity diagnostics of the temperature profile in "
+                         "--segments consecutive parts of the run; no skip, works for rejected runs")
+    ap.add_argument("--segments", type=int, default=4, help="segments for --stationarity (default 4)")
     args = ap.parse_args()
+    if args.stationarity:
+        st = [stationarity(out, args.segments, args.margin_length) for out in args.runs]
+        if args.json == "-":
+            print(json.dumps(st, indent=1))
+            return
+        for s in st:
+            report_stationarity(s)
+        if args.json:
+            Path(args.json).write_text(json.dumps(st, indent=1))
+        return
     if args.skip != "auto":
         try:
             args.skip = float(args.skip)
