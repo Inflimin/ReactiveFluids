@@ -1,0 +1,83 @@
+== /scratch/yizewu/xmas/B_emd/B10_r6/out  [B_emd B10_r6 (dW 10.0)]  Rattle dt 0.00025  time 20000 after skip 0
+   T nominal 1.0   T measured 0.98566 +- 0.0018  [tau_int, tau_int 705, FLAG tau_int > T/40]
+   member B10   dH -9.74644227836674   (auto: B10 dH_vH_T1 in family_geometry.json)
+   production_wall_seconds 7554.3
+   max_abs_momentum 2.5002e-11
+   statics   ND_geom            48.426 +- 0.58  [tau_int, tau_int 1.75e+03, FLAG tau_int > T/40]
+   statics   ND_bound           48.427 +- 0.58  [tau_int, tau_int 1.75e+03, FLAG tau_int > T/40]
+   statics   U_per_N            -0.58716 +- 0.0046  [tau_int, tau_int 711, FLAG tau_int > T/40]
+   statics   T_meas             0.98566 +- 0.0018  [tau_int, tau_int 705, FLAG tau_int > T/40]
+   statics   T_trans            0.98617 +- 0.00091  [20 blocks, tau_int 6.44]
+   statics   T_rot              0.9849 +- 0.0011  [20 blocks, tau_int 5.36]
+   statics   P                  0.017007 +- 1.6e-05  [20 blocks, tau_int 0.264]
+   statics   K_geom             2.8844 +- 0.042  [N_D error (tau_int) propagated, FLAG tau_int > T/40]
+   statics   K_bound            2.8844 +- 0.042  [N_D error (tau_int) propagated, FLAG tau_int > T/40]
+   statics   ND_bound_drift     1.077 +- 1.5  [last - first quarter]
+   kinetics  associations       84
+   kinetics  dissociations      82
+   kinetics  duration           20000
+   kinetics  k_d                8.4664e-05 +- 9.3e-06  [Poisson]
+   kinetics  k_a                0.00025016 +- 2.7e-05  [Poisson]
+   kinetics  K_kinetic          2.9548 +- 0.46  [Poisson]
+   kinetics  mean_lifetime      1808.5
+   structure S(0.1692)          (1.3655534184226243, 1.3309406192593203, 1.4001662175859282)
+   structure S(0.3384)          (1.3663028097056755, 1.380467940535182, 1.3521376788761688)
+   structure S(0.5076)          (1.3320575033174158, 1.3216247389251279, 1.3424902677097037)
+   transport T_used             0.98566
+   transport V                  51200
+   transport N                  1024
+   transport ND_bound           48.427
+   transport gk_source          correlators.json (whole run)
+   transport tau_c              J: 10.607, J_D: 9.628, shear: 5.6713, Ptr: -9369.6
+   transport window_source      objective: t1 = 5 tau_c(max of J, J_D, shear), t2 = 3 t1
+   transport window             [53.04, 159.1]
+   transport tau_ND_bound       1752.3
+   transport running            L_EE: 25: 0.94001, 50: 1.039, 100: 1.0732, 200: 1.0731, L_DD: 25: 0.015253, 50: 0.016386, 100: 0.016191, 200: 0.018364, L_ED: 25: -0.079313, 50: -0.087027, 100: -0.086162, 200: -0.093784, eta: 25: 0.11477, 50: 0.1128, 100: 0.114, 200: 0.12522, zeta_GK: 25: 0.036006, 50: 0.042611, 100: 0.087955, 200: 0.30688
+   transport eh_lags            [53, 159]
+   transport eh_blocks          10
+   transport L_EE_EH            1.0505 +- 0.11  [EH jackknife, 10 blocks]
+   transport L_DD_EH            0.016388 +- 0.0011  [EH jackknife, 10 blocks]
+   transport L_ED_EH            -0.085506 +- 0.0093  [EH jackknife, 10 blocks]
+   transport eta_EH             0.11633 +- 0.0078  [EH jackknife, 10 blocks]
+   transport lambda_eq_EH       1.0813 +- 0.12  [EH jackknife, 10 blocks]
+   transport lambda_0_EH        0.62208 +- 0.031  [EH jackknife, 10 blocks]
+   transport lambda_R_EH        0.45923 +- 0.09  [EH jackknife, 10 blocks]
+   transport h_ED_EH            -5.2178 +- 0.53  [EH jackknife, 10 blocks]
+   transport D_12_EH            5.0215 +- 0.35  [EH jackknife, 10 blocks]
+   transport lambda_R_BB_EH     0.40058 +- 0.028  [EH jackknife, 10 blocks]
+   transport L_DD_geom_EH       0.016387 +- 0.0011  [EH jackknife, 10 blocks]
+   transport L_ED_geom_EH       -0.085504 +- 0.0093  [EH jackknife, 10 blocks]
+   transport lambda_0_geom_EH   0.62209 +- 0.031  [EH jackknife, 10 blocks]
+   transport lambda_R_geom_EH   0.45922 +- 0.09  [EH jackknife, 10 blocks]
+   transport D_12_geom_EH       5.0214 +- 0.35  [EH jackknife, 10 blocks]
+   transport zeta_short         0.055552 +- 0.0039  [EH jackknife, 10 blocks]
+   transport zeta               0.055552 +- 0.0039  [EH jackknife, 10 blocks]
+   transport zeta_full_lags     [666.5, 2000]
+   transport zeta_full_chem_missed 0.47859
+   transport zeta_full          0.19677 +- 0.099  [EH jackknife, 5 blocks]
+   transport L_EE               1.0566 +- 0.11  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport L_DD               0.016346 +- 0.0011  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport L_ED               -0.085589 +- 0.0094  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport eta                0.11616 +- 0.0078  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport zeta_short_GK      0.18357 +- 0.013  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_eq          1.0876 +- 0.12  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_EE          1.0876 +- 0.12  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_0           0.62634 +- 0.031  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_R           0.46127 +- 0.09  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport h_ED               -5.2359 +- 0.53  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport x_D                0.049639 +- nan  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport D_12               5.0089 +- 0.35  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_R_BB        0.39958 +- 0.028  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport h_ED_over_dH_half  1.0744 +- 0.11  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport dH                 -9.7464
+   transport D_self_MSD         8.3242
+   transport D_self_window      [60, 500]
+   transport D_self_points      9
+   transport D_self_tau_source  max tau_c of the window channels (no VACF channel)
+   WARNING: ND_geom: tau_int > T_run/40, its error is uncertain
+   WARNING: ND_bound: tau_int > T_run/40, its error is uncertain
+   WARNING: U_per_N: tau_int > T_run/40, its error is uncertain
+   WARNING: T_meas: tau_int > T_run/40, its error is uncertain
+   WARNING: K_geom: tau_int > T_run/40, its error is uncertain
+   WARNING: K_bound: tau_int > T_run/40, its error is uncertain
+   WARNING: zeta_full: lags capped at T_run/10; it misses ~48% of a chemical part with tau_int(N_D) = 1.75e+03

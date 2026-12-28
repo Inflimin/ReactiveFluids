@@ -1,0 +1,4 @@
+group,member,grid,quantity,value,se,se_source
+A_thermo,B6.5,Temperature1.1,K_bound,1.3138190200374957,0.04630595775746316,jackknife over 6 replicas
+A_thermo,B6.5,Temperature1.1,k_d,0.005601718625304647,0.00017122974178020612,jackknife over 6 replicas
+A_thermo,B6.5,Temperature1.1,T,1.100072845214807,0.00012625365569199012,jackknife over 6 replicas

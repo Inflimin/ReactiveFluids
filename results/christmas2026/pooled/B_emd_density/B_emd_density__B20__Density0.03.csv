@@ -1,0 +1,17 @@
+group,member,grid,quantity,value,se,se_source
+B_emd_density,B20,Density0.03,lambda_0,0.5836018569542927,0.022420581613239583,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,lambda_eq,1.140986889667648,0.02951480868099495,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,lambda_R,0.5573850327133552,0.022700266993843785,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,lambda_R_BB,0.49629034659522275,0.009679654487570629,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,h_ED_over_dH_half,1.0597654028149102,0.020291722040895504,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,D_12,3.6544189761678587,0.07127584343480478,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,eta,0.12322486982136015,0.004644534276940001,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,zeta,0.035720973927541665,0.0016015214376709874,jackknife over 6 replicas (EH trace per replica)
+B_emd_density,B20,Density0.03,zeta_full,0.03651918055084229,0.0037281987779197445,jackknife over 6 replicas (EH trace per replica)
+B_emd_density,B20,Density0.03,L_EE,1.1463921209158525,0.02965463006510715,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,L_ED,-0.10710879618032158,0.0027434364183155477,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,L_DD,0.020485305054649395,0.0003995457021516775,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,K_bound,2.3494747011230532,0.0,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,k_d,0.0,0.0,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,x_D,0.05894519131334023,0.0,jackknife over 6 replicas
+B_emd_density,B20,Density0.03,T,1.0023658662622417,0.002278698349944319,jackknife over 6 replicas

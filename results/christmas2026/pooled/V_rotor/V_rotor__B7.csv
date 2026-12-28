@@ -1,0 +1,4 @@
+group,member,grid,quantity,value,se,se_source
+V_rotor,B7,,K_bound,2.908542426129954,0.10278039372724443,jackknife over 16 replicas
+V_rotor,B7,,k_d,0.0016258428123147762,6.228712430039862e-05,jackknife over 16 replicas
+V_rotor,B7,,T,1.0000649618509652,0.0001255379957178841,jackknife over 16 replicas

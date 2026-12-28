@@ -1,0 +1,60 @@
+A_thermo__B6.5__Temperature0.9: 6 replicas
+   K_bound            16.218 +- 4
+   k_d                0.00064032 +- 0.0001
+   T                  0.90034 +- 6.1e-05
+A_thermo__B6.5__Temperature0.95: 6 replicas
+   K_bound            4.5987 +- 0.15
+   k_d                0.0016286 +- 5.7e-05
+   T                  0.95008 +- 0.00012
+A_thermo__B6.5__Temperature1.0: 6 replicas
+   K_bound            2.8848 +- 0.068
+   k_d                0.002582 +- 3.9e-05
+   T                  1.0001 +- 7.3e-05
+A_thermo__B6.5__Temperature1.05: 6 replicas
+   K_bound            1.8838 +- 0.025
+   k_d                0.003934 +- 6.9e-05
+   T                  1.0503 +- 0.0001
+A_thermo__B6.5__Temperature1.1: 6 replicas
+   K_bound            1.3138 +- 0.046
+   k_d                0.0056017 +- 0.00017
+   T                  1.1001 +- 0.00013
+A_thermo__B7__Temperature0.9: 6 replicas
+   K_bound            8.6728 +- 0.81
+   k_d                0.00055558 +- 3.4e-05
+   T                  0.90006 +- 0.00012
+A_thermo__B7__Temperature0.95: 6 replicas
+   K_bound            4.6157 +- 0.18
+   k_d                0.0010016 +- 3.9e-05
+   T                  0.94995 +- 6.7e-05
+A_thermo__B7__Temperature1.0: 6 replicas
+   K_bound            2.8897 +- 0.084
+   k_d                0.0015602 +- 2.6e-05
+   T                  0.99995 +- 8.1e-05
+A_thermo__B7__Temperature1.05: 6 replicas
+   K_bound            1.8803 +- 0.031
+   k_d                0.0025126 +- 4.1e-05
+   T                  1.0501 +- 0.0001
+A_thermo__B7__Temperature1.1: 6 replicas
+   K_bound            1.2978 +- 0.074
+   k_d                0.0036094 +- 0.00016
+   T                  1.1001 +- 0.00015
+A_thermo__B8__Temperature0.9: 6 replicas
+   K_bound            9.5612 +- 1.2
+   k_d                0.00017336 +- 1.7e-05
+   T                  0.90009 +- 0.00014
+A_thermo__B8__Temperature0.95: 6 replicas
+   K_bound            4.6828 +- 0.19
+   k_d                0.00035226 +- 1.6e-05
+   T                  0.94987 +- 9.2e-05
+A_thermo__B8__Temperature1.0: 6 replicas
+   K_bound            2.9815 +- 0.067
+   k_d                0.00056463 +- 2.7e-05
+   T                  0.99994 +- 0.00011
+A_thermo__B8__Temperature1.05: 6 replicas
+   K_bound            1.7828 +- 0.11
+   k_d                0.0010001 +- 6.4e-05
+   T                  1.0499 +- 0.00017
+A_thermo__B8__Temperature1.1: 6 replicas
+   K_bound            1.4405 +- 0.047
+   k_d                0.0013723 +- 4.8e-05
+   T                  1.0999 +- 0.00014

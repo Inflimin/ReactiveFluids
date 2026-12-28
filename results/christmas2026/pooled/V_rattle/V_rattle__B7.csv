@@ -1,0 +1,4 @@
+group,member,grid,quantity,value,se,se_source
+V_rattle,B7,,K_bound,3.053211023622174,0.0903606310631076,jackknife over 16 replicas
+V_rattle,B7,,k_d,0.001547378823219835,4.560907658110597e-05,jackknife over 16 replicas
+V_rattle,B7,,T,0.9999434760712127,0.0002116400417722146,jackknife over 16 replicas

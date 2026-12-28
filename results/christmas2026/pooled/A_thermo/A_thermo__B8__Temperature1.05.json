@@ -1,0 +1,33 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 1.7828117195703475,
+   "se": 0.11090496096544991,
+   "src": "jackknife over 6 replicas"
+  },
+  "k_d": {
+   "value": 0.001000106245053046,
+   "se": 6.385456780238481e-05,
+   "src": "jackknife over 6 replicas"
+  },
+  "T": {
+   "value": 1.0498878265211715,
+   "se": 0.00017403381397900408,
+   "src": "jackknife over 6 replicas"
+  }
+ },
+ "dH": -9.70478055815499,
+ "replicas": 6,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r0/out",
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r1/out",
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r2/out",
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r3/out",
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r4/out",
+  "/scratch/yizewu/xmas/A_thermo/B8_Temperature1.05_r5/out"
+ ],
+ "group": "A_thermo",
+ "member": "B8",
+ "grid": "Temperature1.05"
+}

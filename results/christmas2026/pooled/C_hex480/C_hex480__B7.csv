@@ -1,0 +1,17 @@
+group,member,grid,quantity,value,se,se_source
+C_hex480,B7,,lambda_0,0.601835324784617,0.006330629305275504,jackknife over 2 replicas
+C_hex480,B7,,lambda_eq,1.1057121738296278,0.009881631497278831,jackknife over 2 replicas
+C_hex480,B7,,lambda_R,0.5038768490450107,0.0035510021920033275,jackknife over 2 replicas
+C_hex480,B7,,lambda_R_BB,0.46871001184363803,0.016104494758284044,jackknife over 2 replicas
+C_hex480,B7,,h_ED_over_dH_half,1.0368360461555166,0.021483624819384706,jackknife over 2 replicas
+C_hex480,B7,,D_12,6.047357883239869,0.20778229794799863,jackknife over 2 replicas
+C_hex480,B7,,eta,0.1243991134112383,0.002758452126336096,jackknife over 2 replicas
+C_hex480,B7,,zeta,0.25931619252154603,0.032426203439064216,jackknife over 2 replicas (EH trace per replica)
+C_hex480,B7,,zeta_full,2.06048469029343,0.26965406503263534,jackknife over 2 replicas (EH trace per replica)
+C_hex480,B7,,L_EE,1.1119544968962014,0.009937418471222759,jackknife over 2 replicas
+C_hex480,B7,,L_ED,-0.10099154124505544,0.0013798756788133207,jackknife over 2 replicas
+C_hex480,B7,,L_DD,0.02012800218607824,0.0006915817829992628,jackknife over 2 replicas
+C_hex480,B7,,K_bound,2.9671254399498537,0.14441395643946286,jackknife over 2 replicas
+C_hex480,B7,,k_d,0.0015889384176124032,7.575937037568813e-05,jackknife over 2 replicas
+C_hex480,B7,,x_D,0.05087066621236661,0.0,jackknife over 2 replicas
+C_hex480,B7,,T,1.0028187885157076,0.0004074574196227809,jackknife over 2 replicas

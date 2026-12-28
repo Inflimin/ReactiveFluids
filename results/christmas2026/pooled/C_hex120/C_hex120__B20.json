@@ -1,0 +1,104 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 2.8074161223579055,
+   "se": 0.0,
+   "src": "jackknife over 2 replicas"
+  },
+  "k_d": {
+   "value": 0.0,
+   "se": 0.0,
+   "src": "jackknife over 2 replicas"
+  },
+  "T": {
+   "value": 0.9981282789897769,
+   "se": 0.009941561023411316,
+   "src": "jackknife over 2 replicas"
+  },
+  "L_EE": {
+   "value": 0.9693760769617215,
+   "se": 0.05917650136389835,
+   "src": "jackknife over 2 replicas"
+  },
+  "L_ED": {
+   "value": -0.08229289910100103,
+   "se": 0.0040320131074746066,
+   "src": "jackknife over 2 replicas"
+  },
+  "L_DD": {
+   "value": 0.016967739773006276,
+   "se": 0.0009369972685292251,
+   "src": "jackknife over 2 replicas"
+  },
+  "eta": {
+   "value": 0.1260114828236865,
+   "se": 0.0019194364162338773,
+   "src": "jackknife over 2 replicas"
+  },
+  "lambda_eq": {
+   "value": 0.9730150937479349,
+   "se": 0.059398648667643994,
+   "src": "jackknife over 2 replicas"
+  },
+  "lambda_EE": {
+   "value": 0.9730150937479349,
+   "se": 0.059398648667643994,
+   "src": "jackknife over 2 replicas"
+  },
+  "lambda_0": {
+   "value": 0.5723993529495238,
+   "se": 0.042265380889276505,
+   "src": "jackknife over 2 replicas"
+  },
+  "lambda_R": {
+   "value": 0.40061574079841106,
+   "se": 0.017133267778367517,
+   "src": "jackknife over 2 replicas"
+  },
+  "h_ED": {
+   "value": -4.849962352199648,
+   "se": 0.030290167329192208,
+   "src": "jackknife over 2 replicas"
+  },
+  "x_D": {
+   "value": 0.048484848484848485,
+   "se": 0.0,
+   "src": "jackknife over 2 replicas"
+  },
+  "D_12": {
+   "value": 5.299058740727584,
+   "se": 0.2926261029613815,
+   "src": "jackknife over 2 replicas"
+  },
+  "lambda_R_BB": {
+   "value": 0.4145693637328062,
+   "se": 0.022893465283544606,
+   "src": "jackknife over 2 replicas"
+  },
+  "h_ED_over_dH_half": {
+   "value": 0.9830268999015864,
+   "se": 0.006139439262577262,
+   "src": "jackknife over 2 replicas"
+  },
+  "zeta": {
+   "value": 0.03187432081968516,
+   "se": 0.0024140687101254915,
+   "src": "jackknife over 2 replicas (EH trace per replica)"
+  },
+  "zeta_full": {
+   "value": 0.02700195681329202,
+   "se": 0.005863653851493129,
+   "src": "jackknife over 2 replicas (EH trace per replica)"
+  }
+ },
+ "dH": -9.867405159889707,
+ "replicas": 2,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/xmas/C_hex120/B20_r0/out",
+  "/scratch/yizewu/xmas/C_hex120/B20_r1/out"
+ ],
+ "group": "C_hex120",
+ "member": "B20",
+ "grid": ""
+}

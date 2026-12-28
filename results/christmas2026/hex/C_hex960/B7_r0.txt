@@ -1,0 +1,1 @@
+/scratch/yizewu/xmas/C_hex960/B7_r0/out: only 0 blocks start after skip 43438.3

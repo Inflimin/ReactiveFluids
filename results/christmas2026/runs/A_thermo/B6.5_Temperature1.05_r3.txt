@@ -1,0 +1,30 @@
+== /scratch/yizewu/xmas/A_thermo/B6.5_Temperature1.05_r3/out  [A_thermo B6.5_Temperature1.05_r3 (dW 6.5)]  Rattle dt 0.00025  time 10000 after skip 0
+   T nominal 1.05   T measured 1.0504 +- 0.00029  [tau_int, tau_int 0.98]
+   member B6.5   dH -9.66317279694634   (auto: B6.5 dH_vH_T1 in family_geometry.json)
+   production_wall_seconds 4433.5
+   max_abs_momentum 4.0132e-11
+   statics   ND_geom            32.882 +- 1.7  [tau_int, tau_int 720, FLAG tau_int > T/40]
+   statics   ND_bound           32.888 +- 1.7  [tau_int, tau_int 720, FLAG tau_int > T/40]
+   statics   U_per_N            -0.43799 +- 0.015  [tau_int, tau_int 712, FLAG tau_int > T/40]
+   statics   T_meas             1.0504 +- 0.00029  [tau_int, tau_int 0.98]
+   statics   T_trans            1.0501 +- 0.00071  [20 blocks, tau_int 2.39]
+   statics   T_rot              1.0507 +- 0.00089  [tau_int, tau_int 3.63]
+   statics   P                  0.018679 +- 2.7e-05  [20 blocks, tau_int 0.448]
+   statics   K_geom             1.8335 +- 0.11  [N_D error (tau_int) propagated, FLAG tau_int > T/40]
+   statics   K_bound            1.8339 +- 0.11  [N_D error (tau_int) propagated, FLAG tau_int > T/40]
+   statics   ND_bound_drift     -1.237 +- 2.4  [last - first quarter]
+   kinetics  associations       1324
+   kinetics  dissociations      1316
+   kinetics  duration           10000
+   kinetics  k_d                0.0040014 +- 0.00011  [Poisson]
+   kinetics  k_a                0.0073829 +- 0.0002  [Poisson]
+   kinetics  K_kinetic          1.8451 +- 0.072  [Poisson]
+   kinetics  mean_lifetime      224.82
+   structure S(0.1692)          (1.2722369339571473, 1.2767578504633619, 1.2677160174509328)
+   structure S(0.3384)          (1.285729142851786, 1.261654593051993, 1.3098036926515793)
+   structure S(0.5076)          (1.227264662963567, 1.2293102897944075, 1.2252190361327264)
+   WARNING: ND_geom: tau_int > T_run/40, its error is uncertain
+   WARNING: ND_bound: tau_int > T_run/40, its error is uncertain
+   WARNING: U_per_N: tau_int > T_run/40, its error is uncertain
+   WARNING: K_geom: tau_int > T_run/40, its error is uncertain
+   WARNING: K_bound: tau_int > T_run/40, its error is uncertain

@@ -1,0 +1,103 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 2.4849211907043407,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "k_d": {
+   "value": 8.37464705555351e-05,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "T": {
+   "value": 0.9891726714040704,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_EE": {
+   "value": 1.0723556290145113,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_ED": {
+   "value": -0.08441572957116379,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_DD": {
+   "value": 0.01693114424355378,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "eta": {
+   "value": 0.12076028178337925,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_eq": {
+   "value": 1.0959597818771396,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_EE": {
+   "value": 1.0959597818771396,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_0": {
+   "value": 0.6658134455248217,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_R": {
+   "value": 0.4301463363523178,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "h_ED": {
+   "value": -4.985825432519336,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "x_D": {
+   "value": 0.043564673505317696,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "D_12": {
+   "value": 5.772505529303365,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_R_BB": {
+   "value": 0.4109361331548092,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "h_ED_over_dH_half": {
+   "value": 1.0231067481076461,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "zeta": {
+   "value": 0.06776205053438873,
+   "se": null,
+   "src": "jackknife over 1 replicas (EH trace per replica)"
+  },
+  "zeta_full": {
+   "value": 0.44042944691345964,
+   "se": null,
+   "src": "jackknife over 1 replicas (EH trace per replica)"
+  }
+ },
+ "dH": -9.74644227836674,
+ "replicas": 1,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/xmas/C_hex960/B10_r0/out"
+ ],
+ "group": "C_hex960",
+ "member": "B10",
+ "grid": ""
+}

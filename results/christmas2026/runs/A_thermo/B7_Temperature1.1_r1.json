@@ -1,0 +1,147 @@
+[
+ {
+  "run": "/scratch/yizewu/xmas/A_thermo/B7_Temperature1.1_r1/out",
+  "label": "A_thermo B7_Temperature1.1_r1 (dW 7.0)",
+  "integrator": "Rattle",
+  "dt": 0.00025,
+  "ensemble": {
+   "Csvr": 1.0
+  },
+  "T_nominal": 1.1,
+  "skip": 0.0,
+  "N": 1024,
+  "V": 51200.000000000015,
+  "warnings": [
+   "ND_geom: tau_int > T_run/40, its error is uncertain",
+   "ND_bound: tau_int > T_run/40, its error is uncertain",
+   "U_per_N: tau_int > T_run/40, its error is uncertain",
+   "K_geom: tau_int > T_run/40, its error is uncertain",
+   "K_bound: tau_int > T_run/40, its error is uncertain"
+  ],
+  "production_wall_seconds": 4443.079188066999,
+  "max_abs_momentum": 5.064308679180527e-11,
+  "equilibration_time": 1000.0,
+  "finished": true,
+  "interval": [
+   0.0,
+   10000.0
+  ],
+  "time": 10000.0,
+  "member": "B7",
+  "dH_source": "auto: B7 dH_vH_T1 in family_geometry.json",
+  "dH": -9.678414939557232,
+  "statics": {
+   "ND_geom": {
+    "value": 28.38595,
+    "se": 1.2103063396542515,
+    "src": "tau_int",
+    "tau": 546.8056716884481,
+    "flag": true
+   },
+   "ND_bound": {
+    "value": 28.38865,
+    "se": 1.2102108262785012,
+    "src": "tau_int",
+    "tau": 546.8795254881157,
+    "flag": true
+   },
+   "U_per_N": {
+    "value": -0.393615346589028,
+    "se": 0.010645525260998847,
+    "src": "tau_int",
+    "tau": 517.9993259827966,
+    "flag": true
+   },
+   "T_meas": {
+    "value": 1.1001525603780764,
+    "se": 0.0003462587864743502,
+    "src": "20 blocks",
+    "tau": 0.9518670395185165,
+    "flag": false
+   },
+   "T_trans": {
+    "value": 1.100445361450202,
+    "se": 0.0006135511171370384,
+    "src": "tau_int",
+    "tau": 2.374515222903842,
+    "flag": false
+   },
+   "T_rot": {
+    "value": 1.099713787677708,
+    "se": 0.0008995867447208125,
+    "src": "tau_int",
+    "tau": 3.464504387672361,
+    "flag": false
+   },
+   "P": {
+    "value": 0.019825183477993762,
+    "se": 2.1559939129802392e-05,
+    "src": "20 blocks",
+    "tau": 0.4360170504520316,
+    "flag": false
+   },
+   "K_geom": {
+    "value": 1.5535154760296792,
+    "se": 0.07401378224725962,
+    "src": "N_D error (tau_int) propagated",
+    "flag": true
+   },
+   "K_bound": {
+    "value": 1.5536805907434508,
+    "se": 0.0740095506707597,
+    "src": "N_D error (tau_int) propagated",
+    "flag": true
+   },
+   "ND_bound_drift": {
+    "value": -0.42079999999999984,
+    "se": 2.266673857531007,
+    "src": "last - first quarter"
+   }
+  },
+  "T_measured": {
+   "value": 1.1001525603780764,
+   "se": 0.0003462587864743502,
+   "src": "20 blocks",
+   "tau": 0.9518670395185165,
+   "flag": false
+  },
+  "kinetics": {
+   "associations": 902,
+   "dissociations": 901,
+   "duration": 10000.0,
+   "k_d": {
+    "value": 0.0031738036151771924,
+    "se": 0.00010573472863136243,
+    "src": "Poisson"
+   },
+   "k_a": {
+    "value": 0.004936549969267974,
+    "se": 0.00016436913462031453,
+    "src": "Poisson"
+   },
+   "K_kinetic": {
+    "value": 1.5554049865156412,
+    "se": 0.07326147969177879,
+    "src": "Poisson"
+   },
+   "mean_lifetime": 287.6681065482797
+  },
+  "structure": {
+   "S(0.1692)": [
+    1.253337102384616,
+    1.290669256201865,
+    1.2160049485673674
+   ],
+   "S(0.3384)": [
+    1.2289861216360571,
+    1.2292318253402874,
+    1.2287404179318269
+   ],
+   "S(0.5076)": [
+    1.2039522370709306,
+    1.2161736594576766,
+    1.1917308146841845
+   ]
+  }
+ }
+]

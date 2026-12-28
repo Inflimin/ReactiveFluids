@@ -1,0 +1,374 @@
+[
+ {
+  "run": "/scratch/yizewu/xmas/B_emd/B6.5_r4/out",
+  "label": "B_emd B6.5_r4 (dW 6.5)",
+  "integrator": "Rattle",
+  "dt": 0.00025,
+  "ensemble": "Nve",
+  "T_nominal": 1.0,
+  "skip": 0.0,
+  "N": 1024,
+  "V": 51200.000000000015,
+  "warnings": [
+   "ND_geom: tau_int > T_run/40, its error is uncertain",
+   "ND_bound: tau_int > T_run/40, its error is uncertain",
+   "K_geom: tau_int > T_run/40, its error is uncertain",
+   "K_bound: tau_int > T_run/40, its error is uncertain",
+   "zeta_full: lags capped at T_run/10; it misses ~10% of a chemical part with tau_int(N_D) = 514"
+  ],
+  "production_wall_seconds": 7590.6600877010005,
+  "max_abs_momentum": 4.88595362218747e-11,
+  "equilibration_time": 1000.0,
+  "finished": true,
+  "interval": [
+   0.0,
+   20000.0
+  ],
+  "time": 20000.0,
+  "member": "B6.5",
+  "dH_source": "auto: B6.5 dH_vH_T1 in family_geometry.json",
+  "dH": -9.66317279694634,
+  "statics": {
+   "ND_geom": {
+    "value": 49.221775,
+    "se": 0.8430661485117006,
+    "src": "tau_int",
+    "tau": 513.7705540318588,
+    "flag": true
+   },
+   "ND_bound": {
+    "value": 49.227575,
+    "se": 0.8434322235807565,
+    "src": "tau_int",
+    "tau": 513.889526552179,
+    "flag": true
+   },
+   "U_per_N": {
+    "value": -0.5879516115240251,
+    "se": 0.006666315282333747,
+    "src": "tau_int",
+    "tau": 420.46899467303564,
+    "flag": false
+   },
+   "T_meas": {
+    "value": 0.9977286151426163,
+    "se": 0.0026646957121797326,
+    "src": "tau_int",
+    "tau": 419.22357332943153,
+    "flag": false
+   },
+   "T_trans": {
+    "value": 0.997889322394917,
+    "se": 0.0022884329479390896,
+    "src": "tau_int",
+    "tau": 125.3810693755535,
+    "flag": false
+   },
+   "T_rot": {
+    "value": 0.9974877896751797,
+    "se": 0.0023125530245604545,
+    "src": "20 blocks",
+    "tau": 25.495788391372383,
+    "flag": false
+   },
+   "P": {
+    "value": 0.017245071664697346,
+    "se": 3.1332078849769654e-05,
+    "src": "20 blocks",
+    "tau": 0.3678329475028946,
+    "flag": false
+   },
+   "K_geom": {
+    "value": 2.941855984727784,
+    "se": 0.06110649673848298,
+    "src": "N_D error (tau_int) propagated",
+    "flag": true
+   },
+   "K_bound": {
+    "value": 2.942276386111618,
+    "se": 0.06113596072827205,
+    "src": "N_D error (tau_int) propagated",
+    "flag": true
+   },
+   "ND_bound_drift": {
+    "value": -1.0855999999999995,
+    "se": 3.28913407401621,
+    "src": "last - first quarter"
+   }
+  },
+  "T_measured": {
+   "value": 0.9977286151426163,
+   "se": 0.0026646957121797326,
+   "src": "tau_int",
+   "tau": 419.22357332943153,
+   "flag": false
+  },
+  "kinetics": {
+   "associations": 2508,
+   "dissociations": 2503,
+   "duration": 20000.0,
+   "k_d": {
+    "value": 0.0025422743249083465,
+    "se": 5.081500663540297e-05,
+    "src": "Poisson"
+   },
+   "k_a": {
+    "value": 0.007495015929961955,
+    "se": 0.00014966105217601008,
+    "src": "Poisson"
+   },
+   "K_kinetic": {
+    "value": 2.9481538858841145,
+    "se": 0.0832948516991414,
+    "src": "Poisson"
+   },
+   "mean_lifetime": 371.7678713543748
+  },
+  "structure": {
+   "S(0.1692)": [
+    1.3469764067063654,
+    1.3440640223461904,
+    1.3498887910665405
+   ],
+   "S(0.3384)": [
+    1.2970352719393206,
+    1.3144228893827805,
+    1.2796476544958608
+   ],
+   "S(0.5076)": [
+    1.3200016876877774,
+    1.3169048846431897,
+    1.3230984907323646
+   ]
+  },
+  "transport": {
+   "T_used": 0.9977286151426163,
+   "V": 51200.000000000015,
+   "N": 1024,
+   "ND_bound": 49.227575,
+   "gk_source": "correlators.json (whole run)",
+   "tau_c": {
+    "J": 9.97131932156095,
+    "J_D": 10.538290451972044,
+    "shear": 6.127473906387553,
+    "Ptr": 19.72324614243928
+   },
+   "window_source": "objective: t1 = 5 tau_c(max of J, J_D, shear), t2 = 3 t1",
+   "window": [
+    52.69145225986022,
+    158.07435677958065
+   ],
+   "tau_ND_bound": 513.889526552179,
+   "running": {
+    "L_EE": {
+     "25": 0.9606407545474477,
+     "50": 1.0520335457381969,
+     "100": 1.098267272495576,
+     "200": 1.1340901860159809
+    },
+    "L_DD": {
+     "25": 0.015749733570227867,
+     "50": 0.017260804344371026,
+     "100": 0.017508902476767958,
+     "200": 0.01732638593103696
+    },
+    "L_ED": {
+     "25": -0.08172439704308555,
+     "50": -0.09269636675306413,
+     "100": -0.0971228324024221,
+     "200": -0.1006157403305489
+    },
+    "eta": {
+     "25": 0.11511935856789404,
+     "50": 0.11607317689106149,
+     "100": 0.1126576961924938,
+     "200": 0.11060020700586704
+    },
+    "zeta_GK": {
+     "25": 0.05278085871554929,
+     "50": 0.07480997729396939,
+     "100": 0.08429564815217527,
+     "200": -0.04934927406733887
+    }
+   },
+   "eh_lags": [
+    52.5,
+    158.0
+   ],
+   "eh_blocks": 10,
+   "L_EE_EH": {
+    "value": 1.0995915453445841,
+    "se": 0.08477170435886222,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "L_DD_EH": {
+    "value": 0.017550513426736778,
+    "se": 0.0011549372636185287,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "L_ED_EH": {
+    "value": -0.09804554217017185,
+    "se": 0.00944526856511293,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "eta_EH": {
+    "value": 0.11327002509831255,
+    "se": 0.005012225720572616,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_eq_EH": {
+    "value": 1.10460380720678,
+    "se": 0.08515811873477315,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_0_EH": {
+    "value": 0.5543779157471554,
+    "se": 0.04811351464907185,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_R_EH": {
+    "value": 0.5502258914596246,
+    "se": 0.08251619626152923,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "h_ED_EH": {
+    "value": -5.5864771466347785,
+    "se": 0.35673740431722756,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "D_12_EH": {
+    "value": 5.303841811655518,
+    "se": 0.34902708540065314,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_R_BB_EH": {
+    "value": 0.4115707192377335,
+    "se": 0.027084014507393176,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "L_DD_geom_EH": {
+    "value": 0.017552262027518174,
+    "se": 0.0011558150318879787,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "L_ED_geom_EH": {
+    "value": -0.09804959598022536,
+    "se": 0.009446838492461633,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_0_geom_EH": {
+    "value": 0.554387234742337,
+    "se": 0.04812101980126297,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "lambda_R_geom_EH": {
+    "value": 0.5502165724644432,
+    "se": 0.0825686237758289,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "D_12_geom_EH": {
+    "value": 5.304897229543016,
+    "se": 0.3493270525994807,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "zeta_short": {
+    "value": 0.1482258805130015,
+    "se": 0.025704146612722592,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "zeta": {
+    "value": 0.1482258805130015,
+    "se": 0.025704146612722592,
+    "src": "EH jackknife, 10 blocks"
+   },
+   "zeta_full_lags": [
+    666.5,
+    2000.0
+   ],
+   "zeta_full_chem_missed": 0.09745773583878867,
+   "zeta_full": {
+    "value": 0.6195794719835541,
+    "se": 0.2925777847392101,
+    "src": "EH jackknife, 5 blocks"
+   },
+   "L_EE": {
+    "value": 1.10704599190151,
+    "se": 0.08534639606357576,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "L_DD": {
+    "value": 0.017628768548411517,
+    "se": 0.0011600869566157415,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "L_ED": {
+    "value": -0.09848373280840203,
+    "se": 0.009487481889341572,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "eta": {
+    "value": 0.11400803641763341,
+    "se": 0.005044882898087701,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "zeta_short_GK": {
+    "value": 0.03377498341304477,
+    "se": 0.005856987474026351,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "lambda_eq": {
+    "value": 1.1120922333248797,
+    "se": 0.08573543005340264,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "lambda_EE": {
+    "value": 1.1120922333248797,
+    "se": 0.08573543005340264,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "lambda_0": {
+    "value": 0.5594015161360045,
+    "se": 0.04854950436661718,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "lambda_R": {
+    "value": 0.5526907171888752,
+    "se": 0.08288584088709522,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "h_ED": {
+    "value": -5.586535017346753,
+    "se": 0.3567410997852361,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "x_D": {
+    "value": 0.050501608106117694,
+    "se": null,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "D_12": {
+    "value": 5.3274908512148045,
+    "se": 0.3505833451163489,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "lambda_R_BB": {
+    "value": 0.4134058516881975,
+    "se": 0.027204778088445323,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "h_ED_over_dH_half": {
+    "value": 1.1562527411518821,
+    "se": 0.07383519001087714,
+    "src": "borrowed: GK value x relative EH jackknife error (10 blocks)"
+   },
+   "dH": -9.66317279694634,
+   "D_self_MSD": 8.427479957671094,
+   "D_self_window": [
+    60.0,
+    500.0
+   ],
+   "D_self_points": 9,
+   "D_self_tau_source": "max tau_c of the window channels (no VACF channel)"
+  }
+ }
+]

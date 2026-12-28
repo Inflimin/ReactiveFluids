@@ -1,0 +1,2 @@
+hex.py failed: /scratch/yizewu/xmas/C_hex240/B6.5_r0
+hex.py failed: /scratch/yizewu/xmas/C_hex960/B7_r0

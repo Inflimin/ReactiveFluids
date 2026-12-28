@@ -1,0 +1,3115 @@
+{
+ "spec": {
+  "family": "data/family_geometry.json",
+  "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+  "DimersModel": "finite_density",
+  "finite_density": "data/finite_density_K.json",
+  "base": {
+   "Integrator": "Rattle",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "Dimers": "auto",
+   "Dt": 0.00025,
+   "Preparation": {
+    "LangevinTime": 200.0,
+    "Dt": 0.000125
+   },
+   "Production": {
+    "EquilibrationTime": 1000.0,
+    "Time": 20000.0,
+    "Ensemble": "Nve"
+   }
+  },
+  "groups": [
+   {
+    "name": "A_thermo",
+    "members": [
+     "B6.5",
+     "B7",
+     "B8"
+    ],
+    "replicas": 6,
+    "grid": {
+     "Temperature": [
+      0.9,
+      0.95,
+      1.0,
+      1.05,
+      1.1
+     ]
+    },
+    "set": {
+     "Production": {
+      "Time": 10000.0,
+      "Ensemble": {
+       "Csvr": 1.0
+      }
+     }
+    }
+   },
+   {
+    "name": "B_emd",
+    "members": [
+     "B6.5",
+     "B7",
+     "B8",
+     "B9",
+     "B10",
+     "B20"
+    ],
+    "replicas": 7
+   },
+   {
+    "name": "B_emd_density",
+    "members": [
+     "B7",
+     "B20"
+    ],
+    "replicas": 6,
+    "grid": {
+     "Density": [
+      0.01,
+      0.03
+     ]
+    }
+   },
+   {
+    "name": "B_emd_size256",
+    "members": [
+     "B7",
+     "B20"
+    ],
+    "replicas": 16,
+    "set": {
+     "N": 256
+    }
+   },
+   {
+    "name": "B_emd_size",
+    "members": [
+     "B7",
+     "B20"
+    ],
+    "replicas": 2,
+    "set": {
+     "N": 4096,
+     "Production": {
+      "Time": 10000.0
+     }
+    }
+   },
+   {
+    "name": "C_hex120",
+    "members": [
+     "B6.5",
+     "B7",
+     "B10",
+     "B20"
+    ],
+    "replicas": 2,
+    "set": {
+     "N": 346,
+     "BoxShape": [
+      1,
+      1,
+      10
+     ],
+     "Hex": {
+      "Slabs": 20,
+      "Flux": 0.001,
+      "Bins": 80,
+      "ProfileStride": 0.1,
+      "BlockTime": 200.0
+     },
+     "Production": {
+      "EquilibrationTime": 1000.0,
+      "Time": 20000.0
+     }
+    }
+   },
+   {
+    "name": "C_hex240",
+    "members": [
+     "B6.5",
+     "B7",
+     "B10",
+     "B20"
+    ],
+    "replicas": 2,
+    "set": {
+     "N": 691,
+     "BoxShape": [
+      1,
+      1,
+      20
+     ],
+     "Hex": {
+      "Slabs": 20,
+      "Flux": 0.0005,
+      "Bins": 80,
+      "ProfileStride": 0.1,
+      "BlockTime": 200.0
+     },
+     "Production": {
+      "EquilibrationTime": 1000.0,
+      "Time": 20000.0
+     }
+    }
+   },
+   {
+    "name": "C_hex480",
+    "members": [
+     "B7",
+     "B10",
+     "B20"
+    ],
+    "replicas": 2,
+    "set": {
+     "N": 1382,
+     "BoxShape": [
+      1,
+      1,
+      40
+     ],
+     "Hex": {
+      "Slabs": 20,
+      "Flux": 0.00025,
+      "Bins": 160,
+      "ProfileStride": 0.1,
+      "BlockTime": 200.0
+     },
+     "Production": {
+      "EquilibrationTime": 4000.0,
+      "Time": 20000.0
+     }
+    }
+   },
+   {
+    "name": "C_hex960",
+    "members": [
+     "B7",
+     "B10"
+    ],
+    "replicas": 1,
+    "set": {
+     "N": 2765,
+     "BoxShape": [
+      1,
+      1,
+      80
+     ],
+     "Hex": {
+      "Slabs": 20,
+      "Flux": 0.000125,
+      "Bins": 320,
+      "ProfileStride": 0.1,
+      "BlockTime": 200.0
+     },
+     "Production": {
+      "EquilibrationTime": 15000.0,
+      "Time": 24000.0
+     }
+    }
+   },
+   {
+    "name": "C_hex240_flux2",
+    "members": [
+     "B7",
+     "B20"
+    ],
+    "replicas": 2,
+    "set": {
+     "N": 691,
+     "BoxShape": [
+      1,
+      1,
+      20
+     ],
+     "Hex": {
+      "Slabs": 20,
+      "Flux": 0.001,
+      "Bins": 80,
+      "ProfileStride": 0.1,
+      "BlockTime": 200.0
+     },
+     "Production": {
+      "EquilibrationTime": 1000.0,
+      "Time": 20000.0
+     }
+    }
+   },
+   {
+    "name": "V_rotor",
+    "members": [
+     "B7"
+    ],
+    "replicas": 16,
+    "set": {
+     "Integrator": "Rotor",
+     "N": 256,
+     "Density": 0.03,
+     "Production": {
+      "Time": 10000.0,
+      "Ensemble": {
+       "Csvr": 1.0
+      }
+     }
+    }
+   },
+   {
+    "name": "V_rattle",
+    "members": [
+     "B7"
+    ],
+    "replicas": 16,
+    "set": {
+     "N": 256,
+     "Density": 0.03,
+     "Production": {
+      "Time": 10000.0,
+      "Ensemble": {
+       "Csvr": 1.0
+      }
+     }
+    }
+   },
+   {
+    "name": "V_dt",
+    "members": [
+     "B7"
+    ],
+    "replicas": 4,
+    "set": {
+     "Dt": 0.000125
+    }
+   }
+  ]
+ },
+ "git": "7963d6c",
+ "dirty": false,
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "family_sha256_pinned": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "DimersModel": "finite_density",
+ "finite_density": "data/finite_density_K.json",
+ "finite_density_sha256": "f29c8389541914476289f72c8d23b5614610b8c69d573b9ca9138107976663de",
+ "runs": 256,
+ "run_records": [
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r0",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r1",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r2",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r3",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r4",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.9_r5",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.594783254270053,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 100
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r0",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r1",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r2",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r3",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r4",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature0.95_r5",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.576082603924404,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r0",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r1",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r2",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r3",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r4",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.0_r5",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r0",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r1",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r2",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r3",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r4",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.05_r5",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9200568683329586,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r0",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r1",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r2",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r3",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r4",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B6.5_Temperature1.1_r5",
+   "group": "A_thermo",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.319596065939461,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 25
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r0",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r1",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r2",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r3",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r4",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.9_r5",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.607656459757511,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r0",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r1",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r2",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r3",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r4",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature0.95_r5",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.579755092777448,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r0",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r1",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r2",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r3",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r4",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.0_r5",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r0",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r1",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r2",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r3",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r4",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.05_r5",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.9186637653622116,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r0",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r1",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r2",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r3",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r4",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B7_Temperature1.1_r5",
+   "group": "A_thermo",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.317768834780323,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r0",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r1",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r2",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r3",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r4",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.9_r5",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.9,
+   "K": 7.6299758661418675,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 101
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r0",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r1",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r2",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r3",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r4",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature0.95_r5",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 0.95,
+   "K": 4.586114666130108,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 70
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r0",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r1",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r2",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r3",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r4",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.0_r5",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r0",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r1",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r2",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r3",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r4",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.05_r5",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.05,
+   "K": 1.916256383725973,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 34
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r0",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r1",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r2",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r3",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r4",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "A_thermo/B8_Temperature1.1_r5",
+   "group": "A_thermo",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.1,
+   "K": 1.3146140906445234,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 24
+  },
+  {
+   "run": "B_emd/B6.5_r0",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r1",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r2",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r3",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r4",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r5",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B6.5_r6",
+   "group": "B_emd",
+   "member": "B6.5",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r0",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r1",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r2",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r3",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r4",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r5",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B7_r6",
+   "group": "B_emd",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r0",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r1",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r2",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r3",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r4",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r5",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B8_r6",
+   "group": "B_emd",
+   "member": "B8",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869204,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r0",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r1",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r2",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r3",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r4",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r5",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B9_r6",
+   "group": "B_emd",
+   "member": "B9",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692096,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r0",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r1",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r2",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r3",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r4",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r5",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B10_r6",
+   "group": "B_emd",
+   "member": "B10",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r0",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r1",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r2",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r3",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r4",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r5",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd/B20_r6",
+   "group": "B_emd",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r0",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r1",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r2",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r3",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r4",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.01_r5",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130240927,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r0",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r1",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r2",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r3",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r4",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B7_Density0.03_r5",
+   "group": "B_emd_density",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.344322231133505,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r0",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r1",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r2",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r3",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r4",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.01_r5",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.01,
+   "Temperature": 1.0,
+   "K": 2.7342473130242833,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.01) = 1.0158 [docs/PILOT_RESULTS.md section 3 (density screen, MD RATTLE, N = 2048, 1500 tau CSVR)]",
+   "Dimers": 25
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r0",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r1",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r2",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r3",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r4",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_density/B20_Density0.03_r5",
+   "group": "B_emd_density",
+   "member": "B20",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 2.3443222311336678,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 0.8710 [docs/PILOT_RESULTS.md section 3 (MD RATTLE, N = 2048, 1500 tau CSVR); UNCERTAIN]",
+   "Dimers": 57
+  },
+  {
+   "run": "B_emd_size256/B7_r0",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r1",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r2",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r3",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r4",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r5",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r6",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r7",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r8",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r9",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r10",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r11",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r12",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r13",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r14",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B7_r15",
+   "group": "B_emd_size256",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.948978347095111,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r0",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r1",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r2",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r3",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r4",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r5",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r6",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r7",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r8",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r9",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r10",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r11",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r12",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r13",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r14",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size256/B20_r15",
+   "group": "B_emd_size256",
+   "member": "B20",
+   "N": 256,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9489783470953164,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0956 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, N = 256, mean of the seeds 12.25 and 12.41)]",
+   "Dimers": 12
+  },
+  {
+   "run": "B_emd_size/B7_r0",
+   "group": "B_emd_size",
+   "member": "B7",
+   "N": 4096,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 195
+  },
+  {
+   "run": "B_emd_size/B7_r1",
+   "group": "B_emd_size",
+   "member": "B7",
+   "N": 4096,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 195
+  },
+  {
+   "run": "B_emd_size/B20_r0",
+   "group": "B_emd_size",
+   "member": "B20",
+   "N": 4096,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 195
+  },
+  {
+   "run": "B_emd_size/B20_r1",
+   "group": "B_emd_size",
+   "member": "B20",
+   "N": 4096,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 195
+  },
+  {
+   "run": "C_hex120/B6.5_r0",
+   "group": "C_hex120",
+   "member": "B6.5",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B6.5_r1",
+   "group": "C_hex120",
+   "member": "B6.5",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B7_r0",
+   "group": "C_hex120",
+   "member": "B7",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B7_r1",
+   "group": "C_hex120",
+   "member": "B7",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B10_r0",
+   "group": "C_hex120",
+   "member": "B10",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B10_r1",
+   "group": "C_hex120",
+   "member": "B10",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B20_r0",
+   "group": "C_hex120",
+   "member": "B20",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex120/B20_r1",
+   "group": "C_hex120",
+   "member": "B20",
+   "N": 346,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 16
+  },
+  {
+   "run": "C_hex240/B6.5_r0",
+   "group": "C_hex240",
+   "member": "B6.5",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B6.5_r1",
+   "group": "C_hex240",
+   "member": "B6.5",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.900510750869124,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B7_r0",
+   "group": "C_hex240",
+   "member": "B7",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B7_r1",
+   "group": "C_hex240",
+   "member": "B7",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B10_r0",
+   "group": "C_hex240",
+   "member": "B10",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B10_r1",
+   "group": "C_hex240",
+   "member": "B10",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B20_r0",
+   "group": "C_hex240",
+   "member": "B20",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240/B20_r1",
+   "group": "C_hex240",
+   "member": "B20",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex480/B7_r0",
+   "group": "C_hex480",
+   "member": "B7",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex480/B7_r1",
+   "group": "C_hex480",
+   "member": "B7",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex480/B10_r0",
+   "group": "C_hex480",
+   "member": "B10",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex480/B10_r1",
+   "group": "C_hex480",
+   "member": "B10",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex480/B20_r0",
+   "group": "C_hex480",
+   "member": "B20",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex480/B20_r1",
+   "group": "C_hex480",
+   "member": "B20",
+   "N": 1382,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 66
+  },
+  {
+   "run": "C_hex960/B7_r0",
+   "group": "C_hex960",
+   "member": "B7",
+   "N": 2765,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 131
+  },
+  {
+   "run": "C_hex960/B10_r0",
+   "group": "C_hex960",
+   "member": "B10",
+   "N": 2765,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508691825,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 131
+  },
+  {
+   "run": "C_hex240_flux2/B7_r0",
+   "group": "C_hex240_flux2",
+   "member": "B7",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240_flux2/B7_r1",
+   "group": "C_hex240_flux2",
+   "member": "B7",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240_flux2/B20_r0",
+   "group": "C_hex240_flux2",
+   "member": "B20",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "C_hex240_flux2/B20_r1",
+   "group": "C_hex240_flux2",
+   "member": "B20",
+   "N": 691,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508694024,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 33
+  },
+  {
+   "run": "V_rotor/B7_r0",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r1",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r2",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r3",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r4",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r5",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r6",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r7",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r8",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r9",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r10",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r11",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r12",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r13",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r14",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rotor/B7_r15",
+   "group": "V_rotor",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r0",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r1",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r2",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r3",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r4",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r5",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r6",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r7",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r8",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r9",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r10",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r11",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r12",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r13",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r14",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_rattle/B7_r15",
+   "group": "V_rattle",
+   "member": "B7",
+   "N": 256,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "K": 3.124587295261109,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.03) = 1.1608 [docs/PILOT_RESULTS.md section 2 (Thijs Vlugt's MC, B7, N = 256, mean of the seeds 17.31, 18.18, 17.89; MD RATTLE gives 18.07 +- 0.57)]",
+   "Dimers": 18
+  },
+  {
+   "run": "V_dt/B7_r0",
+   "group": "V_dt",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "V_dt/B7_r1",
+   "group": "V_dt",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "V_dt/B7_r2",
+   "group": "V_dt",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  },
+  {
+   "run": "V_dt/B7_r3",
+   "group": "V_dt",
+   "member": "B7",
+   "N": 1024,
+   "Density": 0.02,
+   "Temperature": 1.0,
+   "K": 2.9005107508692003,
+   "dimers_source": "K_T1 exp(-dU_vH_T1 (1/T-1)) x c(rho=0.02) = 1.0776 [docs/PILOT_RESULTS.md sections 2-3 (MD RATTLE, N = 2048: 0.0475 dimers per molecule)]",
+   "Dimers": 49
+  }
+ ]
+}

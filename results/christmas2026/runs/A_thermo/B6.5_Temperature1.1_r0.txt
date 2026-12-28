@@ -1,0 +1,25 @@
+== /scratch/yizewu/xmas/A_thermo/B6.5_Temperature1.1_r0/out  [A_thermo B6.5_Temperature1.1_r0 (dW 6.5)]  Rattle dt 0.00025  time 10000 after skip 0
+   T nominal 1.1   T measured 1.1004 +- 0.00031  [tau_int, tau_int 1.02]
+   member B6.5   dH -9.66317279694634   (auto: B6.5 dH_vH_T1 in family_geometry.json)
+   production_wall_seconds 4438.3
+   max_abs_momentum 6.1121e-11
+   statics   ND_geom            24.157 +- 0.7  [tau_int, tau_int 211]
+   statics   ND_bound           24.164 +- 0.7  [tau_int, tau_int 211]
+   statics   U_per_N            -0.35655 +- 0.0061  [tau_int, tau_int 194]
+   statics   T_meas             1.1004 +- 0.00031  [tau_int, tau_int 1.02]
+   statics   T_trans            1.1004 +- 0.00069  [20 blocks, tau_int 2.7]
+   statics   T_rot              1.1004 +- 0.00094  [20 blocks, tau_int 3.53]
+   statics   P                  0.019932 +- 2.2e-05  [20 blocks, tau_int 0.461]
+   statics   K_geom             1.2993 +- 0.041  [N_D error (tau_int) propagated]
+   statics   K_bound            1.2996 +- 0.041  [N_D error (tau_int) propagated]
+   statics   ND_bound_drift     0.6634 +- 1.9  [last - first quarter]
+   kinetics  associations       1375
+   kinetics  dissociations      1375
+   kinetics  duration           10000
+   kinetics  k_d                0.0056904 +- 0.00015  [Poisson]
+   kinetics  k_a                0.0073954 +- 0.0002  [Poisson]
+   kinetics  K_kinetic          1.2996 +- 0.05  [Poisson]
+   kinetics  mean_lifetime      165.99
+   structure S(0.1692)          (1.2131891645741528, 1.2255988495050814, 1.2007794796432245)
+   structure S(0.3384)          (1.1978662634182211, 1.202477999373447, 1.1932545274629955)
+   structure S(0.5076)          (1.208629173809427, 1.204514507041901, 1.212743840576953)

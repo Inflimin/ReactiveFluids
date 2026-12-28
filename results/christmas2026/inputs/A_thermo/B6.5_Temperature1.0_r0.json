@@ -1,0 +1,31 @@
+{
+ "Integrator": "Rattle",
+ "N": 1024,
+ "Density": 0.02,
+ "Temperature": 1.0,
+ "Dimers": 49,
+ "Dt": 0.00025,
+ "Preparation": {
+  "LangevinTime": 200.0,
+  "Dt": 0.000125
+ },
+ "Production": {
+  "EquilibrationTime": 1000.0,
+  "Time": 10000.0,
+  "Ensemble": {
+   "Csvr": 1.0
+  }
+ },
+ "Potential": {
+  "eps_b": 9.237009015956136,
+  "sigma_b": 0.534539,
+  "r_h": 0.85,
+  "u_h": -0.5921688690667082,
+  "theta_max_deg": 27.0,
+  "dtheta_deg": 3.0,
+  "r_cut": 2.5
+ },
+ "Seed": 194453097969814,
+ "Label": "A_thermo B6.5_Temperature1.0_r0 (dW 6.5)",
+ "Output": "out"
+}

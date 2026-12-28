@@ -1,0 +1,16 @@
+== /scratch/yizewu/xmas/C_hex960/B10_r0/out: Lz 960, 320 bins, 20 slabs, <T> 0.9924, n 0.02, mean free path 11.3
+   flux nominal 0.000125  measured 0.000125
+   relaxation tau1 7.2e+04 (significance 4.16); skip 0 -> 120 of 120 blocks of 200
+   interior margin 11.3 sigma = 4 bins; tau_int(slope) 5.68 blocks
+   lambda_interior            0.54038 +- 0.065
+   lambda_e2e_edge            0.62588 +- 0.043
+   lambda_e2e_slab            0.66988 +- 0.054
+   jump_fraction              -0.1157 +- 0.086
+   jump_fraction_conduction   0.035714
+   x_bound_hot                0.08105 +- 0.0064
+   x_bound_cold               0.082722 +- 0.003
+   dx_bound_dzeta             -1.119e-05 +- 8e-06
+   lambda_interior margin 5   0.54664 +- 0.065
+   lambda_interior margin 10  0.54038 +- 0.065
+   lambda_interior margin 20  0.53518 +- 0.064
+   WARNING no significant transient in the interior slope (significance 4.16); nothing skipped

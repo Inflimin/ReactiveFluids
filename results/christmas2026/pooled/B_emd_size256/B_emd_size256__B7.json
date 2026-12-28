@@ -1,0 +1,118 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 2.952897748969114,
+   "se": 0.13151600727429655,
+   "src": "jackknife over 16 replicas"
+  },
+  "k_d": {
+   "value": 0.0015352203834936972,
+   "se": 6.768559698622158e-05,
+   "src": "jackknife over 16 replicas"
+  },
+  "T": {
+   "value": 0.9954177171071118,
+   "se": 0.0021015339306965893,
+   "src": "jackknife over 16 replicas"
+  },
+  "L_EE": {
+   "value": 1.0387003001469772,
+   "se": 0.03085422170266015,
+   "src": "jackknife over 16 replicas"
+  },
+  "L_ED": {
+   "value": -0.08924435199598693,
+   "se": 0.004214313664808935,
+   "src": "jackknife over 16 replicas"
+  },
+  "L_DD": {
+   "value": 0.01759673885939793,
+   "se": 0.0006626199649773785,
+   "src": "jackknife over 16 replicas"
+  },
+  "eta": {
+   "value": 0.11808929249927912,
+   "se": 0.0015014589284715878,
+   "src": "jackknife over 16 replicas"
+  },
+  "lambda_eq": {
+   "value": 1.0482853691955465,
+   "se": 0.031138942757826898,
+   "src": "jackknife over 16 replicas"
+  },
+  "lambda_EE": {
+   "value": 1.0482853691955465,
+   "se": 0.031138942757826898,
+   "src": "jackknife over 16 replicas"
+  },
+  "lambda_0": {
+   "value": 0.5914932956445813,
+   "se": 0.011149326411934432,
+   "src": "jackknife over 16 replicas"
+  },
+  "lambda_R": {
+   "value": 0.4567920735509651,
+   "se": 0.028068934417086053,
+   "src": "jackknife over 16 replicas"
+  },
+  "h_ED": {
+   "value": -5.071641552964458,
+   "se": 0.09741955364658703,
+   "src": "jackknife over 16 replicas"
+  },
+  "x_D": {
+   "value": 0.050659452651442435,
+   "se": 0.0,
+   "src": "jackknife over 16 replicas"
+  },
+  "D_12": {
+   "value": 5.304513938429234,
+   "se": 0.19974592270696723,
+   "src": "jackknife over 16 replicas"
+  },
+  "lambda_R_BB": {
+   "value": 0.4158818240402433,
+   "se": 0.015660378998753964,
+   "src": "jackknife over 16 replicas"
+  },
+  "h_ED_over_dH_half": {
+   "value": 1.0480314358575074,
+   "se": 0.02013130337043472,
+   "src": "jackknife over 16 replicas"
+  },
+  "zeta": {
+   "value": 0.2354302943089499,
+   "se": 0.017955290835720485,
+   "src": "jackknife over 16 replicas (EH trace per replica)"
+  },
+  "zeta_full": {
+   "value": 1.6373392057248235,
+   "se": 0.20759632628705613,
+   "src": "jackknife over 16 replicas (EH trace per replica)"
+  }
+ },
+ "dH": -9.678414939557232,
+ "replicas": 16,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r0/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r1/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r10/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r11/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r12/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r13/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r14/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r15/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r2/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r3/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r4/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r5/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r6/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r7/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r8/out",
+  "/scratch/yizewu/xmas/B_emd_size256/B7_r9/out"
+ ],
+ "group": "B_emd_size256",
+ "member": "B7",
+ "grid": ""
+}

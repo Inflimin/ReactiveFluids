@@ -1,0 +1,72 @@
+== /scratch/yizewu/xmas/B_emd_density/B20_Density0.03_r4/out  [B_emd_density B20_Density0.03_r4 (dW 20.0)]  Rattle dt 0.00025  time 20000 after skip 0
+   T nominal 1.0   T measured 0.99996 +- 0.00013  [20 blocks, tau_int 3.93]
+   member B20   dH -9.867405159889707   (auto: B20 dH_vH_T1 in family_geometry.json)
+   production_wall_seconds 8374.3
+   max_abs_momentum 3.0641e-11
+   statics   ND_geom            57 +- 0  [20 blocks, tau_int 0]
+   statics   ND_bound           57 +- 0  [20 blocks, tau_int 0]
+   statics   U_per_N            -0.75624 +- 0.00033  [20 blocks, tau_int 3.89]
+   statics   T_meas             0.99996 +- 0.00013  [20 blocks, tau_int 3.93]
+   statics   T_trans            1 +- 0.00032  [20 blocks, tau_int 3.35]
+   statics   T_rot              0.99983 +- 0.00046  [tau_int, tau_int 3.23]
+   statics   P                  0.024385 +- 2.3e-05  [20 blocks, tau_int 0.324]
+   statics   K_geom             2.3495 +- 1e-16  [20 blocks of the ratio]
+   statics   K_bound            2.3495 +- 1e-16  [20 blocks of the ratio]
+   statics   ND_bound_drift     0 +- 0  [last - first quarter]
+   kinetics  associations       0
+   kinetics  dissociations      0
+   kinetics  duration           20000
+   structure S(0.1937)          (1.6078710660753763, 1.5989122485415, 1.616829883609253)
+   structure S(0.3874)          (1.5131312955364993, 1.5073795022589613, 1.518883088814037)
+   structure S(0.5811)          (1.5203691882518542, 1.5221503845939823, 1.518587991909726)
+   transport T_used             0.99996
+   transport V                  34133
+   transport N                  1024
+   transport ND_bound           57
+   transport gk_source          correlators.json (whole run)
+   transport tau_c              J: 7.298, J_D: 7.1353, shear: 4.0306, Ptr: 3.1975
+   transport window_source      objective: t1 = 5 tau_c(max of J, J_D, shear), t2 = 3 t1
+   transport window             [36.49, 109.5]
+   transport tau_ND_bound       0
+   transport running            L_EE: 25: 1.2043, 50: 1.2605, 100: 1.2663, 200: 1.2855, L_DD: 25: 0.020055, 50: 0.020486, 100: 0.019807, 200: 0.017354, L_ED: 25: -0.10903, 50: -0.11433, 100: -0.11228, 200: -0.098728, eta: 25: 0.1143, 50: 0.11165, 100: 0.10792, 200: 0.11051, zeta_GK: 25: 0.028919, 50: 0.0046823, 100: -0.04907, 200: -0.094076
+   transport eh_lags            [36.5, 109.5]
+   transport eh_blocks          10
+   transport L_EE_EH            1.263 +- 0.064  [EH jackknife, 10 blocks]
+   transport L_DD_EH            0.01993 +- 0.0014  [EH jackknife, 10 blocks]
+   transport L_ED_EH            -0.11298 +- 0.0076  [EH jackknife, 10 blocks]
+   transport eta_EH             0.10909 +- 0.0046  [EH jackknife, 10 blocks]
+   transport lambda_eq_EH       1.2631 +- 0.064  [EH jackknife, 10 blocks]
+   transport lambda_0_EH        0.62261 +- 0.036  [EH jackknife, 10 blocks]
+   transport lambda_R_EH        0.64048 +- 0.065  [EH jackknife, 10 blocks]
+   transport h_ED_EH            -5.6686 +- 0.31  [EH jackknife, 10 blocks]
+   transport D_12_EH            3.5554 +- 0.25  [EH jackknife, 10 blocks]
+   transport lambda_R_BB_EH     0.48518 +- 0.034  [EH jackknife, 10 blocks]
+   transport L_DD_geom_EH       0.01993 +- 0.0014  [EH jackknife, 10 blocks]
+   transport L_ED_geom_EH       -0.11298 +- 0.0076  [EH jackknife, 10 blocks]
+   transport lambda_0_geom_EH   0.62261 +- 0.036  [EH jackknife, 10 blocks]
+   transport lambda_R_geom_EH   0.64048 +- 0.065  [EH jackknife, 10 blocks]
+   transport D_12_geom_EH       3.5554 +- 0.25  [EH jackknife, 10 blocks]
+   transport zeta_short         0.031069 +- 0.0036  [EH jackknife, 10 blocks]
+   transport zeta               0.031069 +- 0.0036  [EH jackknife, 10 blocks]
+   transport zeta_full_lags     [109.5, 328.5]
+   transport zeta_full_chem_missed 0
+   transport zeta_full          0.026643 +- 0.0051  [EH jackknife, 10 blocks]
+   transport L_EE               1.2606 +- 0.064  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport L_DD               0.020062 +- 0.0014  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport L_ED               -0.11312 +- 0.0076  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport eta                0.10921 +- 0.0046  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport zeta_short_GK      -0.054674 +- 0.0064  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_eq          1.2607 +- 0.064  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_EE          1.2607 +- 0.064  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_0           0.62277 +- 0.036  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_R           0.6379 +- 0.065  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport h_ED               -5.6386 +- 0.31  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport x_D                0.058945 +- nan  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport D_12               3.5789 +- 0.25  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport lambda_R_BB        0.48837 +- 0.034  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport h_ED_over_dH_half  1.1429 +- 0.063  [borrowed: GK value x relative EH jackknife error (10 blocks)]
+   transport dH                 -9.8674
+   transport D_self_MSD         5.5935
+   transport D_self_window      [40, 300]
+   transport D_self_points      9
+   transport D_self_tau_source  max tau_c of the window channels (no VACF channel)

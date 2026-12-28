@@ -1,0 +1,43 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 2.908542426129954,
+   "se": 0.10278039372724443,
+   "src": "jackknife over 16 replicas"
+  },
+  "k_d": {
+   "value": 0.0016258428123147762,
+   "se": 6.228712430039862e-05,
+   "src": "jackknife over 16 replicas"
+  },
+  "T": {
+   "value": 1.0000649618509652,
+   "se": 0.0001255379957178841,
+   "src": "jackknife over 16 replicas"
+  }
+ },
+ "dH": -9.678414939557232,
+ "replicas": 16,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/xmas/V_rotor/B7_r0/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r1/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r10/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r11/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r12/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r13/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r14/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r15/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r2/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r3/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r4/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r5/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r6/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r7/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r8/out",
+  "/scratch/yizewu/xmas/V_rotor/B7_r9/out"
+ ],
+ "group": "V_rotor",
+ "member": "B7",
+ "grid": ""
+}
