@@ -1,0 +1,2226 @@
+{
+ "section": "02_equilibrium_kinetics",
+ "script": "tools/report/equilibrium_kinetics.py",
+ "S_MAX": 3.0,
+ "numbers": [
+  {
+   "name": "B_emd_runs_inhomogeneous",
+   "value": 0.0,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": ""
+  },
+  {
+   "name": "pooling_check_max_rel_diff",
+   "value": 2.220446049250313e-16,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/*.json, results/christmas2026/pooled/A_thermo/*.json",
+   "note": "this script vs tools/aggregate.py, all runs of each group (no homogeneity cut)"
+  },
+  {
+   "name": "pooling_check_jackknife_K_B7_rel_diff",
+   "value": 0.0,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "pooled_file_x_D_se_B7",
+   "value": 0.0483158662284605,
+   "error": 1.6996749443881478e-17,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "aggregate.py holds the composition fixed in every jackknife sample: its x_D error is ~0 by construction"
+  },
+  {
+   "name": "K_geom_A_thermo_T1_B6.5",
+   "value": 2.8844077986651753,
+   "error": 0.06833960106357909,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "CSVR, 6 replicas"
+  },
+  {
+   "name": "K_geom_B_emd_B6.5",
+   "value": 2.766503162539649,
+   "error": 0.06960473687831094,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_bound_B_emd_B6.5",
+   "value": 2.7669169476885167,
+   "error": 0.06960089929081618,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_D_bound_B_emd_B6.5",
+   "value": 0.047874595140025455,
+   "error": 0.0010495276546991306,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_meas_B_emd_B6.5",
+   "value": 1.0011394240610432,
+   "error": 0.004251308276615799,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "N_D_bound_B_emd_B6.5",
+   "value": 46.78382857142857,
+   "error": 0.978423730716006,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_A_thermo_T1_B7",
+   "value": 2.8894413209999263,
+   "error": 0.08393894201628498,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "CSVR, 6 replicas"
+  },
+  {
+   "name": "K_geom_B_emd_B7",
+   "value": 2.79597128198454,
+   "error": 0.044369504885102995,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_bound_B_emd_B7",
+   "value": 2.7961874073402515,
+   "error": 0.044358245839056,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_D_bound_B_emd_B7",
+   "value": 0.0483158662284605,
+   "error": 0.000667981945836332,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_meas_B_emd_B7",
+   "value": 0.9974032626723209,
+   "error": 0.0027391781308752088,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "N_D_bound_B_emd_B7",
+   "value": 47.19517142857143,
+   "error": 0.6224476761914142,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_A_thermo_T1_B8",
+   "value": 2.9814055228365035,
+   "error": 0.06742555690264074,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "CSVR, 6 replicas"
+  },
+  {
+   "name": "K_geom_B_emd_B8",
+   "value": 2.946881928808413,
+   "error": 0.059996396737699416,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_bound_B_emd_B8",
+   "value": 2.946960409187654,
+   "error": 0.05999214491428938,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_D_bound_B_emd_B8",
+   "value": 0.05057123528483023,
+   "error": 0.0008914369781462279,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_meas_B_emd_B8",
+   "value": 0.9986969033102786,
+   "error": 0.0024228575979916974,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "N_D_bound_B_emd_B8",
+   "value": 49.29217857142857,
+   "error": 0.8270173730762244,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_B_emd_B9",
+   "value": 2.9519120491363484,
+   "error": 0.07618662186526375,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_bound_B_emd_B9",
+   "value": 2.951955587869356,
+   "error": 0.0761869687294888,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_D_bound_B_emd_B9",
+   "value": 0.05064545695693691,
+   "error": 0.0011304370632105704,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_meas_B_emd_B9",
+   "value": 1.0015310764969427,
+   "error": 0.002863368822867124,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "N_D_bound_B_emd_B9",
+   "value": 49.36103571428571,
+   "error": 1.0482444840158038,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_B_emd_B10",
+   "value": 2.8670603908445482,
+   "error": 0.08534893463461099,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_bound_B_emd_B10",
+   "value": 2.8670750202196498,
+   "error": 0.08535121631379469,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_D_bound_B_emd_B10",
+   "value": 0.04937990896065658,
+   "error": 0.0012767029853859566,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_meas_B_emd_B10",
+   "value": 0.9956167267142421,
+   "error": 0.0032895147711280554,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "N_D_bound_B_emd_B10",
+   "value": 48.185625,
+   "error": 1.1870437601879693,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_B_emd_B20",
+   "value": 2.9257961738870835,
+   "error": 1.0877919644084146e-15,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "B20: initial composition, no reaction events (not a measurement)"
+  },
+  {
+   "name": "K_bound_B_emd_B20",
+   "value": 2.9257961738870835,
+   "error": 1.0877919644084146e-15,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "B20: initial composition, no reaction events (not a measurement)"
+  },
+  {
+   "name": "x_D_bound_B_emd_B20",
+   "value": 0.050256410256410255,
+   "error": 0.0,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "B20: initial composition, no reaction events (not a measurement)"
+  },
+  {
+   "name": "T_meas_B_emd_B20",
+   "value": 1.000033223239663,
+   "error": 0.0019797236082175922,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "B20: initial composition, no reaction events (not a measurement)"
+  },
+  {
+   "name": "N_D_bound_B_emd_B20",
+   "value": 49.0,
+   "error": 0.0,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "B20: initial composition, no reaction events (not a measurement)"
+  },
+  {
+   "name": "K_geom_weighted_mean_reactive",
+   "value": 2.8516407780532016,
+   "error": 0.027716459983611833,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_geom_chi2_constant",
+   "value": 7.355157346008055,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "dof 4, p = 0.118"
+  },
+  {
+   "name": "K_geom_mean_minus_Keff_sigma",
+   "value": -1.7632112053587996,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "K_eff = 2.9005 (data/finite_density_K.json, no error recorded)"
+  },
+  {
+   "name": "K_geom_mean_minus_Kdilute_sigma",
+   "value": 5.7721341770672785,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "K_T1 = 2.6917 (data/family_geometry.json)"
+  },
+  {
+   "name": "K_eff_finite_density_largeN",
+   "value": 2.9005107508691848,
+   "error": null,
+   "source": "data/finite_density_K.json",
+   "note": "MD RATTLE N = 2048, 97.3 dimers"
+  },
+  {
+   "name": "K_eff_finite_density_N256_MC",
+   "value": 2.948978347095095,
+   "error": null,
+   "source": "data/finite_density_K.json",
+   "note": "MC N = 256"
+  },
+  {
+   "name": "K_T1_dilute",
+   "value": 2.691657652114478,
+   "error": null,
+   "source": "data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "corr_ND_T_replicas_B_emd_B6.5",
+   "value": -0.7557911171097375,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "slope dT/dN_D -0.0033; -dU/C_V = 0.0034"
+  },
+  {
+   "name": "replica_SD_K_raw_B_emd_B6.5",
+   "value": 0.1824334232932434,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_SD_K_Tcorrected_B_emd_B6.5",
+   "value": 0.18225993368066196,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "K_r exp(dU (1/T_r - 1)); rejected: T_r partly follows the replica's own N_D fluctuation"
+  },
+  {
+   "name": "corr_E_lnK_replicas_B_emd_B6.5",
+   "value": -0.9348400048316461,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "E_r = U/N + (5(N-N_D)-3)T/(2N)"
+  },
+  {
+   "name": "replica_SD_K_Ecorrected_B_emd_B6.5",
+   "value": 0.08278488854474307,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "common slope d ln K / dE removed"
+  },
+  {
+   "name": "corr_ND_T_replicas_B_emd_B7",
+   "value": -0.38741190688366506,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "slope dT/dN_D -0.0017; -dU/C_V = 0.0034"
+  },
+  {
+   "name": "replica_SD_K_raw_B_emd_B7",
+   "value": 0.11757045725759616,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_SD_K_Tcorrected_B_emd_B7",
+   "value": 0.16459261216770446,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "K_r exp(dU (1/T_r - 1)); rejected: T_r partly follows the replica's own N_D fluctuation"
+  },
+  {
+   "name": "corr_E_lnK_replicas_B_emd_B7",
+   "value": -0.8326880772116821,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "E_r = U/N + (5(N-N_D)-3)T/(2N)"
+  },
+  {
+   "name": "replica_SD_K_Ecorrected_B_emd_B7",
+   "value": 0.07137993192547118,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "common slope d ln K / dE removed"
+  },
+  {
+   "name": "corr_ND_T_replicas_B_emd_B8",
+   "value": 0.7715762862947589,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "slope dT/dN_D 0.0023; -dU/C_V = 0.0034"
+  },
+  {
+   "name": "replica_SD_K_raw_B_emd_B8",
+   "value": 0.1584941743873646,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_SD_K_Tcorrected_B_emd_B8",
+   "value": 0.29957695320149474,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "K_r exp(dU (1/T_r - 1)); rejected: T_r partly follows the replica's own N_D fluctuation"
+  },
+  {
+   "name": "corr_E_lnK_replicas_B_emd_B8",
+   "value": -0.7485137305857329,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "E_r = U/N + (5(N-N_D)-3)T/(2N)"
+  },
+  {
+   "name": "replica_SD_K_Ecorrected_B_emd_B8",
+   "value": 0.11467362303256406,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "common slope d ln K / dE removed"
+  },
+  {
+   "name": "corr_ND_T_replicas_B_emd_B9",
+   "value": -0.05164548020030449,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "slope dT/dN_D -0.0001; -dU/C_V = 0.0034"
+  },
+  {
+   "name": "replica_SD_K_raw_B_emd_B9",
+   "value": 0.19939390542270383,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_SD_K_Tcorrected_B_emd_B9",
+   "value": 0.28083736037567575,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "K_r exp(dU (1/T_r - 1)); rejected: T_r partly follows the replica's own N_D fluctuation"
+  },
+  {
+   "name": "corr_E_lnK_replicas_B_emd_B9",
+   "value": -0.857713126331358,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "E_r = U/N + (5(N-N_D)-3)T/(2N)"
+  },
+  {
+   "name": "replica_SD_K_Ecorrected_B_emd_B9",
+   "value": 0.10584512570654832,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "common slope d ln K / dE removed"
+  },
+  {
+   "name": "corr_ND_T_replicas_B_emd_B10",
+   "value": 0.8097072706668098,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "slope dT/dN_D 0.0022; -dU/C_V = 0.0034"
+  },
+  {
+   "name": "replica_SD_K_raw_B_emd_B10",
+   "value": 0.2250161057585975,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_SD_K_Tcorrected_B_emd_B10",
+   "value": 0.4130842317726505,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "K_r exp(dU (1/T_r - 1)); rejected: T_r partly follows the replica's own N_D fluctuation"
+  },
+  {
+   "name": "corr_E_lnK_replicas_B_emd_B10",
+   "value": -0.804885662991769,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "E_r = U/N + (5(N-N_D)-3)T/(2N)"
+  },
+  {
+   "name": "replica_SD_K_Ecorrected_B_emd_B10",
+   "value": 0.16119306290924218,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "common slope d ln K / dE removed"
+  },
+  {
+   "name": "dlnK_dE_common_slope_B_emd",
+   "value": -1.4645988591543277,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "per molecule energy; member means removed"
+  },
+  {
+   "name": "K_geom_Ecorrected_weighted_mean_reactive",
+   "value": 2.859488507346508,
+   "error": 0.01617577736813695,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "INDICATIVE: each replica moved to the grand-mean E 1.7978 with the common slope; U/N differs between members, slope uncertainty ignored; chi2 4.16/4"
+  },
+  {
+   "name": "K_NVE_minus_CSVR_B6.5",
+   "value": -0.11790463612552626,
+   "error": 0.09754547897995088,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json, results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "-1.21 sigma"
+  },
+  {
+   "name": "K_NVE_minus_CSVR_B7",
+   "value": -0.09347003901538642,
+   "error": 0.09494418860868963,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json, results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "-0.98 sigma"
+  },
+  {
+   "name": "K_NVE_minus_CSVR_B8",
+   "value": -0.034523594028090354,
+   "error": 0.09025393811429323,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json, results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "-0.38 sigma"
+  },
+  {
+   "name": "B_emd_runs_with_ND_drift_gt_3SE",
+   "value": 4.0,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "B7_r0, B9_r0, B10_r3, B10_r5"
+  },
+  {
+   "name": "A_thermo_runs_excluded_inhomogeneous",
+   "value": 9.0,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": "S(k_min) > 3.0 in a half: B6.5_Temperature0.9_r1, B6.5_Temperature0.9_r2, B6.5_Temperature0.9_r3, B6.5_Temperature0.9_r4, B6.5_Temperature0.9_r5, B7_Temperature0.9_r4, B7_Temperature0.9_r5, B8_Temperature0.9_r3, B8_Temperature0.9_r4"
+  },
+  {
+   "name": "K_geom_A_thermo_B6.5_T0.9",
+   "value": 7.785611808373554,
+   "error": 0.24066893313001667,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.9_r*.json",
+   "note": "1 homogeneous replicas, T_meas 0.9002"
+  },
+  {
+   "name": "K_geom_A_thermo_B6.5_T0.95",
+   "value": 4.598257655014002,
+   "error": 0.15182838930920683,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas, T_meas 0.9501"
+  },
+  {
+   "name": "K_geom_A_thermo_B6.5_T1",
+   "value": 2.8844077986651753,
+   "error": 0.06833960106357909,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.0001"
+  },
+  {
+   "name": "K_geom_A_thermo_B6.5_T1.05",
+   "value": 1.8834578630338785,
+   "error": 0.02528905695979315,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.0503"
+  },
+  {
+   "name": "K_geom_A_thermo_B6.5_T1.1",
+   "value": 1.3135381912387214,
+   "error": 0.0463066483722513,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.1001"
+  },
+  {
+   "name": "dU_vH_4T_B6.5",
+   "value": -8.811976880522346,
+   "error": 0.28217254752615717,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.95, 1, 1.05, 1.1; chi2 0.30/2, p 0.862"
+  },
+  {
+   "name": "dH_vH_4T_B6.5",
+   "value": -9.811976880522346,
+   "error": 0.28217254752615717,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_4T_minus_family_B6.5",
+   "value": -0.14880408357600672,
+   "error": 0.28217254752615717,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.6632; -0.53 sigma"
+  },
+  {
+   "name": "dU_vH_4T_B6.5_scaled_error",
+   "value": -8.811976880522346,
+   "error": 0.28217254752615717,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "dU_vH_5T_B6.5",
+   "value": -8.884819173897766,
+   "error": 0.1775372378819854,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.9, 0.95, 1, 1.05, 1.1; chi2 0.41/3, p 0.939"
+  },
+  {
+   "name": "dH_vH_5T_B6.5",
+   "value": -9.884819173897766,
+   "error": 0.1775372378819854,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_5T_minus_family_B6.5",
+   "value": -0.2216463769514263,
+   "error": 0.1775372378819854,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.6632; -1.25 sigma"
+  },
+  {
+   "name": "dU_vH_5T_B6.5_scaled_error",
+   "value": -8.884819173897766,
+   "error": 0.1775372378819854,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "c_finite_density_B6.5_T0.9",
+   "value": 1.1074492201326704,
+   "error": 0.03423348464642725,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.9_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B6.5_T0.95",
+   "value": 1.0836059206438953,
+   "error": 0.035779235075678206,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.95_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B6.5_T1",
+   "value": 1.0728246469571214,
+   "error": 0.025418184078601358,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B6.5_T1.05",
+   "value": 1.0592814477413408,
+   "error": 0.014222897891239454,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.05_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B6.5_T1.1",
+   "value": 1.0732053762642855,
+   "error": 0.03783410662998234,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.1_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "K_geom_A_thermo_B7_T0.9",
+   "value": 7.8097880379329485,
+   "error": 0.261461030085182,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas, T_meas 0.9001"
+  },
+  {
+   "name": "K_geom_A_thermo_B7_T0.95",
+   "value": 4.615497910200963,
+   "error": 0.1818677126718891,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas, T_meas 0.9499"
+  },
+  {
+   "name": "K_geom_A_thermo_B7_T1",
+   "value": 2.8894413209999263,
+   "error": 0.08393894201628498,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas, T_meas 0.9999"
+  },
+  {
+   "name": "K_geom_A_thermo_B7_T1.05",
+   "value": 1.8800735464783809,
+   "error": 0.03054114651844761,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.0501"
+  },
+  {
+   "name": "K_geom_A_thermo_B7_T1.1",
+   "value": 1.2975687725244986,
+   "error": 0.07381261967814766,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.1001"
+  },
+  {
+   "name": "dU_vH_4T_B7",
+   "value": -8.916780116166036,
+   "error": 0.3578125493527698,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.95, 1, 1.05, 1.1; chi2 0.07/2, p 0.963"
+  },
+  {
+   "name": "dH_vH_4T_B7",
+   "value": -9.916780116166036,
+   "error": 0.3578125493527698,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_4T_minus_family_B7",
+   "value": -0.23836517660880396,
+   "error": 0.3578125493527698,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.6784; -0.67 sigma"
+  },
+  {
+   "name": "dU_vH_4T_B7_scaled_error",
+   "value": -8.916780116166036,
+   "error": 0.3578125493527698,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "dU_vH_5T_B7",
+   "value": -8.949076566843805,
+   "error": 0.20795101350584047,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.9, 0.95, 1, 1.05, 1.1; chi2 0.09/3, p 0.993"
+  },
+  {
+   "name": "dH_vH_5T_B7",
+   "value": -9.949076566843805,
+   "error": 0.20795101350584047,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_5T_minus_family_B7",
+   "value": -0.2706616272865734,
+   "error": 0.20795101350584047,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.6784; -1.30 sigma"
+  },
+  {
+   "name": "dU_vH_5T_B7_scaled_error",
+   "value": -8.949076566843805,
+   "error": 0.20795101350584047,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "c_finite_density_B7_T0.9",
+   "value": 1.1071084084689515,
+   "error": 0.03706447646060221,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.9_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B7_T0.95",
+   "value": 1.0854542881203848,
+   "error": 0.04277091928782884,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.95_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B7_T1",
+   "value": 1.0730083685465215,
+   "error": 0.031171142523581743,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B7_T1.05",
+   "value": 1.0567199443142115,
+   "error": 0.017166051141306905,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.05_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B7_T1.1",
+   "value": 1.0619770512689446,
+   "error": 0.06041090834802387,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.1_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "K_geom_A_thermo_B8_T0.9",
+   "value": 7.939280282112608,
+   "error": 0.33591811924550197,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas, T_meas 0.9000"
+  },
+  {
+   "name": "K_geom_A_thermo_B8_T0.95",
+   "value": 4.682720730282464,
+   "error": 0.18705446502611067,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas, T_meas 0.9499"
+  },
+  {
+   "name": "K_geom_A_thermo_B8_T1",
+   "value": 2.9814055228365035,
+   "error": 0.06742555690264074,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas, T_meas 0.9999"
+  },
+  {
+   "name": "K_geom_A_thermo_B8_T1.05",
+   "value": 1.7827345404439874,
+   "error": 0.11091010525313383,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.0499"
+  },
+  {
+   "name": "K_geom_A_thermo_B8_T1.1",
+   "value": 1.4404785617771378,
+   "error": 0.04749177507870257,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas, T_meas 1.0999"
+  },
+  {
+   "name": "dU_vH_4T_B8",
+   "value": -8.268438500090667,
+   "error": 0.3356785929275227,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.95, 1, 1.05, 1.1; chi2 4.46/2, p 0.107"
+  },
+  {
+   "name": "dH_vH_4T_B8",
+   "value": -9.268438500090667,
+   "error": 0.3356785929275227,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_4T_minus_family_B8",
+   "value": 0.4363420580643229,
+   "error": 0.3356785929275227,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.7048; 1.30 sigma"
+  },
+  {
+   "name": "dU_vH_4T_B8_scaled_error",
+   "value": -8.268438500090667,
+   "error": 0.5013197340862638,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "dU_vH_5T_B8",
+   "value": -8.492546876848579,
+   "error": 0.2438288035660642,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "weighted LSQ of ln K_geom on 1/T over T = 0.9, 0.95, 1, 1.05, 1.1; chi2 5.40/3, p 0.144"
+  },
+  {
+   "name": "dH_vH_5T_B8",
+   "value": -9.492546876848579,
+   "error": 0.2438288035660642,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "dH = dU - kT at T = 1"
+  },
+  {
+   "name": "dU_vH_5T_minus_family_B8",
+   "value": 0.21223368130641163,
+   "error": 0.2438288035660642,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json, data/family_geometry.json",
+   "note": "family dU_vH_T1 = -8.7048; 0.87 sigma"
+  },
+  {
+   "name": "dU_vH_5T_B8_scaled_error",
+   "value": -8.492546876848579,
+   "error": 0.3272631914996317,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "error x sqrt(chi2/dof) if > 1"
+  },
+  {
+   "name": "c_finite_density_B8_T0.9",
+   "value": 1.1208580052344412,
+   "error": 0.04742451452531779,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.9_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B8_T0.95",
+   "value": 1.0989273651671312,
+   "error": 0.043897401154967375,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.95_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B8_T1",
+   "value": 1.107110725435598,
+   "error": 0.025037706760656375,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B8_T1.05",
+   "value": 1.0016201241683884,
+   "error": 0.062314265458449127,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.05_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "c_finite_density_B8_T1.1",
+   "value": 1.1799524450615029,
+   "error": 0.03890237426046186,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.1_r*.json, data/family_geometry.json",
+   "note": "K_geom / dilute van 't Hoff K(T)"
+  },
+  {
+   "name": "dU_vH_4T_weighted_mean_B6.5_B7_B8",
+   "value": -8.675024540035096,
+   "error": 0.18491648291659327,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": "family mean -8.6821; difference 0.04 sigma"
+  },
+  {
+   "name": "dH_vH_4T_weighted_mean_B6.5_B7_B8",
+   "value": -9.675024540035096,
+   "error": 0.18491648291659327,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": ""
+  },
+  {
+   "name": "dU_vH_5T_weighted_mean_B6.5_B7_B8",
+   "value": -8.81349164890885,
+   "error": 0.11812100705077909,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": "family mean -8.6821; difference -1.11 sigma"
+  },
+  {
+   "name": "dH_vH_5T_weighted_mean_B6.5_B7_B8",
+   "value": -9.81349164890885,
+   "error": 0.11812100705077909,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": ""
+  },
+  {
+   "name": "K_A_thermo_weighted_mean_T0.9",
+   "value": 7.82770415354961,
+   "error": 0.15664286154187917,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature0.9_r*.json",
+   "note": "B6.5, B7, B8, homogeneous runs"
+  },
+  {
+   "name": "K_A_thermo_chi2_constant_T0.9",
+   "value": 0.1456099285142938,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature0.9_r*.json",
+   "note": "dof 2, p 0.93"
+  },
+  {
+   "name": "K_A_thermo_weighted_mean_T0.95",
+   "value": 4.626979449704276,
+   "error": 0.09892068883206201,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature0.95_r*.json",
+   "note": "B6.5, B7, B8, homogeneous runs"
+  },
+  {
+   "name": "K_A_thermo_chi2_constant_T0.95",
+   "value": 0.12857286146314867,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature0.95_r*.json",
+   "note": "dof 2, p 0.938"
+  },
+  {
+   "name": "K_A_thermo_weighted_mean_T1.0",
+   "value": 2.922688894907034,
+   "error": 0.041666224690956724,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.0_r*.json",
+   "note": "B6.5, B7, B8, homogeneous runs"
+  },
+  {
+   "name": "K_A_thermo_chi2_constant_T1",
+   "value": 1.2290241466458596,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.0_r*.json",
+   "note": "dof 2, p 0.541"
+  },
+  {
+   "name": "K_A_thermo_weighted_mean_T1.05",
+   "value": 1.8791087968809068,
+   "error": 0.019184665851216604,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.05_r*.json",
+   "note": "B6.5, B7, B8, homogeneous runs"
+  },
+  {
+   "name": "K_A_thermo_chi2_constant_T1.05",
+   "value": 0.7856301581544146,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.05_r*.json",
+   "note": "dof 2, p 0.675"
+  },
+  {
+   "name": "K_A_thermo_weighted_mean_T1.1",
+   "value": 1.362337184883173,
+   "error": 0.03024391053019757,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.1_r*.json",
+   "note": "B6.5, B7, B8, homogeneous runs"
+  },
+  {
+   "name": "K_A_thermo_chi2_constant_T1.1",
+   "value": 4.5877279800608655,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature1.1_r*.json",
+   "note": "dof 2, p 0.101"
+  },
+  {
+   "name": "k_d_B_emd_B6.5",
+   "value": 0.002685146393686707,
+   "error": 6.71515506417201e-05,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_a_B_emd_B6.5",
+   "value": 0.007433181813344181,
+   "error": 5.603608417449194e-05,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_kinetic_B_emd_B6.5",
+   "value": 2.7682594255646595,
+   "error": 0.06975268995836655,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_isothermal_B_emd_B6.5",
+   "value": 310.03285745940127,
+   "error": 6.621109311593787,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_NVE_B_emd_B6.5",
+   "value": 144.9299974496517,
+   "error": 1.2731486040354254,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_ND_bound_mean_B_emd_B6.5",
+   "value": 484.92071215074253,
+   "error": 107.05824263607032,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_jackknife_only_se_B_emd_B6.5",
+   "value": 0.002685146393686707,
+   "error": 6.71515506417201e-05,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "k_a_jackknife_only_se_B_emd_B6.5",
+   "value": 0.007433181813344181,
+   "error": 2.131221599905111e-05,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "N_assoc_over_N_diss_B_emd_B6.5",
+   "value": 1.0005117416273384,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "17596 associations, 17587 dissociations"
+  },
+  {
+   "name": "k_d_B_emd_B7",
+   "value": 0.0016268310741232002,
+   "error": 2.7673438219560524e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_a_B_emd_B7",
+   "value": 0.004534063946509904,
+   "error": 4.380380328139717e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_kinetic_B_emd_B7",
+   "value": 2.7870527054897765,
+   "error": 0.043681304603402235,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_isothermal_B_emd_B7",
+   "value": 511.21584847294616,
+   "error": 7.718474617321288,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_NVE_B_emd_B7",
+   "value": 236.59041064548086,
+   "error": 2.1490717688090655,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_ND_bound_mean_B_emd_B7",
+   "value": 1024.081033239309,
+   "error": 212.30595996260402,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_jackknife_only_se_B_emd_B7",
+   "value": 0.0016268310741232002,
+   "error": 2.7673438219560524e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "k_a_jackknife_only_se_B_emd_B7",
+   "value": 0.004534063946509904,
+   "error": 4.094799728348847e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "N_assoc_over_N_diss_B_emd_B7",
+   "value": 0.9967438831519211,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "10714 associations, 10749 dissociations"
+  },
+  {
+   "name": "k_d_B_emd_B8",
+   "value": 0.00059528424170453,
+   "error": 1.3103738340294689e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_a_B_emd_B8",
+   "value": 0.0017538184363949875,
+   "error": 2.7366690442226336e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_kinetic_B_emd_B8",
+   "value": 2.9461865668963854,
+   "error": 0.05839045471313583,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_isothermal_B_emd_B8",
+   "value": 1384.8843087360378,
+   "error": 27.364271863766998,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_NVE_B_emd_B8",
+   "value": 627.7990178157879,
+   "error": 10.887166662410664,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_ND_bound_mean_B_emd_B8",
+   "value": 1336.8120679467636,
+   "error": 191.4663693893581,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_jackknife_only_se_B_emd_B8",
+   "value": 0.00059528424170453,
+   "error": 1.3103738340294689e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "k_a_jackknife_only_se_B_emd_B8",
+   "value": 0.0017538184363949875,
+   "error": 2.537142415960289e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "N_assoc_over_N_diss_B_emd_B8",
+   "value": 0.9997565725413826,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "4107 associations, 4108 dissociations"
+  },
+  {
+   "name": "k_d_B_emd_B9",
+   "value": 0.00022834667887988575,
+   "error": 5.74832348708856e-06,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_a_B_emd_B9",
+   "value": 0.0006749027993643461,
+   "error": 1.69790225857747e-05,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_kinetic_B_emd_B9",
+   "value": 2.9556059351288244,
+   "error": 0.07292667855987567,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_isothermal_B_emd_B9",
+   "value": 3608.367874493367,
+   "error": 70.9859047075699,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_NVE_B_emd_B9",
+   "value": 1635.4768301540269,
+   "error": 22.934164837089096,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_ND_bound_mean_B_emd_B9",
+   "value": 1712.6992595608604,
+   "error": 180.10235328697695,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_jackknife_only_se_B_emd_B9",
+   "value": 0.00022834667887988575,
+   "error": 5.1485960547501e-06,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "k_a_jackknife_only_se_B_emd_B9",
+   "value": 0.0006749027993643461,
+   "error": 9.862525101944006e-06,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "N_assoc_over_N_diss_B_emd_B9",
+   "value": 1.0012674271229405,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "1580 associations, 1578 dissociations"
+  },
+  {
+   "name": "k_d_B_emd_B10",
+   "value": 8.790410595928321e-05,
+   "error": 3.609788978080947e-06,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_a_B_emd_B10",
+   "value": 0.0002443679816906391,
+   "error": 1.6509849222991554e-05,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "K_kinetic_B_emd_B10",
+   "value": 2.7799381954220577,
+   "error": 0.13106579900259474,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_isothermal_B_emd_B10",
+   "value": 9468.468847794093,
+   "error": 400.52789090277884,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_chem_NVE_B_emd_B10",
+   "value": 4286.213831480049,
+   "error": 195.81557951603358,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_ND_bound_mean_B_emd_B10",
+   "value": 1971.3916932725492,
+   "error": 287.27333679782413,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_jackknife_only_se_B_emd_B10",
+   "value": 8.790410595928321e-05,
+   "error": 3.569211683228703e-06,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "k_a_jackknife_only_se_B_emd_B10",
+   "value": 0.0002443679816906391,
+   "error": 1.6509849222991554e-05,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "error used: max(jackknife, Poisson)"
+  },
+  {
+   "name": "N_assoc_over_N_diss_B_emd_B10",
+   "value": 0.96964586846543,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "575 associations, 593 dissociations"
+  },
+  {
+   "name": "k_d_upper95_B_emd_B20",
+   "value": 4.366956666988325e-07,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "0 dissociations in 6.86e+06 dimer-tau (140000 tau total); 95% UL = 3.00 / exposure"
+  },
+  {
+   "name": "k_a_upper95_B_emd_B20",
+   "value": 1.277682510780513e-06,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "0 associations; 95% UL"
+  },
+  {
+   "name": "tau_chem_lower95_B_emd_B20",
+   "value": 1889901.8375837898,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B20_r*.json",
+   "note": "isothermal formula with the upper limits"
+  },
+  {
+   "name": "identity_Kkin_over_Kbound_equals_Nassoc_over_Ndiss_max_rel_dev",
+   "value": 4.440892098500626e-16,
+   "error": null,
+   "source": "results/christmas2026/runs/{B_emd,A_thermo}/*.json",
+   "note": "per run, full-precision JSON values"
+  },
+  {
+   "name": "slope_ln_k_d_vs_dW",
+   "value": -0.9815338431105414,
+   "error": 0.010012307219946715,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "weighted LSQ, chi2 1.72/3, p 0.632"
+  },
+  {
+   "name": "slope_ln_k_d_vs_dW_minus_minus1_sigma",
+   "value": 1.8443458119892675,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "(slope - (-1)) / error"
+  },
+  {
+   "name": "slope_ln_k_d_vs_dW_scaled_error",
+   "value": -0.9815338431105414,
+   "error": 0.010012307219946715,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "x sqrt(chi2/dof)"
+  },
+  {
+   "name": "slope_ln_k_d_minus_pilot",
+   "value": -0.0015338431105413886,
+   "error": 0.031626670641510736,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "pilot -0.98 +- 0.03 (rho = 0.03, docs/PILOT_RESULTS.md 5); -0.05 sigma"
+  },
+  {
+   "name": "k_d_B20_extrapolated",
+   "value": 4.6660073018340985e-09,
+   "error": 0.12391349463126501,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "error is on ln k"
+  },
+  {
+   "name": "slope_ln_k_a_vs_dW",
+   "value": -0.9632884972342789,
+   "error": 0.007720821020969516,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "weighted LSQ, chi2 1.79/3, p 0.616"
+  },
+  {
+   "name": "slope_ln_k_a_vs_dW_minus_minus1_sigma",
+   "value": 4.754870326097934,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "(slope - (-1)) / error"
+  },
+  {
+   "name": "slope_ln_k_a_vs_dW_scaled_error",
+   "value": -0.9632884972342789,
+   "error": 0.007720821020969516,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "x sqrt(chi2/dof)"
+  },
+  {
+   "name": "k_a_B20_extrapolated",
+   "value": 1.6665312662410203e-08,
+   "error": 0.10071303658798665,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json, data/family_geometry.json",
+   "note": "error is on ln k"
+  },
+  {
+   "name": "slope_ln_K_kinetic_vs_dW",
+   "value": 0.020412809456504824,
+   "error": 0.010214421374100759,
+   "source": "results/christmas2026/runs/B_emd/B{6.5,7,8,9,10}_r*.json",
+   "note": "fixed K requires 0: 2.00 sigma; chi2 4.63/3"
+  },
+  {
+   "name": "Ea_d_4T_B6.5",
+   "value": 8.663059126256385,
+   "error": 0.26817618100154317,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.36/2, p 0.833"
+  },
+  {
+   "name": "Ea_d_5T_B6.5",
+   "value": 8.387520570267283,
+   "error": 0.1794374297691417,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.28/3, p 0.517"
+  },
+  {
+   "name": "k_d_A_thermo_B6.5_T0.9",
+   "value": 0.001056060259052854,
+   "error": 3.214977793500941e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.9_r*.json",
+   "note": "1 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B6.5_T0.95",
+   "value": 0.001628564266391675,
+   "error": 5.7418419796971726e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B6.5_T1",
+   "value": 0.0025819719307337767,
+   "error": 3.860878696609276e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B6.5_T1.05",
+   "value": 0.00393399228199023,
+   "error": 6.852736038338189e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B6.5_T1.1",
+   "value": 0.005601718625304647,
+   "error": 0.00017122974178020612,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_4T_B6.5",
+   "value": -0.1628606969539963,
+   "error": 0.11256303279894492,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.07/2, p 0.968"
+  },
+  {
+   "name": "Ea_a_5T_B6.5",
+   "value": -0.27597776482043523,
+   "error": 0.10052957755151026,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 5.06/3, p 0.168"
+  },
+  {
+   "name": "k_a_A_thermo_B6.5_T0.9",
+   "value": 0.008215346794886742,
+   "error": 0.0002502168316828031,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.9_r*.json",
+   "note": "1 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B6.5_T0.95",
+   "value": 0.007517104561461738,
+   "error": 9.891087851373824e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B6.5_T1",
+   "value": 0.007477096454135097,
+   "error": 8.615447243533372e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B6.5_T1.05",
+   "value": 0.007418241741423083,
+   "error": 8.316748997905227e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B6.5_T1.1",
+   "value": 0.007346090525287015,
+   "error": 8.118838090999128e-05,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_4T_B6.5",
+   "value": -8.851742990929576,
+   "error": 0.286045344510945,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.27/2, p 0.874"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_5T_B6.5",
+   "value": -8.890539747087523,
+   "error": 0.17690513199971716,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.30/3, p 0.96"
+  },
+  {
+   "name": "Ea_diff_4T_minus_dU_vH_family_B6.5",
+   "value": -0.18857019398323693,
+   "error": 0.286045344510945,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_r*.json, data/family_geometry.json",
+   "note": "-0.66 sigma; measured vH dU -8.812 +- 0.282"
+  },
+  {
+   "name": "Ea_d_4T_B7",
+   "value": 9.340682382347643,
+   "error": 0.30912976640431833,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.80/2, p 0.247"
+  },
+  {
+   "name": "Ea_d_5T_B7",
+   "value": 9.148428019361706,
+   "error": 0.21063858157519996,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 3.52/3, p 0.318"
+  },
+  {
+   "name": "k_d_A_thermo_B7_T0.9",
+   "value": 0.0005904509575292875,
+   "error": 2.187531760331843e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B7_T0.95",
+   "value": 0.0010015551708928685,
+   "error": 3.8930966245014476e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B7_T1",
+   "value": 0.001560151128472088,
+   "error": 2.6476370253516616e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B7_T1.05",
+   "value": 0.002512583990358182,
+   "error": 4.0627569491457134e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B7_T1.1",
+   "value": 0.0036093640412445467,
+   "error": 0.0001554511862275407,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_4T_B7",
+   "value": 0.15307332756839565,
+   "error": 0.140186886566244,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.95/2, p 0.229"
+  },
+  {
+   "name": "Ea_a_5T_B7",
+   "value": 0.09439396944890899,
+   "error": 0.105070078742594,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 3.35/3, p 0.341"
+  },
+  {
+   "name": "k_a_A_thermo_B7_T0.9",
+   "value": 0.004641590321129342,
+   "error": 9.408199519419896e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B7_T0.95",
+   "value": 0.004638800355146755,
+   "error": 7.12230142530513e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B7_T1",
+   "value": 0.0045280330422226575,
+   "error": 7.535523329752324e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B7_T1.05",
+   "value": 0.004721558079498029,
+   "error": 6.634307717506691e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B7_T1.1",
+   "value": 0.004692873707668679,
+   "error": 6.857474569697143e-05,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_4T_B7",
+   "value": -8.957906352409438,
+   "error": 0.3632228842752574,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.14/2, p 0.933"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_5T_B7",
+   "value": -8.987912057505392,
+   "error": 0.21059993675857486,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json",
+   "note": "-d ln k / d(1/T); chi2 0.15/3, p 0.985"
+  },
+  {
+   "name": "Ea_diff_4T_minus_dU_vH_family_B7",
+   "value": -0.2794914128522059,
+   "error": 0.3632228842752574,
+   "source": "results/christmas2026/runs/A_thermo/B7_r*.json, data/family_geometry.json",
+   "note": "-0.77 sigma; measured vH dU -8.917 +- 0.358"
+  },
+  {
+   "name": "Ea_d_4T_B8",
+   "value": 9.577441781496468,
+   "error": 0.3765734579388514,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.34/2, p 0.311"
+  },
+  {
+   "name": "Ea_d_5T_B8",
+   "value": 9.628981279249125,
+   "error": 0.27612580652158714,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.38/3, p 0.498"
+  },
+  {
+   "name": "k_d_A_thermo_B8_T0.9",
+   "value": 0.0001975776687960612,
+   "error": 1.0427900625089657e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B8_T0.95",
+   "value": 0.0003522563507507654,
+   "error": 1.5582460585895545e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B8_T1",
+   "value": 0.0005646298576670606,
+   "error": 2.7186913953750023e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B8_T1.05",
+   "value": 0.001000106245053046,
+   "error": 6.385456780238481e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_d_A_thermo_B8_T1.1",
+   "value": 0.0013723079687799936,
+   "error": 4.752273465560592e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_4T_B8",
+   "value": 1.2217890200584491,
+   "error": 0.2263917934055184,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 1.52/2, p 0.467"
+  },
+  {
+   "name": "Ea_a_5T_B8",
+   "value": 1.0769952390596835,
+   "error": 0.17268478809103913,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 2.50/3, p 0.475"
+  },
+  {
+   "name": "k_a_A_thermo_B8_T0.9",
+   "value": 0.0015856745196255705,
+   "error": 5.757319217477756e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.9_r*.json",
+   "note": "4 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B8_T0.95",
+   "value": 0.001641663381040019,
+   "error": 4.244419627256982e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature0.95_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B8_T1",
+   "value": 0.0016953758727608675,
+   "error": 5.999227723088664e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B8_T1.05",
+   "value": 0.0017995520200011954,
+   "error": 4.119610662688162e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.05_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "k_a_A_thermo_B8_T1.1",
+   "value": 0.0019569256854941623,
+   "error": 4.2086856461838614e-05,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.1_r*.json",
+   "note": "6 homogeneous replicas"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_4T_B8",
+   "value": -8.367534244661083,
+   "error": 0.34043068933959253,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 3.81/2, p 0.149"
+  },
+  {
+   "name": "Ea_a_minus_Ea_d_5T_B8",
+   "value": -8.507572440905749,
+   "error": 0.2857845373186818,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json",
+   "note": "-d ln k / d(1/T); chi2 4.39/3, p 0.223"
+  },
+  {
+   "name": "Ea_diff_4T_minus_dU_vH_family_B8",
+   "value": 0.33724631349390677,
+   "error": 0.34043068933959253,
+   "source": "results/christmas2026/runs/A_thermo/B8_r*.json, data/family_geometry.json",
+   "note": "0.99 sigma; measured vH dU -8.268 +- 0.336"
+  },
+  {
+   "name": "k_d_NVE_minus_CSVR_T1_B6.5",
+   "value": 0.00010317446295293048,
+   "error": 7.745946801121624e-05,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json, results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "1.33 sigma"
+  },
+  {
+   "name": "k_a_NVE_minus_CSVR_T1_B6.5",
+   "value": -4.391464079091592e-05,
+   "error": 0.00010277468487045545,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json, results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "-0.43 sigma"
+  },
+  {
+   "name": "tau_int_ND_bound_mean_A_thermo_T1_B6.5",
+   "value": 919.7826870213726,
+   "error": 220.10588579566064,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "CSVR"
+  },
+  {
+   "name": "tau_chem_isothermal_A_thermo_T1_B6.5",
+   "value": 320.14785720363983,
+   "error": 3.6730044525335224,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_NVE_minus_CSVR_T1_B7",
+   "value": 6.667994565111215e-05,
+   "error": 3.8299051746657286e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json, results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "1.74 sigma"
+  },
+  {
+   "name": "k_a_NVE_minus_CSVR_T1_B7",
+   "value": 6.030904287246397e-06,
+   "error": 8.716182861344464e-05,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json, results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "0.07 sigma"
+  },
+  {
+   "name": "tau_int_ND_bound_mean_A_thermo_T1_B7",
+   "value": 1046.3001404945664,
+   "error": 153.74756564974564,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "CSVR"
+  },
+  {
+   "name": "tau_chem_isothermal_A_thermo_T1_B7",
+   "value": 529.6385543997498,
+   "error": 7.133281131643741,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": ""
+  },
+  {
+   "name": "k_d_NVE_minus_CSVR_T1_B8",
+   "value": 3.0654384037469436e-05,
+   "error": 3.0180063764338152e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json, results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "1.02 sigma"
+  },
+  {
+   "name": "k_a_NVE_minus_CSVR_T1_B8",
+   "value": 5.8442563634119975e-05,
+   "error": 6.593943488617568e-05,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json, results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "0.89 sigma"
+  },
+  {
+   "name": "tau_int_ND_bound_mean_A_thermo_T1_B8",
+   "value": 780.7475316340079,
+   "error": 114.43720490813133,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "CSVR"
+  },
+  {
+   "name": "tau_chem_isothermal_A_thermo_T1_B8",
+   "value": 1455.4420177212926,
+   "error": 65.79270558636418,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B_emd_T_meas_min",
+   "value": 0.985662841291098,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "per replica"
+  },
+  {
+   "name": "B_emd_T_meas_max",
+   "value": 1.0161897570918013,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "per replica"
+  },
+  {
+   "name": "K_bound_vs_K_geom_max_rel_diff",
+   "value": 0.00014956973643509563,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": ""
+  },
+  {
+   "name": "S_kmin_max_of_kept_runs",
+   "value": 2.1993063335468737,
+   "error": null,
+   "source": "results/christmas2026/runs/{A_thermo,B_emd}/*.json",
+   "note": "max over both halves"
+  },
+  {
+   "name": "N_D_mean_reactive_B6.5_B10",
+   "value": 48.16356785714286,
+   "error": 0.4390448016951804,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "jackknife over all 35 reactive replicas"
+  },
+  {
+   "name": "B20_N_D_relative_excess",
+   "value": 0.017366490483804453,
+   "error": 0.009274011227545316,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "49 / <N_D>(reactive) - 1"
+  },
+  {
+   "name": "c_from_B_emd_mean_raw",
+   "value": 1.0594366545140115,
+   "error": 0.010297171321857625,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "weighted mean K of B6.5-B10 / K_T1"
+  },
+  {
+   "name": "c_calibration_Keff_over_KT1",
+   "value": 1.07759274237221,
+   "error": null,
+   "source": "data/finite_density_K.json, data/family_geometry.json",
+   "note": "no error recorded"
+  },
+  {
+   "name": "c_from_B_emd_minus_calibration_sigma",
+   "value": -1.7632112053587907,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "calibration c treated as exact"
+  },
+  {
+   "name": "K_A_thermo_T1_mean_minus_Keff_sigma",
+   "value": 0.5322811030360286,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/B{6.5,7,8}_Temperature1.0_r*.json",
+   "note": "K_eff treated as exact"
+  },
+  {
+   "name": "net_change_N_D_B_emd_B6.5",
+   "value": 9.0,
+   "error": 14.73994376739742,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "sum over replicas of N_assoc - N_diss; error sqrt(2 sum var_r) (within-run var): 0.61 sigma; with the B6.5-B8 mean variance 20.4: 0.53 sigma"
+  },
+  {
+   "name": "net_change_N_D_B_emd_B7",
+   "value": -35.0,
+   "error": 18.3624712860387,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "sum over replicas of N_assoc - N_diss; error sqrt(2 sum var_r) (within-run var): -1.91 sigma; with the B6.5-B8 mean variance 20.4: -2.07 sigma"
+  },
+  {
+   "name": "net_change_N_D_B_emd_B8",
+   "value": -1.0,
+   "error": 16.209136712821113,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "sum over replicas of N_assoc - N_diss; error sqrt(2 sum var_r) (within-run var): -0.06 sigma; with the B6.5-B8 mean variance 20.4: -0.06 sigma"
+  },
+  {
+   "name": "net_change_N_D_B_emd_B9",
+   "value": 2.0,
+   "error": 13.52228455314857,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "sum over replicas of N_assoc - N_diss; error sqrt(2 sum var_r) (within-run var): 0.15 sigma; with the B6.5-B8 mean variance 20.4: 0.12 sigma"
+  },
+  {
+   "name": "net_change_N_D_B_emd_B10",
+   "value": -18.0,
+   "error": 9.033242816111846,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "sum over replicas of N_assoc - N_diss; error sqrt(2 sum var_r) (within-run var): -1.99 sigma; with the B6.5-B8 mean variance 20.4: -1.06 sigma"
+  },
+  {
+   "name": "var_ND_within_run_B_emd_B6.5",
+   "value": 18.105495188836507,
+   "error": 1.8310858075583956,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_B_emd_B6.5",
+   "value": 18.20631332247874,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "NVE: N_D/(1+4Kn_M+N_D dU^2/(T^2 C_V)), C_V = 2.5 N"
+  },
+  {
+   "name": "var_ND_within_run_B_emd_B7",
+   "value": 24.0843108378997,
+   "error": 5.338036640202395,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_B_emd_B7",
+   "value": 18.165073743059097,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "NVE: N_D/(1+4Kn_M+N_D dU^2/(T^2 C_V)), C_V = 2.5 N"
+  },
+  {
+   "name": "var_ND_within_run_B_emd_B8",
+   "value": 18.76686521249466,
+   "error": 2.782683302081451,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_B_emd_B8",
+   "value": 18.42141689419469,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": "NVE: N_D/(1+4Kn_M+N_D dU^2/(T^2 C_V)), C_V = 2.5 N"
+  },
+  {
+   "name": "var_ND_within_run_B_emd_B9",
+   "value": 13.060869966880029,
+   "error": 3.3573295303829287,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_B_emd_B9",
+   "value": 18.43416027130753,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json",
+   "note": "NVE: N_D/(1+4Kn_M+N_D dU^2/(T^2 C_V)), C_V = 2.5 N"
+  },
+  {
+   "name": "var_ND_within_run_B_emd_B10",
+   "value": 5.828533983916876,
+   "error": 1.625869034528953,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_B_emd_B10",
+   "value": 18.15517715762621,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json",
+   "note": "NVE: N_D/(1+4Kn_M+N_D dU^2/(T^2 C_V)), C_V = 2.5 N"
+  },
+  {
+   "name": "var_ND_within_run_A_thermo_T1_B6.5",
+   "value": 35.22218777850619,
+   "error": 8.51701062474637,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_A_thermo_T1_B6.5",
+   "value": 40.03448954331516,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": "isothermal: N_D/(1+4Kn_M)"
+  },
+  {
+   "name": "var_ND_within_run_A_thermo_T1_B7",
+   "value": 31.47657907789852,
+   "error": 6.11628555462412,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_A_thermo_T1_B7",
+   "value": 40.075983949581065,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": "isothermal: N_D/(1+4Kn_M)"
+  },
+  {
+   "name": "var_ND_within_run_A_thermo_T1_B8",
+   "value": 15.617919077482256,
+   "error": 4.866880889616257,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "mean +- SE over replicas, from SE, tau_int, T_run"
+  },
+  {
+   "name": "var_ND_predicted_A_thermo_T1_B8",
+   "value": 40.89792069796832,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": "isothermal: N_D/(1+4Kn_M)"
+  },
+  {
+   "name": "tau_chem_isothermal_over_CAMPAIGN_estimate_B6.5",
+   "value": 0.885808164169718,
+   "error": 0.01891745517598225,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json, docs/CAMPAIGN.md",
+   "note": "estimate 350 tau"
+  },
+  {
+   "name": "tau_chem_isothermal_over_CAMPAIGN_estimate_B7",
+   "value": 0.8968699096016599,
+   "error": 0.013541183539160154,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json, docs/CAMPAIGN.md",
+   "note": "estimate 570 tau"
+  },
+  {
+   "name": "tau_chem_isothermal_over_CAMPAIGN_estimate_B8",
+   "value": 0.8655526929600237,
+   "error": 0.017102669914854374,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json, docs/CAMPAIGN.md",
+   "note": "estimate 1600 tau"
+  },
+  {
+   "name": "tau_chem_isothermal_over_CAMPAIGN_estimate_B9",
+   "value": 0.8591352082127064,
+   "error": 0.01690140588275474,
+   "source": "results/christmas2026/runs/B_emd/B9_r*.json, docs/CAMPAIGN.md",
+   "note": "estimate 4200 tau"
+  },
+  {
+   "name": "tau_chem_isothermal_over_CAMPAIGN_estimate_B10",
+   "value": 0.7890390706495077,
+   "error": 0.03337732424189824,
+   "source": "results/christmas2026/runs/B_emd/B10_r*.json, docs/CAMPAIGN.md",
+   "note": "estimate 12000 tau"
+  },
+  {
+   "name": "A_thermo_T0.9_kept_runs_with_S_growth",
+   "value": 2.0,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*_Temperature0.9_r*.json",
+   "note": "B8_Temperature0.9_r1 (1.89 -> 2.20, drift -1.0 SE); B8_Temperature0.9_r5 (1.68 -> 2.09, drift +3.3 SE)"
+  },
+  {
+   "name": "B20_expected_dissociations_extrapolated",
+   "value": 0.032008810090581916,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/*.json",
+   "note": "exposure x extrapolated k_d"
+  },
+  {
+   "name": "NVE_term_B7",
+   "value": 1.395715353063694,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "N_D dU^2 / (T^2 C_V), C_V = 2.5 N (estimate)"
+  },
+  {
+   "name": "isothermal_factor_1_plus_4KnM_B7",
+   "value": 1.2024118054679236,
+   "error": null,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "Ea_d_B8_minus_B6.5_4T",
+   "value": 0.9143826552400824,
+   "error": 0.46230513006086826,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": ""
+  },
+  {
+   "name": "Ea_d_growth_minus_dW_growth_sigma",
+   "value": -1.2667333903104507,
+   "error": null,
+   "source": "results/christmas2026/runs/A_thermo/*.json",
+   "note": "dW(B8) - dW(B6.5) = 1.5"
+  },
+  {
+   "name": "tau_int_over_tau_iso_B_emd_B6.5",
+   "value": 1.5640945805695539,
+   "error": 0.3453125694914113,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_NVE_B_emd_B6.5",
+   "value": 3.345896092485634,
+   "error": 0.7386893294692982,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_iso_A_thermo_T1_B6.5",
+   "value": 2.8729934195258933,
+   "error": 0.6875132250398152,
+   "source": "results/christmas2026/runs/A_thermo/B6.5_Temperature1.0_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_iso_B_emd_B7",
+   "value": 2.003226301176584,
+   "error": 0.4152961231479493,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_NVE_B_emd_B7",
+   "value": 4.328497636253923,
+   "error": 0.8973565724129626,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_iso_A_thermo_T1_B7",
+   "value": 1.975498444746644,
+   "error": 0.290287714843552,
+   "source": "results/christmas2026/runs/A_thermo/B7_Temperature1.0_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_iso_B_emd_B8",
+   "value": 0.965287901317079,
+   "error": 0.13825441459735108,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_NVE_B_emd_B8",
+   "value": 2.129363108272683,
+   "error": 0.30498035829284964,
+   "source": "results/christmas2026/runs/B_emd/B8_r*.json",
+   "note": ""
+  },
+  {
+   "name": "tau_int_over_tau_iso_A_thermo_T1_B8",
+   "value": 0.5364332774014471,
+   "error": 0.07862711362923239,
+   "source": "results/christmas2026/runs/A_thermo/B8_Temperature1.0_r*.json",
+   "note": ""
+  }
+ ]
+}

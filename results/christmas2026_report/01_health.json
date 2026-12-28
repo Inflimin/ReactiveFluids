@@ -1,0 +1,4816 @@
+{
+ "section": "01_health",
+ "generator": "tools/report/health.py",
+ "data": "results/christmas2026",
+ "entries": [
+  {
+   "id": "runs_total",
+   "value": 256,
+   "error": null,
+   "source": "summaries/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "runs_finished",
+   "value": 256,
+   "error": null,
+   "source": "summaries/*/*.json: finished",
+   "note": ""
+  },
+  {
+   "id": "runs_steps_equal_Time_over_Dt",
+   "value": 256,
+   "error": null,
+   "source": "summaries: steps; inputs: Production.Time/Dt",
+   "note": ""
+  },
+  {
+   "id": "runs_in_A_thermo",
+   "value": 90,
+   "error": null,
+   "source": "summaries/A_thermo/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_B_emd",
+   "value": 42,
+   "error": null,
+   "source": "summaries/B_emd/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_B_emd_density",
+   "value": 24,
+   "error": null,
+   "source": "summaries/B_emd_density/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_B_emd_size",
+   "value": 4,
+   "error": null,
+   "source": "summaries/B_emd_size/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_B_emd_size256",
+   "value": 32,
+   "error": null,
+   "source": "summaries/B_emd_size256/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_C_hex120",
+   "value": 8,
+   "error": null,
+   "source": "summaries/C_hex120/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_C_hex240",
+   "value": 8,
+   "error": null,
+   "source": "summaries/C_hex240/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_C_hex240_flux2",
+   "value": 4,
+   "error": null,
+   "source": "summaries/C_hex240_flux2/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_C_hex480",
+   "value": 6,
+   "error": null,
+   "source": "summaries/C_hex480/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_C_hex960",
+   "value": 2,
+   "error": null,
+   "source": "summaries/C_hex960/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_V_dt",
+   "value": 4,
+   "error": null,
+   "source": "summaries/V_dt/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_V_rattle",
+   "value": 16,
+   "error": null,
+   "source": "summaries/V_rattle/",
+   "note": ""
+  },
+  {
+   "id": "runs_in_V_rotor",
+   "value": 16,
+   "error": null,
+   "source": "summaries/V_rotor/",
+   "note": ""
+  },
+  {
+   "id": "nve_runs",
+   "value": 134,
+   "error": null,
+   "source": "inputs: Production.Ensemble",
+   "note": ""
+  },
+  {
+   "id": "nve_restores_equal_Time_over_100",
+   "value": 134,
+   "error": null,
+   "source": "summaries: energy_restores",
+   "note": ""
+  },
+  {
+   "id": "restore_f_minus_1_mean_B_emd",
+   "value": 5.728583025137259e-05,
+   "error": 5.145040075729334e-07,
+   "source": "summaries/B_emd/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_B_emd",
+   "value": 0.0002860394152054115,
+   "error": null,
+   "source": "summaries/B_emd/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_B_emd_density",
+   "value": 5.3343507963134596e-05,
+   "error": 2.6946833966080084e-06,
+   "source": "summaries/B_emd_density/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_B_emd_density",
+   "value": 0.00026804131511168084,
+   "error": null,
+   "source": "summaries/B_emd_density/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_B_emd_size",
+   "value": 3.234108417932646e-05,
+   "error": 7.161457538440885e-07,
+   "source": "summaries/B_emd_size/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_B_emd_size",
+   "value": 0.00016217334335984435,
+   "error": null,
+   "source": "summaries/B_emd_size/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_B_emd_size256",
+   "value": 0.0001147981695551272,
+   "error": 1.240170429861152e-06,
+   "source": "summaries/B_emd_size256/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_B_emd_size256",
+   "value": 0.0005721007106120642,
+   "error": null,
+   "source": "summaries/B_emd_size256/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_C_hex120",
+   "value": 9.537537360275884e-05,
+   "error": 1.8345442288745409e-06,
+   "source": "summaries/C_hex120/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_C_hex120",
+   "value": 0.0004760240620034366,
+   "error": null,
+   "source": "summaries/C_hex120/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_C_hex240",
+   "value": 7.333681186912731e-05,
+   "error": 2.057986593197317e-06,
+   "source": "summaries/C_hex240/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_C_hex240",
+   "value": 0.0003661970433315447,
+   "error": null,
+   "source": "summaries/C_hex240/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_C_hex240_flux2",
+   "value": 7.45977406370614e-05,
+   "error": 3.0402279886866735e-06,
+   "source": "summaries/C_hex240_flux2/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_C_hex240_flux2",
+   "value": 0.0003742346762666376,
+   "error": null,
+   "source": "summaries/C_hex240_flux2/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_C_hex480",
+   "value": 5.073591012220879e-05,
+   "error": 1.197757510693451e-06,
+   "source": "summaries/C_hex480/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_C_hex480",
+   "value": 0.00025348447934077253,
+   "error": null,
+   "source": "summaries/C_hex480/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_C_hex960",
+   "value": 3.532928570726702e-05,
+   "error": 5.688689615130277e-07,
+   "source": "summaries/C_hex960/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_C_hex960",
+   "value": 0.00017517925855888613,
+   "error": null,
+   "source": "summaries/C_hex960/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "restore_f_minus_1_mean_V_dt",
+   "value": 7.3593013230160985e-06,
+   "error": 1.438976444323392e-07,
+   "source": "summaries/V_dt/*.json: mean_abs_restore_factor_minus_1",
+   "note": "mean over runs, SE over runs"
+  },
+  {
+   "id": "restore_energy_per_molecule_V_dt",
+   "value": 3.6917355620870593e-05,
+   "error": null,
+   "source": "summaries/V_dt/*.json",
+   "note": "2|f-1| (5N-3)T/(2N): energy error per molecule corrected per restore"
+  },
+  {
+   "id": "nve_T_identity_max_abs_dev",
+   "value": 4.728050544344775e-05,
+   "error": null,
+   "source": "summaries: temperature, potential_per_molecule, preparation.energy_target",
+   "note": "max |T - 2(E_target - N<u>)/(5N-3)| over NVE runs"
+  },
+  {
+   "id": "nve_energy_target_change_over_equilibration_max",
+   "value": 2.8194335754960775e-11,
+   "error": null,
+   "source": "summaries: preparation.energy_target, preparation.equilibration.energy_target",
+   "note": ""
+  },
+  {
+   "id": "max_abs_momentum_all_runs",
+   "value": 1.4710901353028227e-10,
+   "error": null,
+   "source": "summaries: max_abs_momentum",
+   "note": ""
+  },
+  {
+   "id": "max_bond_error_Rattle",
+   "value": 3.3306690738754696e-16,
+   "error": null,
+   "source": "summaries: max_bond_error",
+   "note": ""
+  },
+  {
+   "id": "max_rotor_norm_error_Rattle",
+   "value": 2.220446049250313e-16,
+   "error": null,
+   "source": "summaries: max_rotor_norm_error",
+   "note": ""
+  },
+  {
+   "id": "max_bond_error_Rotor",
+   "value": 0.0,
+   "error": null,
+   "source": "summaries: max_bond_error",
+   "note": ""
+  },
+  {
+   "id": "max_rotor_norm_error_Rotor",
+   "value": 2.220446049250313e-16,
+   "error": null,
+   "source": "summaries: max_rotor_norm_error",
+   "note": ""
+  },
+  {
+   "id": "bonding_conflicts_total",
+   "value": 0,
+   "error": null,
+   "source": "summaries: conflicts",
+   "note": ""
+  },
+  {
+   "id": "hex_energy_added_over_2FAt_min",
+   "value": 0.9999578616459961,
+   "error": null,
+   "source": "summaries: hex_energy_added; inputs: Hex.Flux, BoxShape",
+   "note": ""
+  },
+  {
+   "id": "hex_energy_added_over_2FAt_max",
+   "value": 1.000000001011369,
+   "error": null,
+   "source": "summaries: hex_energy_added; inputs: Hex.Flux, BoxShape",
+   "note": ""
+  },
+  {
+   "id": "T_meas_A_thermo_B6.5_Temperature0.95",
+   "value": 0.9500761100670827,
+   "error": 0.00012023986868374265,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: T_measured",
+   "note": "SD over replicas 0.0002945"
+  },
+  {
+   "id": "T_meas_A_thermo_B6.5_Temperature0.9",
+   "value": 0.9003380814530972,
+   "error": 6.092937324484393e-05,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: T_measured",
+   "note": "SD over replicas 0.0001492"
+  },
+  {
+   "id": "T_meas_A_thermo_B6.5_Temperature1.05",
+   "value": 1.0502681624013201,
+   "error": 0.00010220328127070411,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: T_measured",
+   "note": "SD over replicas 0.0002503"
+  },
+  {
+   "id": "T_meas_A_thermo_B6.5_Temperature1.0",
+   "value": 1.000130760040455,
+   "error": 7.337392761381548e-05,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: T_measured",
+   "note": "SD over replicas 0.0001797"
+  },
+  {
+   "id": "T_meas_A_thermo_B6.5_Temperature1.1",
+   "value": 1.1000728452148072,
+   "error": 0.00012625365569200967,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: T_measured",
+   "note": "SD over replicas 0.0003093"
+  },
+  {
+   "id": "T_meas_A_thermo_B7_Temperature0.95",
+   "value": 0.9499474610346602,
+   "error": 6.711490332720885e-05,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: T_measured",
+   "note": "SD over replicas 0.0001644"
+  },
+  {
+   "id": "T_meas_A_thermo_B7_Temperature0.9",
+   "value": 0.9000588873309788,
+   "error": 0.00011556388986426033,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: T_measured",
+   "note": "SD over replicas 0.0002831"
+  },
+  {
+   "id": "T_meas_A_thermo_B7_Temperature1.05",
+   "value": 1.0500963299284822,
+   "error": 0.00010175307237525572,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: T_measured",
+   "note": "SD over replicas 0.0002492"
+  },
+  {
+   "id": "T_meas_A_thermo_B7_Temperature1.0",
+   "value": 0.9999493395470697,
+   "error": 8.089216043865054e-05,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: T_measured",
+   "note": "SD over replicas 0.0001981"
+  },
+  {
+   "id": "T_meas_A_thermo_B7_Temperature1.1",
+   "value": 1.1001185801091362,
+   "error": 0.0001453824743057346,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: T_measured",
+   "note": "SD over replicas 0.0003561"
+  },
+  {
+   "id": "T_meas_A_thermo_B8_Temperature0.95",
+   "value": 0.9498713381487893,
+   "error": 9.15745597301953e-05,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: T_measured",
+   "note": "SD over replicas 0.0002243"
+  },
+  {
+   "id": "T_meas_A_thermo_B8_Temperature0.9",
+   "value": 0.9000913771855531,
+   "error": 0.00014466988118653262,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: T_measured",
+   "note": "SD over replicas 0.0003544"
+  },
+  {
+   "id": "T_meas_A_thermo_B8_Temperature1.05",
+   "value": 1.0498878265211715,
+   "error": 0.00017403381397885405,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: T_measured",
+   "note": "SD over replicas 0.0004263"
+  },
+  {
+   "id": "T_meas_A_thermo_B8_Temperature1.0",
+   "value": 0.9999444085580297,
+   "error": 0.0001115539364708936,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: T_measured",
+   "note": "SD over replicas 0.0002733"
+  },
+  {
+   "id": "T_meas_A_thermo_B8_Temperature1.1",
+   "value": 1.0999044135612939,
+   "error": 0.00014121545093568786,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: T_measured",
+   "note": "SD over replicas 0.0003459"
+  },
+  {
+   "id": "T_meas_B_emd_B10",
+   "value": 0.9956167267142418,
+   "error": 0.003289514771128027,
+   "source": "runs/B_emd/B10_r*.json: T_measured",
+   "note": "SD over replicas 0.008703"
+  },
+  {
+   "id": "T_meas_B_emd_B20",
+   "value": 1.000033223239663,
+   "error": 0.0019797236082175814,
+   "source": "runs/B_emd/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.005238"
+  },
+  {
+   "id": "T_meas_B_emd_B6.5",
+   "value": 1.0011394240610432,
+   "error": 0.004251308276615796,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured",
+   "note": "SD over replicas 0.01125"
+  },
+  {
+   "id": "T_meas_B_emd_B7",
+   "value": 0.9974032626723209,
+   "error": 0.002739178130875279,
+   "source": "runs/B_emd/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.007247"
+  },
+  {
+   "id": "T_meas_B_emd_B8",
+   "value": 0.9986969033102786,
+   "error": 0.002422857597991652,
+   "source": "runs/B_emd/B8_r*.json: T_measured",
+   "note": "SD over replicas 0.00641"
+  },
+  {
+   "id": "T_meas_B_emd_B9",
+   "value": 1.0015310764969425,
+   "error": 0.002863368822867142,
+   "source": "runs/B_emd/B9_r*.json: T_measured",
+   "note": "SD over replicas 0.007576"
+  },
+  {
+   "id": "T_meas_B_emd_density_B20_Density0.01",
+   "value": 1.0006197755152033,
+   "error": 0.0016226519509319024,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured",
+   "note": "SD over replicas 0.003975"
+  },
+  {
+   "id": "T_meas_B_emd_density_B20_Density0.03",
+   "value": 1.0023658662622417,
+   "error": 0.0022786983499444038,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured",
+   "note": "SD over replicas 0.005582"
+  },
+  {
+   "id": "T_meas_B_emd_density_B7_Density0.01",
+   "value": 1.005931281916578,
+   "error": 0.002563325505470592,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured",
+   "note": "SD over replicas 0.006279"
+  },
+  {
+   "id": "T_meas_B_emd_density_B7_Density0.03",
+   "value": 1.0114429913734166,
+   "error": 0.002082058635264961,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured",
+   "note": "SD over replicas 0.0051"
+  },
+  {
+   "id": "T_meas_B_emd_size_B20",
+   "value": 0.9997487726045726,
+   "error": 0.0022358099649843477,
+   "source": "runs/B_emd_size/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.003162"
+  },
+  {
+   "id": "T_meas_B_emd_size_B7",
+   "value": 1.0062990142663002,
+   "error": 0.0041878118860334546,
+   "source": "runs/B_emd_size/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.005922"
+  },
+  {
+   "id": "T_meas_B_emd_size256_B20",
+   "value": 1.0025843053641357,
+   "error": 0.0019944075804485986,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.007978"
+  },
+  {
+   "id": "T_meas_B_emd_size256_B7",
+   "value": 0.9954177171071119,
+   "error": 0.0021015339306967237,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.008406"
+  },
+  {
+   "id": "T_meas_C_hex120_B10",
+   "value": 0.9921782697611427,
+   "error": 0.016607458582526324,
+   "source": "runs/C_hex120/B10_r*.json: T_measured",
+   "note": "SD over replicas 0.02349"
+  },
+  {
+   "id": "T_meas_C_hex120_B20",
+   "value": 0.998128278989777,
+   "error": 0.009941561023411316,
+   "source": "runs/C_hex120/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.01406"
+  },
+  {
+   "id": "T_meas_C_hex120_B6.5",
+   "value": 1.0147528749013828,
+   "error": 0.01377760084193924,
+   "source": "runs/C_hex120/B6.5_r*.json: T_measured",
+   "note": "SD over replicas 0.01948"
+  },
+  {
+   "id": "T_meas_C_hex120_B7",
+   "value": 0.9943806468524643,
+   "error": 0.013268871725468145,
+   "source": "runs/C_hex120/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.01877"
+  },
+  {
+   "id": "T_meas_C_hex240_B10",
+   "value": 1.0099992393228088,
+   "error": 0.0015999093175154133,
+   "source": "runs/C_hex240/B10_r*.json: T_measured",
+   "note": "SD over replicas 0.002263"
+  },
+  {
+   "id": "T_meas_C_hex240_B20",
+   "value": 1.002158146797588,
+   "error": 0.0036661938819488316,
+   "source": "runs/C_hex240/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.005185"
+  },
+  {
+   "id": "T_meas_C_hex240_B6.5",
+   "value": 0.9941260472081055,
+   "error": 0.0005728410744602063,
+   "source": "runs/C_hex240/B6.5_r*.json: T_measured",
+   "note": "SD over replicas 0.0008101"
+  },
+  {
+   "id": "T_meas_C_hex240_B7",
+   "value": 0.9908242617346356,
+   "error": 0.004564519170054515,
+   "source": "runs/C_hex240/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.006455"
+  },
+  {
+   "id": "T_meas_C_hex240_flux2_B20",
+   "value": 1.0079934837141278,
+   "error": 0.0012178918016264582,
+   "source": "runs/C_hex240_flux2/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.001722"
+  },
+  {
+   "id": "T_meas_C_hex240_flux2_B7",
+   "value": 1.0001056175453575,
+   "error": 0.003180610791390648,
+   "source": "runs/C_hex240_flux2/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.004498"
+  },
+  {
+   "id": "T_meas_C_hex480_B10",
+   "value": 0.9931790440882791,
+   "error": 0.0003750364988903132,
+   "source": "runs/C_hex480/B10_r*.json: T_measured",
+   "note": "SD over replicas 0.0005304"
+  },
+  {
+   "id": "T_meas_C_hex480_B20",
+   "value": 1.0029650258239706,
+   "error": 0.002298577781969846,
+   "source": "runs/C_hex480/B20_r*.json: T_measured",
+   "note": "SD over replicas 0.003251"
+  },
+  {
+   "id": "T_meas_C_hex480_B7",
+   "value": 1.0028187885157078,
+   "error": 0.00040745741962278087,
+   "source": "runs/C_hex480/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.0005762"
+  },
+  {
+   "id": "T_meas_C_hex960_B10",
+   "value": 0.9891726714040704,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: T_measured",
+   "note": "SD over replicas nan"
+  },
+  {
+   "id": "T_meas_C_hex960_B7",
+   "value": 0.9945618162086776,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: T_measured",
+   "note": "SD over replicas nan"
+  },
+  {
+   "id": "T_meas_V_dt_B7",
+   "value": 1.0039293620812177,
+   "error": 0.0028325177948707574,
+   "source": "runs/V_dt/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.005665"
+  },
+  {
+   "id": "T_meas_V_rattle_B7",
+   "value": 0.9999434760712127,
+   "error": 0.0002116400417721332,
+   "source": "runs/V_rattle/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.0008466"
+  },
+  {
+   "id": "T_meas_V_rotor_B7",
+   "value": 1.0000649618509652,
+   "error": 0.0001255379957178625,
+   "source": "runs/V_rotor/B7_r*.json: T_measured",
+   "note": "SD over replicas 0.0005022"
+  },
+  {
+   "id": "T_vs_ND_slope_Bemd_Vdt",
+   "value": -3.4321464015586655e-05,
+   "error": 0.0004923138720856892,
+   "source": "runs/B_emd/*.json, runs/V_dt/*.json (reactive members): T_measured vs statics.ND_geom",
+   "note": "least-squares slope, error from the fit; not used as evidence (opposing effects cancel)"
+  },
+  {
+   "id": "T_vs_ND_slope_expected_fixed_E",
+   "value": 0.003391993331857429,
+   "error": null,
+   "source": "data/family_geometry.json B7 dU_vH_T1",
+   "note": "+2|dU|/(5N-3), N = 1024: forming a dimer at fixed E heats the system"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B10",
+   "value": 0.008703238018478315,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: T_measured; summaries/B_emd/B10_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B10",
+   "value": 0.004497325425516983,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: T_measured; summaries/B_emd/B10_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B10",
+   "value": 0.00745120232065167,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: T_measured; summaries/B_emd/B10_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B10",
+   "value": 0.00655271227932482,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: T_measured; summaries/B_emd/B10_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B10",
+   "value": 0.05251799791935353,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: T_measured; summaries/B_emd/B10_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B20",
+   "value": 0.0052378563319871885,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: T_measured; summaries/B_emd/B20_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B20",
+   "value": 0.00010344944821089448,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: T_measured; summaries/B_emd/B20_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B20",
+   "value": 0.005236834651409489,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: T_measured; summaries/B_emd/B20_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B20",
+   "value": 0.005692370850221889,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: T_measured; summaries/B_emd/B20_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B20",
+   "value": 0.9999549074112948,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: T_measured; summaries/B_emd/B20_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B6.5",
+   "value": 0.011247904446595987,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured; summaries/B_emd/B6.5_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B6.5",
+   "value": 0.00313929188045161,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured; summaries/B_emd/B6.5_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B6.5",
+   "value": 0.01080093518770872,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured; summaries/B_emd/B6.5_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B6.5",
+   "value": 0.019740855281970827,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured; summaries/B_emd/B6.5_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B6.5",
+   "value": 0.9533587571871958,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: T_measured; summaries/B_emd/B6.5_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B7",
+   "value": 0.0072471841310027246,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: T_measured; summaries/B_emd/B7_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B7",
+   "value": 0.00584035969846096,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: T_measured; summaries/B_emd/B7_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B7",
+   "value": 0.004290906247082395,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: T_measured; summaries/B_emd/B7_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B7",
+   "value": 0.011277641907915588,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: T_measured; summaries/B_emd/B7_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B7",
+   "value": 0.8845949061537829,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: T_measured; summaries/B_emd/B7_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B8",
+   "value": 0.006410278666409218,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: T_measured; summaries/B_emd/B8_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B8",
+   "value": 0.005578805644889719,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: T_measured; summaries/B_emd/B8_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B8",
+   "value": 0.0031573090057147955,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: T_measured; summaries/B_emd/B8_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B8",
+   "value": 0.00496342935708971,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: T_measured; summaries/B_emd/B8_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B8",
+   "value": 0.18979207155998185,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: T_measured; summaries/B_emd/B8_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_B9",
+   "value": 0.007575761817162214,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: T_measured; summaries/B_emd/B9_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_B9",
+   "value": 0.0056255795427172985,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: T_measured; summaries/B_emd/B9_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_B9",
+   "value": 0.005073955253934899,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: T_measured; summaries/B_emd/B9_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_B9",
+   "value": 0.012936725696713692,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: T_measured; summaries/B_emd/B9_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_B9",
+   "value": 0.6640464876328078,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: T_measured; summaries/B_emd/B9_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_density_B20_Density0.01",
+   "value": 0.0039746693099148075,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured; summaries/B_emd_density/B20_Density0.01_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_density_B20_Density0.01",
+   "value": 5.819170098370503e-05,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured; summaries/B_emd_density/B20_Density0.01_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_density_B20_Density0.01",
+   "value": 0.003974243305223685,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured; summaries/B_emd_density/B20_Density0.01_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_density_B20_Density0.01",
+   "value": 0.004103409520984919,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured; summaries/B_emd_density/B20_Density0.01_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_density_B20_Density0.01",
+   "value": 0.9997396863588317,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: T_measured; summaries/B_emd_density/B20_Density0.01_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_density_B20_Density0.03",
+   "value": 0.005581648235085769,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured; summaries/B_emd_density/B20_Density0.03_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_density_B20_Density0.03",
+   "value": 0.00014084752532595249,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured; summaries/B_emd_density/B20_Density0.03_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_density_B20_Density0.03",
+   "value": 0.005579870876180348,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured; summaries/B_emd_density/B20_Density0.03_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_density_B20_Density0.03",
+   "value": 0.006232389823581839,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured; summaries/B_emd_density/B20_Density0.03_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_density_B20_Density0.03",
+   "value": 0.9998236020516077,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: T_measured; summaries/B_emd_density/B20_Density0.03_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_density_B7_Density0.01",
+   "value": 0.00627883953306472,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured; summaries/B_emd_density/B7_Density0.01_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_density_B7_Density0.01",
+   "value": 0.0064162760660124146,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured; summaries/B_emd_density/B7_Density0.01_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_density_B7_Density0.01",
+   "value": 0.0,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured; summaries/B_emd_density/B7_Density0.01_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_density_B7_Density0.01",
+   "value": 0.008800197877230345,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured; summaries/B_emd_density/B7_Density0.01_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_density_B7_Density0.01",
+   "value": 0.8038610127131327,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: T_measured; summaries/B_emd_density/B7_Density0.01_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_density_B7_Density0.03",
+   "value": 0.005099981270954664,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured; summaries/B_emd_density/B7_Density0.03_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_density_B7_Density0.03",
+   "value": 0.003547922328615993,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured; summaries/B_emd_density/B7_Density0.03_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_density_B7_Density0.03",
+   "value": 0.003663612440501372,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured; summaries/B_emd_density/B7_Density0.03_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_density_B7_Density0.03",
+   "value": 0.011342771963333073,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured; summaries/B_emd_density/B7_Density0.03_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_density_B7_Density0.03",
+   "value": 0.9124937652923416,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: T_measured; summaries/B_emd_density/B7_Density0.03_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_size256_B20",
+   "value": 0.007977630321794394,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured; summaries/B_emd_size256/B20_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_size256_B20",
+   "value": 0.00018222154437444574,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured; summaries/B_emd_size256/B20_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_size256_B20",
+   "value": 0.007975548937846168,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured; summaries/B_emd_size256/B20_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_size256_B20",
+   "value": 0.008457088182831732,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured; summaries/B_emd_size256/B20_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_size256_B20",
+   "value": 0.9998370932593588,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: T_measured; summaries/B_emd_size256/B20_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_size256_B7",
+   "value": 0.008406135722786895,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured; summaries/B_emd_size256/B7_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_size256_B7",
+   "value": 0.009452489519813959,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured; summaries/B_emd_size256/B7_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_size256_B7",
+   "value": 0.0,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured; summaries/B_emd_size256/B7_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_B_emd_size256_B7",
+   "value": 0.029137235292566125,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured; summaries/B_emd_size256/B7_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_B_emd_size256_B7",
+   "value": 0.541267307225323,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: T_measured; summaries/B_emd_size256/B7_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_V_dt_B7",
+   "value": 0.005665035589741515,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: T_measured; summaries/V_dt/B7_r*.json: preparation.energy_target",
+   "note": "SD of T_meas over replicas"
+  },
+  {
+   "id": "T_per_run_rmsSE_V_dt_B7",
+   "value": 0.0033916379328595694,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: T_measured; summaries/V_dt/B7_r*.json: preparation.energy_target",
+   "note": "rms of the per-run analyse.py SE of T_meas"
+  },
+  {
+   "id": "T_replica_SD_remainder_V_dt_B7",
+   "value": 0.004537556651483931,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: T_measured; summaries/V_dt/B7_r*.json: preparation.energy_target",
+   "note": "sqrt(max(SD^2 - rmsSE^2, 0))"
+  },
+  {
+   "id": "T_from_Etarget_spread_V_dt_B7",
+   "value": 0.019005552937200257,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: T_measured; summaries/V_dt/B7_r*.json: preparation.energy_target",
+   "note": "2 SD(E_target)/(5N - 3)"
+  },
+  {
+   "id": "corr_Etarget_T_V_dt_B7",
+   "value": 0.8936153320487031,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: T_measured; summaries/V_dt/B7_r*.json: preparation.energy_target",
+   "note": "Pearson correlation over replicas"
+  },
+  {
+   "id": "T_replica_SD_B_emd_reactive_pooled",
+   "value": 0.008405560349745779,
+   "error": null,
+   "source": "runs/B_emd/B{6.5,7,8,9,10}_r*.json: T_measured",
+   "note": "within-member SD, pooled over 5 members (30 dof)"
+  },
+  {
+   "id": "T_per_run_rmsSE_B_emd_reactive_pooled",
+   "value": 0.005039069527521339,
+   "error": null,
+   "source": "runs/B_emd/B{6.5,7,8,9,10}_r*.json: T_measured",
+   "note": ""
+  },
+  {
+   "id": "T_replica_SD_remainder_B_emd_reactive_pooled",
+   "value": 0.006727646177529273,
+   "error": null,
+   "source": "runs/B_emd/B{6.5,7,8,9,10}_r*.json: T_measured",
+   "note": "sqrt(SD^2 - rmsSE^2)"
+  },
+  {
+   "id": "us_prod_A_thermo",
+   "value": 0.12672991843313722,
+   "error": 0.0061343703847993,
+   "source": "summaries/A_thermo/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.0582, range 0.1071-0.4360"
+  },
+  {
+   "id": "us_prod_B_emd",
+   "value": 0.09203072638038738,
+   "error": 7.872223737685424e-05,
+   "source": "summaries/B_emd/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.00051, range 0.0910-0.0934"
+  },
+  {
+   "id": "us_prod_B_emd_density",
+   "value": 0.09204426232798667,
+   "error": 0.0023480779741822423,
+   "source": "summaries/B_emd_density/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.0115, range 0.0805-0.1057"
+  },
+  {
+   "id": "us_prod_B_emd_size",
+   "value": 0.10456775551401062,
+   "error": 0.00037821475732695476,
+   "source": "summaries/B_emd_size/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000756, range 0.1038-0.1056"
+  },
+  {
+   "id": "us_prod_B_emd_size256",
+   "value": 0.08983601921590118,
+   "error": 0.00013517268582245528,
+   "source": "summaries/B_emd_size256/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000765, range 0.0883-0.0914"
+  },
+  {
+   "id": "us_prod_C_hex120",
+   "value": 0.10841717864494219,
+   "error": 0.00015072254793329249,
+   "source": "summaries/C_hex120/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000426, range 0.1078-0.1090"
+  },
+  {
+   "id": "us_prod_C_hex240",
+   "value": 0.10795454113219519,
+   "error": 0.00021260626509162305,
+   "source": "summaries/C_hex240/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000601, range 0.1070-0.1087"
+  },
+  {
+   "id": "us_prod_C_hex240_flux2",
+   "value": 0.10825110233370569,
+   "error": 0.00024327312280770271,
+   "source": "summaries/C_hex240_flux2/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000487, range 0.1076-0.1086"
+  },
+  {
+   "id": "us_prod_C_hex480",
+   "value": 0.10915252542705016,
+   "error": 0.0003545205490845373,
+   "source": "summaries/C_hex480/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000868, range 0.1079-0.1101"
+  },
+  {
+   "id": "us_prod_C_hex960",
+   "value": 0.12014205056170321,
+   "error": 0.0016578629052158775,
+   "source": "summaries/C_hex960/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.00234, range 0.1185-0.1218"
+  },
+  {
+   "id": "us_prod_V_dt",
+   "value": 0.08774070304095,
+   "error": 0.00023594312785000984,
+   "source": "summaries/V_dt/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000472, range 0.0871-0.0881"
+  },
+  {
+   "id": "us_prod_V_rattle",
+   "value": 0.1184496597053894,
+   "error": 0.00019883107298923906,
+   "source": "summaries/V_rattle/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.000795, range 0.1173-0.1197"
+  },
+  {
+   "id": "us_prod_V_rotor",
+   "value": 0.0831789054829834,
+   "error": 0.00028875423682340226,
+   "source": "summaries/V_rotor/*.json: us_per_molecule_step_production",
+   "note": "mean +- SE over runs; SD 0.00116, range 0.0815-0.0857"
+  },
+  {
+   "id": "us_prod_median_all",
+   "value": 0.10730227523631591,
+   "error": null,
+   "source": "summaries: us_per_molecule_step_production",
+   "note": ""
+  },
+  {
+   "id": "core_hours_used_sum_wall_seconds",
+   "value": 443.10640916039944,
+   "error": null,
+   "source": "summaries: wall_seconds / 3600, summed",
+   "note": ""
+  },
+  {
+   "id": "core_hours_predicted_0.09us",
+   "value": 378.29580000000004,
+   "error": null,
+   "source": "inputs (N, steps) x 0.09 us, hpc/costmodel formula",
+   "note": ""
+  },
+  {
+   "id": "packing_work_core_h",
+   "value": 378.2957999999999,
+   "error": null,
+   "source": "packing.json: work_core_h",
+   "note": ""
+  },
+  {
+   "id": "packing_charged_core_h",
+   "value": 380.32320000000004,
+   "error": null,
+   "source": "packing.json: charged_core_h",
+   "note": ""
+  },
+  {
+   "id": "element_0_wall_h_estimate",
+   "value": 14.629036215498333,
+   "error": null,
+   "source": "summaries: wall_seconds, slurm_array_task_id",
+   "note": "makespan of the measured run times on 16 cores, longest-predicted first (estimate)"
+  },
+  {
+   "id": "element_1_wall_h_estimate",
+   "value": 14.618770532673611,
+   "error": null,
+   "source": "summaries: wall_seconds, slurm_array_task_id",
+   "note": "makespan of the measured run times on 16 cores, longest-predicted first (estimate)"
+  },
+  {
+   "id": "charged_core_h_estimate",
+   "value": 467.96490797075114,
+   "error": null,
+   "source": "element wall-time estimates x 16 cores",
+   "note": "estimate"
+  },
+  {
+   "id": "charged_core_h_lower_bound",
+   "value": 455.0516629086741,
+   "error": null,
+   "source": "summaries: wall_seconds, slurm_array_task_id",
+   "note": "16 x sum over elements of max(sum of run hours / 16, longest run)"
+  },
+  {
+   "id": "core_h_used_A_thermo",
+   "value": 145.84251121664832,
+   "error": null,
+   "source": "summaries/A_thermo/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 105.1"
+  },
+  {
+   "id": "core_h_used_B_emd",
+   "value": 94.52305974302527,
+   "error": null,
+   "source": "summaries/B_emd/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 92.0"
+  },
+  {
+   "id": "core_h_used_B_emd_density",
+   "value": 54.027261047667224,
+   "error": null,
+   "source": "summaries/B_emd_density/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 52.6"
+  },
+  {
+   "id": "core_h_used_B_emd_size",
+   "value": 21.882940380502777,
+   "error": null,
+   "source": "summaries/B_emd_size/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 18.7"
+  },
+  {
+   "id": "core_h_used_B_emd_size256",
+   "value": 17.55930576282472,
+   "error": null,
+   "source": "summaries/B_emd_size256/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 17.5"
+  },
+  {
+   "id": "core_h_used_C_hex120",
+   "value": 7.130020197787777,
+   "error": null,
+   "source": "summaries/C_hex120/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 5.9"
+  },
+  {
+   "id": "core_h_used_C_hex240",
+   "value": 14.194953576491944,
+   "error": null,
+   "source": "summaries/C_hex240/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 11.8"
+  },
+  {
+   "id": "core_h_used_C_hex240_flux2",
+   "value": 7.112068139111944,
+   "error": null,
+   "source": "summaries/C_hex240_flux2/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 5.9"
+  },
+  {
+   "id": "core_h_used_C_hex480",
+   "value": 24.460441621385833,
+   "error": null,
+   "source": "summaries/C_hex480/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 20.2"
+  },
+  {
+   "id": "core_h_used_C_hex960",
+   "value": 28.881291467784997,
+   "error": null,
+   "source": "summaries/C_hex960/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 21.8"
+  },
+  {
+   "id": "core_h_used_V_dt",
+   "value": 16.97615324550805,
+   "error": null,
+   "source": "summaries/V_dt/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 17.4"
+  },
+  {
+   "id": "core_h_used_V_rattle",
+   "value": 6.1412151496663885,
+   "error": null,
+   "source": "summaries/V_rattle/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 4.7"
+  },
+  {
+   "id": "core_h_used_V_rotor",
+   "value": 4.375187611994166,
+   "error": null,
+   "source": "summaries/V_rotor/*.json: wall_seconds",
+   "note": "predicted at 0.09 us: 4.7"
+  },
+  {
+   "id": "ND_drift_A_thermo_B6.5_Temperature0.95",
+   "value": -2.597933333333328,
+   "error": 2.079236333956399,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B6.5_Temperature0.95",
+   "value": 70.1384,
+   "error": 1.7549337992737304,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: statics.ND_geom",
+   "note": "inserted 70; (mean - inserted)/SE = 0.08"
+  },
+  {
+   "id": "ND_drift_A_thermo_B6.5_Temperature0.9",
+   "value": 111.12233333333332,
+   "error": 34.86196534699545,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B6.5_Temperature0.9",
+   "value": 158.40486666666666,
+   "error": 20.518836467108567,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: statics.ND_geom",
+   "note": "inserted 100; (mean - inserted)/SE = 2.85"
+  },
+  {
+   "id": "ND_drift_A_thermo_B6.5_Temperature1.05",
+   "value": -0.14026666666666662,
+   "error": 1.5319954331234522,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B6.5_Temperature1.05",
+   "value": 33.66715,
+   "error": 0.39635872409556816,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: statics.ND_geom",
+   "note": "inserted 34; (mean - inserted)/SE = -0.84"
+  },
+  {
+   "id": "ND_drift_A_thermo_B6.5_Temperature1.0",
+   "value": 1.8816000000000013,
+   "error": 3.3505383965366917,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B6.5_Temperature1.0",
+   "value": 48.42657500000001,
+   "error": 0.948914528355952,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -0.60"
+  },
+  {
+   "id": "ND_drift_A_thermo_B6.5_Temperature1.1",
+   "value": -0.23710000000000045,
+   "error": 1.774308927441894,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B6.5_Temperature1.1",
+   "value": 24.39848333333333,
+   "error": 0.7820101597450282,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: statics.ND_geom",
+   "note": "inserted 25; (mean - inserted)/SE = -0.77"
+  },
+  {
+   "id": "ND_drift_A_thermo_B7_Temperature0.95",
+   "value": -0.03126666666666603,
+   "error": 2.309989633839176,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B7_Temperature0.95",
+   "value": 70.33783333333334,
+   "error": 2.092874139895767,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: statics.ND_geom",
+   "note": "inserted 70; (mean - inserted)/SE = 0.16"
+  },
+  {
+   "id": "ND_drift_A_thermo_B7_Temperature0.9",
+   "value": 17.16883333333333,
+   "error": 14.921037262461944,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B7_Temperature0.9",
+   "value": 109.67107500000002,
+   "error": 6.79748683711794,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: statics.ND_geom",
+   "note": "inserted 101; (mean - inserted)/SE = 1.28"
+  },
+  {
+   "id": "ND_drift_A_thermo_B7_Temperature1.05",
+   "value": -3.5741333333333327,
+   "error": 2.2350928002608246,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B7_Temperature1.05",
+   "value": 33.61410833333333,
+   "error": 0.47860235676684443,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: statics.ND_geom",
+   "note": "inserted 34; (mean - inserted)/SE = -0.81"
+  },
+  {
+   "id": "ND_drift_A_thermo_B7_Temperature1.0",
+   "value": 3.0982333333333316,
+   "error": 3.349345373419178,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B7_Temperature1.0",
+   "value": 48.49645833333333,
+   "error": 1.1642557700391467,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -0.43"
+  },
+  {
+   "id": "ND_drift_A_thermo_B7_Temperature1.1",
+   "value": 1.2945333333333338,
+   "error": 1.6533917234312965,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B7_Temperature1.1",
+   "value": 24.128549999999994,
+   "error": 1.2496061801623743,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: statics.ND_geom",
+   "note": "inserted 24; (mean - inserted)/SE = 0.10"
+  },
+  {
+   "id": "ND_drift_A_thermo_B8_Temperature0.95",
+   "value": -1.468466666666668,
+   "error": 2.228877158072598,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B8_Temperature0.95",
+   "value": 71.11224166666666,
+   "error": 2.148824793750321,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: statics.ND_geom",
+   "note": "inserted 70; (mean - inserted)/SE = 0.52"
+  },
+  {
+   "id": "ND_drift_A_thermo_B8_Temperature0.9",
+   "value": 29.0497,
+   "error": 18.161443302024942,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B8_Temperature0.9",
+   "value": 116.71336666666667,
+   "error": 9.150938139126017,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: statics.ND_geom",
+   "note": "inserted 101; (mean - inserted)/SE = 1.72"
+  },
+  {
+   "id": "ND_drift_A_thermo_B8_Temperature1.05",
+   "value": 0.8696999999999981,
+   "error": 2.933487049343608,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B8_Temperature1.05",
+   "value": 32.0787,
+   "error": 1.7624443043209432,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: statics.ND_geom",
+   "note": "inserted 34; (mean - inserted)/SE = -1.09"
+  },
+  {
+   "id": "ND_drift_A_thermo_B8_Temperature1.0",
+   "value": 2.3703333333333347,
+   "error": 1.797838456715298,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B8_Temperature1.0",
+   "value": 49.766200000000005,
+   "error": 0.926871326200856,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = 0.83"
+  },
+  {
+   "id": "ND_drift_A_thermo_B8_Temperature1.1",
+   "value": -1.846533333333334,
+   "error": 1.7597355435153064,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_A_thermo_B8_Temperature1.1",
+   "value": 26.523633333333333,
+   "error": 0.788116759715491,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: statics.ND_geom",
+   "note": "inserted 24; (mean - inserted)/SE = 3.20"
+  },
+  {
+   "id": "ND_drift_B_emd_B10",
+   "value": -1.6647428571428589,
+   "error": 1.4303428977591588,
+   "source": "runs/B_emd/B10_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B10",
+   "value": 48.18542142857143,
+   "error": 1.1870140875326,
+   "source": "runs/B_emd/B10_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -0.69"
+  },
+  {
+   "id": "ND_drift_B_emd_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/B_emd/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B20",
+   "value": 49.0,
+   "error": 0.0,
+   "source": "runs/B_emd/B20_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_B_emd_B6.5",
+   "value": -0.32705714285714294,
+   "error": 0.6201874263007088,
+   "source": "runs/B_emd/B6.5_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B6.5",
+   "value": 46.77800357142858,
+   "error": 0.9785238695386042,
+   "source": "runs/B_emd/B6.5_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -2.27"
+  },
+  {
+   "id": "ND_drift_B_emd_B7",
+   "value": -1.8490571428571445,
+   "error": 1.9664080488784315,
+   "source": "runs/B_emd/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B7",
+   "value": 47.19213928571428,
+   "error": 0.6226215403164157,
+   "source": "runs/B_emd/B7_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -2.90"
+  },
+  {
+   "id": "ND_drift_B_emd_B8",
+   "value": 0.3712428571428593,
+   "error": 1.2846507739009674,
+   "source": "runs/B_emd/B8_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B8",
+   "value": 49.29109642857143,
+   "error": 0.8270834965951966,
+   "source": "runs/B_emd/B8_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = 0.35"
+  },
+  {
+   "id": "ND_drift_B_emd_B9",
+   "value": 1.742985714285714,
+   "error": 1.9213611954906897,
+   "source": "runs/B_emd/B9_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_B9",
+   "value": 49.36043571428571,
+   "error": 1.0482452594332685,
+   "source": "runs/B_emd/B9_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = 0.34"
+  },
+  {
+   "id": "ND_drift_B_emd_density_B20_Density0.01",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_density_B20_Density0.01",
+   "value": 25.0,
+   "error": 0.0,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: statics.ND_geom",
+   "note": "inserted 25; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_B_emd_density_B20_Density0.03",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_density_B20_Density0.03",
+   "value": 57.0,
+   "error": 0.0,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: statics.ND_geom",
+   "note": "inserted 57; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_B_emd_density_B7_Density0.01",
+   "value": -0.562266666666666,
+   "error": 2.240650250807663,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_density_B7_Density0.01",
+   "value": 23.576695833333336,
+   "error": 0.6280580330609277,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: statics.ND_geom",
+   "note": "inserted 25; (mean - inserted)/SE = -2.27"
+  },
+  {
+   "id": "ND_drift_B_emd_density_B7_Density0.03",
+   "value": 0.017133333333336036,
+   "error": 1.0235340546904674,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_density_B7_Density0.03",
+   "value": 65.8724125,
+   "error": 0.7480325604753109,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: statics.ND_geom",
+   "note": "inserted 57; (mean - inserted)/SE = 11.86"
+  },
+  {
+   "id": "ND_drift_B_emd_size_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/B_emd_size/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_size_B20",
+   "value": 195.0,
+   "error": 0.0,
+   "source": "runs/B_emd_size/B20_r*.json: statics.ND_geom",
+   "note": "inserted 195; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_B_emd_size_B7",
+   "value": -9.400099999999995,
+   "error": 7.968100000000006,
+   "source": "runs/B_emd_size/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_size_B7",
+   "value": 196.82405,
+   "error": 3.188950000000005,
+   "source": "runs/B_emd_size/B7_r*.json: statics.ND_geom",
+   "note": "inserted 195; (mean - inserted)/SE = 0.57"
+  },
+  {
+   "id": "ND_drift_B_emd_size256_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/B_emd_size256/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_size256_B20",
+   "value": 12.0,
+   "error": 0.0,
+   "source": "runs/B_emd_size256/B20_r*.json: statics.ND_geom",
+   "note": "inserted 12; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_B_emd_size256_B7",
+   "value": -0.2871500000000001,
+   "error": 0.44913753164630255,
+   "source": "runs/B_emd_size256/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_size256_B7",
+   "value": 12.34289375,
+   "error": 0.45313747698626644,
+   "source": "runs/B_emd_size256/B7_r*.json: statics.ND_geom",
+   "note": "inserted 12; (mean - inserted)/SE = 0.76"
+  },
+  {
+   "id": "ND_drift_C_hex120_B10",
+   "value": 2.030400000000001,
+   "error": 0.5654000000000011,
+   "source": "runs/C_hex120/B10_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex120_B10",
+   "value": 15.679,
+   "error": 1.5627750000000002,
+   "source": "runs/C_hex120/B10_r*.json: statics.ND_geom",
+   "note": "inserted 16; (mean - inserted)/SE = -0.21"
+  },
+  {
+   "id": "ND_drift_C_hex120_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/C_hex120/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex120_B20",
+   "value": 16.0,
+   "error": 0.0,
+   "source": "runs/C_hex120/B20_r*.json: statics.ND_geom",
+   "note": "inserted 16; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_C_hex120_B6.5",
+   "value": 0.29464999999999897,
+   "error": 1.53505,
+   "source": "runs/C_hex120/B6.5_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex120_B6.5",
+   "value": 14.005524999999999,
+   "error": 0.6873250000000003,
+   "source": "runs/C_hex120/B6.5_r*.json: statics.ND_geom",
+   "note": "inserted 16; (mean - inserted)/SE = -2.90"
+  },
+  {
+   "id": "ND_drift_C_hex120_B7",
+   "value": -0.3498999999999999,
+   "error": 1.7157999999999998,
+   "source": "runs/C_hex120/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex120_B7",
+   "value": 16.32645,
+   "error": 0.828825,
+   "source": "runs/C_hex120/B7_r*.json: statics.ND_geom",
+   "note": "inserted 16; (mean - inserted)/SE = 0.39"
+  },
+  {
+   "id": "ND_drift_C_hex240_B10",
+   "value": 2.1204500000000017,
+   "error": 1.5407499999999992,
+   "source": "runs/C_hex240/B10_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_B10",
+   "value": 35.553862499999994,
+   "error": 0.6438124999999992,
+   "source": "runs/C_hex240/B10_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = 3.97"
+  },
+  {
+   "id": "ND_drift_C_hex240_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/C_hex240/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_B20",
+   "value": 33.0,
+   "error": 0.0,
+   "source": "runs/C_hex240/B20_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_C_hex240_B6.5",
+   "value": 5.471549999999999,
+   "error": 1.3502499999999973,
+   "source": "runs/C_hex240/B6.5_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_B6.5",
+   "value": 33.129887499999995,
+   "error": 2.120887499999998,
+   "source": "runs/C_hex240/B6.5_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = 0.06"
+  },
+  {
+   "id": "ND_drift_C_hex240_B7",
+   "value": 0.27149999999999963,
+   "error": 0.2666999999999966,
+   "source": "runs/C_hex240/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_B7",
+   "value": 31.69785,
+   "error": 0.3634749999999975,
+   "source": "runs/C_hex240/B7_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = -3.58"
+  },
+  {
+   "id": "ND_drift_C_hex240_flux2_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/C_hex240_flux2/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_flux2_B20",
+   "value": 33.0,
+   "error": 0.0,
+   "source": "runs/C_hex240_flux2/B20_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_C_hex240_flux2_B7",
+   "value": 0.7459500000000006,
+   "error": 0.9352500000000035,
+   "source": "runs/C_hex240_flux2/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex240_flux2_B7",
+   "value": 32.258737499999995,
+   "error": 1.2013874999999992,
+   "source": "runs/C_hex240_flux2/B7_r*.json: statics.ND_geom",
+   "note": "inserted 33; (mean - inserted)/SE = -0.62"
+  },
+  {
+   "id": "ND_drift_C_hex480_B10",
+   "value": -4.773700000000002,
+   "error": 4.257999999999999,
+   "source": "runs/C_hex480/B10_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex480_B10",
+   "value": 62.779125,
+   "error": 1.3278000000000034,
+   "source": "runs/C_hex480/B10_r*.json: statics.ND_geom",
+   "note": "inserted 66; (mean - inserted)/SE = -2.43"
+  },
+  {
+   "id": "ND_drift_C_hex480_B20",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "runs/C_hex480/B20_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex480_B20",
+   "value": 66.0,
+   "error": 0.0,
+   "source": "runs/C_hex480/B20_r*.json: statics.ND_geom",
+   "note": "inserted 66; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_C_hex480_B7",
+   "value": 2.1891,
+   "error": 1.3483999999999945,
+   "source": "runs/C_hex480/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex480_B7",
+   "value": 66.894925,
+   "error": 2.6804500000000004,
+   "source": "runs/C_hex480/B7_r*.json: statics.ND_geom",
+   "note": "inserted 66; (mean - inserted)/SE = 0.33"
+  },
+  {
+   "id": "ND_drift_C_hex960_B10",
+   "value": 2.356250000000003,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex960_B10",
+   "value": 115.42741666666667,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: statics.ND_geom",
+   "note": "inserted 131; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_C_hex960_B7",
+   "value": -7.049333333333323,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_C_hex960_B7",
+   "value": 141.2565,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: statics.ND_geom",
+   "note": "inserted 131; (mean - inserted)/SE = nan"
+  },
+  {
+   "id": "ND_drift_V_dt_B7",
+   "value": -1.126125,
+   "error": 0.868497891357065,
+   "source": "runs/V_dt/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_V_dt_B7",
+   "value": 48.351475,
+   "error": 1.981670588244297,
+   "source": "runs/V_dt/B7_r*.json: statics.ND_geom",
+   "note": "inserted 49; (mean - inserted)/SE = -0.33"
+  },
+  {
+   "id": "ND_drift_V_rattle_B7",
+   "value": -1.3038374999999998,
+   "error": 1.1774223936518773,
+   "source": "runs/V_rattle/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_V_rattle_B7",
+   "value": 17.480096875,
+   "error": 0.3931276638613708,
+   "source": "runs/V_rattle/B7_r*.json: statics.ND_geom",
+   "note": "inserted 18; (mean - inserted)/SE = -1.32"
+  },
+  {
+   "id": "ND_drift_V_rotor_B7",
+   "value": 1.4562624999999996,
+   "error": 0.7964782655998321,
+   "source": "runs/V_rotor/B7_r*.json: statics.ND_bound_drift",
+   "note": "mean of (last - first quarter) over replicas, SE over replicas"
+  },
+  {
+   "id": "ND_geom_mean_V_rotor_B7",
+   "value": 16.84404375,
+   "error": 0.45692701728218676,
+   "source": "runs/V_rotor/B7_r*.json: statics.ND_geom",
+   "note": "inserted 18; (mean - inserted)/SE = -2.53"
+  },
+  {
+   "id": "runs_with_abs_drift_z_gt_3",
+   "value": 29,
+   "error": null,
+   "source": "runs/*/*.json: statics.ND_bound_drift value/se",
+   "note": ""
+  },
+  {
+   "id": "runs_with_drift_z_gt_plus3",
+   "value": 12,
+   "error": null,
+   "source": "runs/*/*.json: statics.ND_bound_drift value/se",
+   "note": ""
+  },
+  {
+   "id": "runs_with_finite_drift_z",
+   "value": 211,
+   "error": null,
+   "source": "runs/*/*.json (B20 runs have se = 0)",
+   "note": ""
+  },
+  {
+   "id": "drift_SD_over_SE_median_A_thermo",
+   "value": 1.6499511686645105,
+   "error": null,
+   "source": "runs/A_thermo/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_B_emd",
+   "value": 1.3471304703850349,
+   "error": null,
+   "source": "runs/B_emd/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_B_emd_density",
+   "value": 1.3568707763277115,
+   "error": null,
+   "source": "runs/B_emd_density/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_B_emd_size256",
+   "value": 0.9388650330096197,
+   "error": null,
+   "source": "runs/B_emd_size256/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_V_dt",
+   "value": 0.7098971233542035,
+   "error": null,
+   "source": "runs/V_dt/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_V_rattle",
+   "value": 1.7364870560770838,
+   "error": null,
+   "source": "runs/V_rattle/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_median_V_rotor",
+   "value": 1.19397663517711,
+   "error": null,
+   "source": "runs/V_rotor/*.json: ND_bound_drift",
+   "note": "median over cells (n > 2, T = 0.9 excluded) of SD(drift over replicas) / rms(per-run SE); 1 if the SEs are right"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B6.5_Temperature1.05",
+   "value": 1.0449126986303092,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B6.5_Temperature1.05",
+   "value": 0.5324488781459881,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B6.5_Temperature1.0",
+   "value": 1.7202992588349524,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B6.5_Temperature1.0",
+   "value": 0.8658858512285924,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B6.5_Temperature1.1",
+   "value": 1.2855125552709386,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B6.5_Temperature1.1",
+   "value": 1.2257612863166543,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B7_Temperature1.05",
+   "value": 1.1463186793258708,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B7_Temperature1.05",
+   "value": 0.5310856707710143,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B7_Temperature1.0",
+   "value": 2.5511539034398405,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B7_Temperature1.0",
+   "value": 1.0669825796085524,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B7_Temperature1.1",
+   "value": 1.5609236508588331,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B7_Temperature1.1",
+   "value": 2.010736569090403,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B8_Temperature1.05",
+   "value": 1.6499511686645105,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B8_Temperature1.05",
+   "value": 1.9333778021712302,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B8_Temperature1.0",
+   "value": 1.8193060537148236,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B8_Temperature1.0",
+   "value": 1.38360402024303,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_A_thermo_B8_Temperature1.1",
+   "value": 1.746832908114802,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_A_thermo_B8_Temperature1.1",
+   "value": 1.2906902834724276,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_B10",
+   "value": 1.8906886121617548,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_B10",
+   "value": 2.6948785235449524,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_B6.5",
+   "value": 0.5270204964388979,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_B6.5",
+   "value": 2.7146256629461964,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_B7",
+   "value": 1.3471304703850349,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_B7",
+   "value": 0.9440730564800958,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_B8",
+   "value": 1.0322473729916244,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_B8",
+   "value": 1.3437252378002298,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_B9",
+   "value": 2.08924351433953,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_B9",
+   "value": 1.7373046462352566,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_density_B7_Density0.01",
+   "value": 1.794736018925875,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_density_B7_Density0.01",
+   "value": 0.8238317629541285,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_density_B7_Density0.03",
+   "value": 0.9190055337295481,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_density_B7_Density0.03",
+   "value": 1.6189967209931722,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_B_emd_size256_B7",
+   "value": 0.9388650330096197,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_B_emd_size256_B7",
+   "value": 2.586277379371944,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_V_dt_B7",
+   "value": 0.7098971233542035,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_V_dt_B7",
+   "value": 3.4693586468668887,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_V_rattle_B7",
+   "value": 1.7364870560770838,
+   "error": null,
+   "source": "runs/V_rattle/B7_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_V_rattle_B7",
+   "value": 0.9582925950857939,
+   "error": null,
+   "source": "runs/V_rattle/B7_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_V_rotor_B7",
+   "value": 1.19397663517711,
+   "error": null,
+   "source": "runs/V_rotor/B7_r*.json: ND_bound_drift",
+   "note": "SD(drift over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "ND_SD_over_SE_V_rotor_B7",
+   "value": 1.4926817072909024,
+   "error": null,
+   "source": "runs/V_rotor/B7_r*.json: ND_geom",
+   "note": "SD(<N_D> over replicas) / rms(per-run SE)"
+  },
+  {
+   "id": "drift_SD_over_SE_min_over_cells",
+   "value": 0.5270204964388979,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "drift_SD_over_SE_max_over_cells",
+   "value": 2.5511539034398405,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "drift_SD_over_SE_median_over_cells",
+   "value": 1.454027060621934,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "ND_SD_over_SE_min_over_cells",
+   "value": 0.5310856707710143,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "ND_SD_over_SE_max_over_cells",
+   "value": 3.4693586468668887,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "ND_SD_over_SE_median_over_cells",
+   "value": 1.3636646290216299,
+   "error": null,
+   "source": "runs/*/*.json",
+   "note": "cells with n > 2, T != 0.9, reactive"
+  },
+  {
+   "id": "ND_geom_mean_B_emd_reactive_all",
+   "value": 48.16141928571429,
+   "error": 0.4391841034758527,
+   "source": "runs/B_emd/B{6.5,7,8,9,10}_r*.json: statics.ND_geom",
+   "note": "35 runs; B20 keeps the inserted 49 exactly; (mean - 49)/SE = -1.91"
+  },
+  {
+   "id": "S_kmin_A_thermo_B6.5_Temperature0.95",
+   "value": 1.4873379449714486,
+   "error": 0.007099105865166963,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.505+-0.01, second half 1.470+-0.017; max over runs 1.51"
+  },
+  {
+   "id": "S_growth_A_thermo_B6.5_Temperature0.95",
+   "value": -0.03505598407212821,
+   "error": 0.02416327708294657,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B6.5_Temperature0.95",
+   "value": 1.136746938625688,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature0.95_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B6.5_Temperature0.9",
+   "value": 94.89868758565122,
+   "error": 35.72152940462287,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: structure S(0.1692) whole run",
+   "note": "first half 28.537+-15, second half 161.260+-57; max over runs 204"
+  },
+  {
+   "id": "S_growth_A_thermo_B6.5_Temperature0.9",
+   "value": 132.72247671032372,
+   "error": 44.34467114953511,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B6.5_Temperature0.9",
+   "value": 1.3088430685397467,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature0.9_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B6.5_Temperature1.05",
+   "value": 1.2773730057836694,
+   "error": 0.00748987085754959,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.281+-0.004, second half 1.274+-0.011; max over runs 1.3"
+  },
+  {
+   "id": "S_growth_A_thermo_B6.5_Temperature1.05",
+   "value": -0.006483431436052012,
+   "error": 0.00810925155797842,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B6.5_Temperature1.05",
+   "value": 1.065639484144675,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.05_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B6.5_Temperature1.0",
+   "value": 1.3441553288375792,
+   "error": 0.00564838653181874,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.351+-0.0075, second half 1.338+-0.018; max over runs 1.36"
+  },
+  {
+   "id": "S_growth_A_thermo_B6.5_Temperature1.0",
+   "value": -0.01316034760522363,
+   "error": 0.02481053927068858,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B6.5_Temperature1.0",
+   "value": 1.094415654093668,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.0_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_A_thermo_B6.5_Temperature1.0",
+   "value": 1.378836588965357,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_A_thermo_B6.5_Temperature1.1",
+   "value": 1.202426407771723,
+   "error": 0.003300226779245823,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.198+-0.0059, second half 1.207+-0.0063; max over runs 1.21"
+  },
+  {
+   "id": "S_growth_A_thermo_B6.5_Temperature1.1",
+   "value": 0.008464319728877068,
+   "error": 0.010229992600515388,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B6.5_Temperature1.1",
+   "value": 1.0475685579492264,
+   "error": null,
+   "source": "runs/A_thermo/B6.5_Temperature1.1_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B7_Temperature0.95",
+   "value": 1.4766741250654152,
+   "error": 0.00968091961946705,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.481+-0.0078, second half 1.472+-0.018; max over runs 1.51"
+  },
+  {
+   "id": "S_growth_A_thermo_B7_Temperature0.95",
+   "value": -0.00907001335529086,
+   "error": 0.02004238273505852,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B7_Temperature0.95",
+   "value": 1.1371360426204717,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature0.95_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B7_Temperature0.9",
+   "value": 12.098869979255625,
+   "error": 9.562219476833754,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: structure S(0.1692) whole run",
+   "note": "first half 2.066+-0.26, second half 22.131+-19; max over runs 59.8"
+  },
+  {
+   "id": "S_growth_A_thermo_B7_Temperature0.9",
+   "value": 20.065084400835232,
+   "error": 18.59880935673682,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B7_Temperature0.9",
+   "value": 1.2138244332243489,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature0.9_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B7_Temperature1.05",
+   "value": 1.2582376504235484,
+   "error": 0.009448158317740436,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.256+-0.011, second half 1.260+-0.015; max over runs 1.28"
+  },
+  {
+   "id": "S_growth_A_thermo_B7_Temperature1.05",
+   "value": 0.0036680563064331504,
+   "error": 0.01804116812696987,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B7_Temperature1.05",
+   "value": 1.0655362383756246,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.05_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B7_Temperature1.0",
+   "value": 1.3569436262411123,
+   "error": 0.01152411505003106,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.371+-0.02, second half 1.343+-0.0079; max over runs 1.39"
+  },
+  {
+   "id": "S_growth_A_thermo_B7_Temperature1.0",
+   "value": -0.027271616706477264,
+   "error": 0.02066720646159381,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B7_Temperature1.0",
+   "value": 1.0945521147041106,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.0_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_A_thermo_B7_Temperature1.0",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_A_thermo_B7_Temperature1.1",
+   "value": 1.2321486915337116,
+   "error": 0.011855391942770487,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.235+-0.021, second half 1.229+-0.0083; max over runs 1.26"
+  },
+  {
+   "id": "S_growth_A_thermo_B7_Temperature1.1",
+   "value": -0.005930133714259693,
+   "error": 0.02043330815604353,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B7_Temperature1.1",
+   "value": 1.0470424357876678,
+   "error": null,
+   "source": "runs/A_thermo/B7_Temperature1.1_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B8_Temperature0.95",
+   "value": 1.4988543705226396,
+   "error": 0.02081397504650274,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.488+-0.026, second half 1.509+-0.018; max over runs 1.58"
+  },
+  {
+   "id": "S_growth_A_thermo_B8_Temperature0.95",
+   "value": 0.021085512983574084,
+   "error": 0.016266743998126998,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B8_Temperature0.95",
+   "value": 1.138646389923747,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature0.95_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B8_Temperature0.9",
+   "value": 27.811481572580586,
+   "error": 17.63946080610606,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: structure S(0.1692) whole run",
+   "note": "first half 11.197+-7.8, second half 44.426+-28; max over runs 105"
+  },
+  {
+   "id": "S_growth_A_thermo_B8_Temperature0.9",
+   "value": 33.22944668566048,
+   "error": 21.107251302505826,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B8_Temperature0.9",
+   "value": 1.2275562265193192,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature0.9_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B8_Temperature1.05",
+   "value": 1.285815891728799,
+   "error": 0.009876948592750212,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.292+-0.015, second half 1.279+-0.0099; max over runs 1.31"
+  },
+  {
+   "id": "S_growth_A_thermo_B8_Temperature1.05",
+   "value": -0.013265635217925379,
+   "error": 0.01622811826985445,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B8_Temperature1.05",
+   "value": 1.0625429619873235,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.05_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_A_thermo_B8_Temperature1.0",
+   "value": 1.3827323272153504,
+   "error": 0.014447216086413793,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.388+-0.028, second half 1.378+-0.0091; max over runs 1.42"
+  },
+  {
+   "id": "S_growth_A_thermo_B8_Temperature1.0",
+   "value": -0.010264165087851959,
+   "error": 0.030211164801415582,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B8_Temperature1.0",
+   "value": 1.0970280830671353,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.0_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_A_thermo_B8_Temperature1.0",
+   "value": 1.378515850662056,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_A_thermo_B8_Temperature1.1",
+   "value": 1.2446649746204175,
+   "error": 0.00921667188952681,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.242+-0.014, second half 1.247+-0.015; max over runs 1.27"
+  },
+  {
+   "id": "S_growth_A_thermo_B8_Temperature1.1",
+   "value": 0.005649663007618007,
+   "error": 0.02331243434786374,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_A_thermo_B8_Temperature1.1",
+   "value": 1.051712256174831,
+   "error": null,
+   "source": "runs/A_thermo/B8_Temperature1.1_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_kmin_B_emd_B10",
+   "value": 1.362813769107138,
+   "error": 0.00599798140415844,
+   "source": "runs/B_emd/B10_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.361+-0.015, second half 1.364+-0.0076; max over runs 1.4"
+  },
+  {
+   "id": "S_growth_B_emd_B10",
+   "value": 0.003172875986052378,
+   "error": 0.020515797690847076,
+   "source": "runs/B_emd/B10_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B10",
+   "value": 1.0939466576703762,
+   "error": null,
+   "source": "runs/B_emd/B10_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B10",
+   "value": 1.3783630005042211,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_B20",
+   "value": 1.350933363333678,
+   "error": 0.0038553925720161107,
+   "source": "runs/B_emd/B20_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.338+-0.0079, second half 1.364+-0.0073; max over runs 1.36"
+  },
+  {
+   "id": "S_growth_B_emd_B20",
+   "value": 0.026185312604245153,
+   "error": 0.013027661867931476,
+   "source": "runs/B_emd/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B20",
+   "value": 1.0955364711092697,
+   "error": null,
+   "source": "runs/B_emd/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_B6.5",
+   "value": 1.3476635310989686,
+   "error": 0.010581231382571145,
+   "source": "runs/B_emd/B6.5_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.343+-0.0094, second half 1.353+-0.012; max over runs 1.39"
+  },
+  {
+   "id": "S_growth_B_emd_B6.5",
+   "value": 0.010271135732115497,
+   "error": 0.006287749956213964,
+   "source": "runs/B_emd/B6.5_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B6.5",
+   "value": 1.0912014648763626,
+   "error": null,
+   "source": "runs/B_emd/B6.5_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B6.5",
+   "value": 1.378836588965357,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_B7",
+   "value": 1.3581517220887918,
+   "error": 0.013100116085662845,
+   "source": "runs/B_emd/B7_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.368+-0.019, second half 1.348+-0.014; max over runs 1.42"
+  },
+  {
+   "id": "S_growth_B_emd_B7",
+   "value": -0.020582417341343966,
+   "error": 0.020258880620358903,
+   "source": "runs/B_emd/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B7",
+   "value": 1.0920091383991304,
+   "error": null,
+   "source": "runs/B_emd/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_B8",
+   "value": 1.3754367530661942,
+   "error": 0.010271623253438951,
+   "source": "runs/B_emd/B8_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.379+-0.011, second half 1.372+-0.016; max over runs 1.41"
+  },
+  {
+   "id": "S_growth_B_emd_B8",
+   "value": -0.006287932731507485,
+   "error": 0.017282564697576767,
+   "source": "runs/B_emd/B8_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B8",
+   "value": 1.096101780314374,
+   "error": null,
+   "source": "runs/B_emd/B8_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B8",
+   "value": 1.378515850662056,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_B9",
+   "value": 1.356117258354838,
+   "error": 0.009142125701904388,
+   "source": "runs/B_emd/B9_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.371+-0.012, second half 1.341+-0.011; max over runs 1.4"
+  },
+  {
+   "id": "S_growth_B_emd_B9",
+   "value": -0.03026736395123605,
+   "error": 0.013162443499909767,
+   "source": "runs/B_emd/B9_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_B9",
+   "value": 1.0962372727487222,
+   "error": null,
+   "source": "runs/B_emd/B9_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_B9",
+   "value": 1.3784206826529968,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_density_B20_Density0.01",
+   "value": 1.1511828689761816,
+   "error": 0.007439747142353461,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: structure S(0.1343) whole run",
+   "note": "first half 1.137+-0.012, second half 1.165+-0.0076; max over runs 1.18"
+  },
+  {
+   "id": "S_growth_B_emd_density_B20_Density0.01",
+   "value": 0.02834743556669561,
+   "error": 0.012972483443611339,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_density_B20_Density0.01",
+   "value": 1.0487745357253824,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.01_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_density_B20_Density0.01",
+   "value": 1.1590236610103999,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_density_B20_Density0.03",
+   "value": 1.5916439776022608,
+   "error": 0.0081418611204782,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: structure S(0.1937) whole run",
+   "note": "first half 1.604+-0.013, second half 1.580+-0.011; max over runs 1.61"
+  },
+  {
+   "id": "S_growth_B_emd_density_B20_Density0.03",
+   "value": -0.023769881161916844,
+   "error": 0.01691179746116683,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_density_B20_Density0.03",
+   "value": 1.1110741364893906,
+   "error": null,
+   "source": "runs/B_emd_density/B20_Density0.03_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_density_B20_Density0.03",
+   "value": 1.6995661113097804,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_density_B7_Density0.01",
+   "value": 1.1561741746558603,
+   "error": 0.004735381674385309,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: structure S(0.1343) whole run",
+   "note": "first half 1.162+-0.0058, second half 1.151+-0.008; max over runs 1.17"
+  },
+  {
+   "id": "S_growth_B_emd_density_B7_Density0.01",
+   "value": -0.011089018692056399,
+   "error": 0.010160221053753063,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_density_B7_Density0.01",
+   "value": 1.0459968873399899,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.01_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_density_B7_Density0.01",
+   "value": 1.1592014838062337,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_density_B7_Density0.03",
+   "value": 1.6173102099096857,
+   "error": 0.016209754617955454,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: structure S(0.1937) whole run",
+   "note": "first half 1.621+-0.023, second half 1.614+-0.013; max over runs 1.68"
+  },
+  {
+   "id": "S_growth_B_emd_density_B7_Density0.03",
+   "value": -0.006509307963190418,
+   "error": 0.018329203531191548,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_density_B7_Density0.03",
+   "value": 1.1283588664175948,
+   "error": null,
+   "source": "runs/B_emd_density/B7_Density0.03_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_density_B7_Density0.03",
+   "value": 1.7007138070213177,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_size_B20",
+   "value": 1.3660720219354578,
+   "error": 0.017466622217240935,
+   "source": "runs/B_emd_size/B20_r*.json: structure S(0.1066) whole run",
+   "note": "first half 1.369+-0.053, second half 1.363+-0.018; max over runs 1.38"
+  },
+  {
+   "id": "S_growth_B_emd_size_B20",
+   "value": -0.0066860187474693245,
+   "error": 0.07064893167982399,
+   "source": "runs/B_emd_size/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_size_B20",
+   "value": 1.0951490084514457,
+   "error": null,
+   "source": "runs/B_emd_size/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_size_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_size_B7",
+   "value": 1.3457576999956182,
+   "error": 0.026762658782009674,
+   "source": "runs/B_emd_size/B7_r*.json: structure S(0.1066) whole run",
+   "note": "first half 1.375+-0.018, second half 1.316+-0.036; max over runs 1.37"
+  },
+  {
+   "id": "S_growth_B_emd_size_B7",
+   "value": -0.059162358211999,
+   "error": 0.01801717923497181,
+   "source": "runs/B_emd_size/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_size_B7",
+   "value": 1.0960379881084237,
+   "error": null,
+   "source": "runs/B_emd_size/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_size_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_size256_B20",
+   "value": 1.3389529077967934,
+   "error": 0.0027887792375095788,
+   "source": "runs/B_emd_size256/B20_r*.json: structure S(0.2686) whole run",
+   "note": "first half 1.329+-0.0048, second half 1.349+-0.0054; max over runs 1.36"
+  },
+  {
+   "id": "S_growth_B_emd_size256_B20",
+   "value": 0.02065465636504786,
+   "error": 0.008579309858971497,
+   "source": "runs/B_emd_size256/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_size256_B20",
+   "value": 1.0933388835251825,
+   "error": null,
+   "source": "runs/B_emd_size256/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_size256_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_B_emd_size256_B7",
+   "value": 1.3477944077320165,
+   "error": 0.006410699370261958,
+   "source": "runs/B_emd_size256/B7_r*.json: structure S(0.2686) whole run",
+   "note": "first half 1.350+-0.0079, second half 1.346+-0.006; max over runs 1.41"
+  },
+  {
+   "id": "S_growth_B_emd_size256_B7",
+   "value": -0.004501106036599742,
+   "error": 0.005814319866446045,
+   "source": "runs/B_emd_size256/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_B_emd_size256_B7",
+   "value": 1.095999435096899,
+   "error": null,
+   "source": "runs/B_emd_size256/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_B_emd_size256_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_C_hex120_B10",
+   "value": 1.3174792594011524,
+   "error": 0.001023211488564213,
+   "source": "runs/C_hex120/B10_r*.json: structure S(0.5234) whole run",
+   "note": "first half 1.321+-0.00047, second half 1.314+-0.0025; max over runs 1.32"
+  },
+  {
+   "id": "S_growth_C_hex120_B10",
+   "value": -0.007153554318599986,
+   "error": 0.0029822957009498774,
+   "source": "runs/C_hex120/B10_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex120_B10",
+   "value": 1.089111780001304,
+   "error": null,
+   "source": "runs/C_hex120/B10_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex120_B10",
+   "value": 1.3783630005042211,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex120_B10",
+   "value": 1.802408755252108,
+   "error": 0.003819266913356767,
+   "source": "runs/C_hex120/B10_r*.json: structure S(0.0523)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex120_B20",
+   "value": 1.3137358727145474,
+   "error": 0.02146977330976085,
+   "source": "runs/C_hex120/B20_r*.json: structure S(0.5234) whole run",
+   "note": "first half 1.297+-0.0052, second half 1.331+-0.038; max over runs 1.34"
+  },
+  {
+   "id": "S_growth_C_hex120_B20",
+   "value": 0.03366420779191359,
+   "error": 0.032585390914762424,
+   "source": "runs/C_hex120/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex120_B20",
+   "value": 1.0909514424917939,
+   "error": null,
+   "source": "runs/C_hex120/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex120_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex120_B20",
+   "value": 1.7039205286007593,
+   "error": 0.056014862356077444,
+   "source": "runs/C_hex120/B20_r*.json: structure S(0.0523)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex120_B6.5",
+   "value": 1.2875502110457635,
+   "error": 0.013236229299798619,
+   "source": "runs/C_hex120/B6.5_r*.json: structure S(0.5234) whole run",
+   "note": "first half 1.285+-0.012, second half 1.290+-0.014; max over runs 1.3"
+  },
+  {
+   "id": "S_growth_C_hex120_B6.5",
+   "value": 0.0047044219453246106,
+   "error": 0.0022870251478505077,
+   "source": "runs/C_hex120/B6.5_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex120_B6.5",
+   "value": 1.079590150172507,
+   "error": null,
+   "source": "runs/C_hex120/B6.5_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex120_B6.5",
+   "value": 1.378836588965357,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex120_B6.5",
+   "value": 1.6461686689632589,
+   "error": 0.02602848356880993,
+   "source": "runs/C_hex120/B6.5_r*.json: structure S(0.0523)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex120_B7",
+   "value": 1.3221257760229972,
+   "error": 0.002523910333300905,
+   "source": "runs/C_hex120/B7_r*.json: structure S(0.5234) whole run",
+   "note": "first half 1.320+-0.0033, second half 1.324+-0.0083; max over runs 1.32"
+  },
+  {
+   "id": "S_growth_C_hex120_B7",
+   "value": 0.0033650113880026034,
+   "error": 0.011627664424739947,
+   "source": "runs/C_hex120/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex120_B7",
+   "value": 1.0927829425485522,
+   "error": null,
+   "source": "runs/C_hex120/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex120_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex120_B7",
+   "value": 1.7872499948207898,
+   "error": 0.02003579266863253,
+   "source": "runs/C_hex120/B7_r*.json: structure S(0.0523)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_B10",
+   "value": 1.3487673313936763,
+   "error": 0.0033145909934439994,
+   "source": "runs/C_hex240/B10_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.328+-0.004, second half 1.370+-0.011; max over runs 1.35"
+  },
+  {
+   "id": "S_growth_C_hex240_B10",
+   "value": 0.042111164676382984,
+   "error": 0.01455218650597345,
+   "source": "runs/C_hex240/B10_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_B10",
+   "value": 1.1011799806698535,
+   "error": null,
+   "source": "runs/C_hex240/B10_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_B10",
+   "value": 1.3783630005042211,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_B10",
+   "value": 2.0357711009784514,
+   "error": 0.2864059783298401,
+   "source": "runs/C_hex240/B10_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_B20",
+   "value": 1.3048742346298179,
+   "error": 0.015356710566539087,
+   "source": "runs/C_hex240/B20_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.293+-0.0011, second half 1.316+-0.03; max over runs 1.32"
+  },
+  {
+   "id": "S_growth_C_hex240_B20",
+   "value": 0.02317760856030382,
+   "error": 0.028457641703577674,
+   "source": "runs/C_hex240/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_B20",
+   "value": 1.0939278614716168,
+   "error": null,
+   "source": "runs/C_hex240/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_B20",
+   "value": 1.9054460692760573,
+   "error": 0.02480222376547936,
+   "source": "runs/C_hex240/B20_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_B6.5",
+   "value": 1.3139815916447857,
+   "error": 0.006878012117228605,
+   "source": "runs/C_hex240/B6.5_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.302+-0.018, second half 1.326+-0.031; max over runs 1.32"
+  },
+  {
+   "id": "S_growth_C_hex240_B6.5",
+   "value": 0.02422778960654348,
+   "error": 0.049156424538587366,
+   "source": "runs/C_hex240/B6.5_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_B6.5",
+   "value": 1.094271373972186,
+   "error": null,
+   "source": "runs/C_hex240/B6.5_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_B6.5",
+   "value": 1.378836588965357,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_B6.5",
+   "value": 1.930591436036672,
+   "error": 0.09535987805799917,
+   "source": "runs/C_hex240/B6.5_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_B7",
+   "value": 1.3355602073335973,
+   "error": 0.009887087360237244,
+   "source": "runs/C_hex240/B7_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.325+-0.015, second half 1.346+-0.0044; max over runs 1.35"
+  },
+  {
+   "id": "S_growth_C_hex240_B7",
+   "value": 0.02175912381279088,
+   "error": 0.011058956264744846,
+   "source": "runs/C_hex240/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_B7",
+   "value": 1.0901984498845967,
+   "error": null,
+   "source": "runs/C_hex240/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_B7",
+   "value": 1.8119577650924248,
+   "error": 0.037119686531440925,
+   "source": "runs/C_hex240/B7_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_flux2_B20",
+   "value": 1.3200192046696215,
+   "error": 0.016404827886933204,
+   "source": "runs/C_hex240_flux2/B20_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.313+-0.013, second half 1.327+-0.02; max over runs 1.34"
+  },
+  {
+   "id": "S_growth_C_hex240_flux2_B20",
+   "value": 0.013957615150947178,
+   "error": 0.0074914051046331975,
+   "source": "runs/C_hex240_flux2/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_flux2_B20",
+   "value": 1.093927855912329,
+   "error": null,
+   "source": "runs/C_hex240_flux2/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_flux2_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_flux2_B20",
+   "value": 3.7944257016749425,
+   "error": 0.09032993436278035,
+   "source": "runs/C_hex240_flux2/B20_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex240_flux2_B7",
+   "value": 1.327891910960003,
+   "error": 0.0038738012782075777,
+   "source": "runs/C_hex240_flux2/B7_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.333+-0.016, second half 1.323+-0.0083; max over runs 1.33"
+  },
+  {
+   "id": "S_growth_C_hex240_flux2_B7",
+   "value": -0.010701528747208866,
+   "error": 0.02441964769659022,
+   "source": "runs/C_hex240_flux2/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex240_flux2_B7",
+   "value": 1.0917942284361932,
+   "error": null,
+   "source": "runs/C_hex240_flux2/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex240_flux2_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex240_flux2_B7",
+   "value": 3.7601599289935743,
+   "error": 0.22517670392970102,
+   "source": "runs/C_hex240_flux2/B7_r*.json: structure S(0.0262)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex480_B10",
+   "value": 1.3270186182478827,
+   "error": 0.0006285975130519983,
+   "source": "runs/C_hex480/B10_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.325+-0.0053, second half 1.329+-0.004; max over runs 1.33"
+  },
+  {
+   "id": "S_growth_C_hex480_B10",
+   "value": 0.0030744146327161825,
+   "error": 0.009352466276719262,
+   "source": "runs/C_hex480/B10_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex480_B10",
+   "value": 1.0893298848866697,
+   "error": null,
+   "source": "runs/C_hex480/B10_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex480_B10",
+   "value": 1.3783630005042211,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex480_B10",
+   "value": 2.9185086019991866,
+   "error": 0.12345678319624363,
+   "source": "runs/C_hex480/B10_r*.json: structure S(0.0131)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex480_B20",
+   "value": 1.310773406679775,
+   "error": 0.0018034541197814444,
+   "source": "runs/C_hex480/B20_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.309+-0.0016, second half 1.312+-0.002; max over runs 1.31"
+  },
+  {
+   "id": "S_growth_C_hex480_B20",
+   "value": 0.0027775600169615,
+   "error": 0.0004054092632734818,
+   "source": "runs/C_hex480/B20_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex480_B20",
+   "value": 1.0939280141992476,
+   "error": null,
+   "source": "runs/C_hex480/B20_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex480_B20",
+   "value": 1.378188193026835,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex480_B20",
+   "value": 2.2882783439055014,
+   "error": 0.19227572355000766,
+   "source": "runs/C_hex480/B20_r*.json: structure S(0.0131)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex480_B7",
+   "value": 1.317295338273499,
+   "error": 0.006450865013970297,
+   "source": "runs/C_hex480/B7_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.316+-0.017, second half 1.319+-0.0045; max over runs 1.32"
+  },
+  {
+   "id": "S_growth_C_hex480_B7",
+   "value": 0.0033083014245904874,
+   "error": 0.021913425039503442,
+   "source": "runs/C_hex480/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex480_B7",
+   "value": 1.095176649664892,
+   "error": null,
+   "source": "runs/C_hex480/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex480_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex480_B7",
+   "value": 2.3500329421302597,
+   "error": 0.01829508105876365,
+   "source": "runs/C_hex480/B7_r*.json: structure S(0.0131)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex960_B10",
+   "value": 1.293159758551049,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.290+-nan, second half 1.297+-nan; max over runs 1.29"
+  },
+  {
+   "id": "S_growth_C_hex960_B10",
+   "value": 0.0068269680115895515,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex960_B10",
+   "value": 1.082092486534077,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex960_B10",
+   "value": 1.3783630005042211,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex960_B10",
+   "value": 3.368113036231652,
+   "error": null,
+   "source": "runs/C_hex960/B10_r*.json: structure S(0.0065)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_C_hex960_B7",
+   "value": 1.3386329508688093,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: structure S(0.5236) whole run",
+   "note": "first half 1.327+-nan, second half 1.350+-nan; max over runs 1.34"
+  },
+  {
+   "id": "S_growth_C_hex960_B7",
+   "value": 0.022874276066935817,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_C_hex960_B7",
+   "value": 1.100452486348098,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_C_hex960_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_min_HEX_C_hex960_B7",
+   "value": 2.996323028265419,
+   "error": null,
+   "source": "runs/C_hex960/B7_r*.json: structure S(0.0065)",
+   "note": "smallest k along z: carries the imposed temperature/density profile"
+  },
+  {
+   "id": "S_kmin_V_dt_B7",
+   "value": 1.3579979212564477,
+   "error": 0.01119916706880864,
+   "source": "runs/V_dt/B7_r*.json: structure S(0.1692) whole run",
+   "note": "first half 1.363+-0.016, second half 1.353+-0.014; max over runs 1.39"
+  },
+  {
+   "id": "S_growth_V_dt_B7",
+   "value": -0.0100716212393403,
+   "error": 0.018789992768808526,
+   "source": "runs/V_dt/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_V_dt_B7",
+   "value": 1.0942694209744905,
+   "error": null,
+   "source": "runs/V_dt/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_V_dt_B7",
+   "value": 1.378691162603205,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_V_rattle_B7",
+   "value": 1.628396258911014,
+   "error": 0.012594322796144886,
+   "source": "runs/V_rattle/B7_r*.json: structure S(0.3075) whole run",
+   "note": "first half 1.638+-0.017, second half 1.618+-0.019; max over runs 1.7"
+  },
+  {
+   "id": "S_growth_V_rattle_B7",
+   "value": -0.02009691717198024,
+   "error": 0.02660367716941591,
+   "source": "runs/V_rattle/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_V_rattle_B7",
+   "value": 1.1357668263234677,
+   "error": null,
+   "source": "runs/V_rattle/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_V_rattle_B7",
+   "value": 1.7007138070213177,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kmin_V_rotor_B7",
+   "value": 1.6126742499125453,
+   "error": 0.01467866565253563,
+   "source": "runs/V_rotor/B7_r*.json: structure S(0.3075) whole run",
+   "note": "first half 1.598+-0.014, second half 1.627+-0.021; max over runs 1.71"
+  },
+  {
+   "id": "S_growth_V_rotor_B7",
+   "value": 0.02913346262098833,
+   "error": 0.020174873186968905,
+   "source": "runs/V_rotor/B7_r*.json: structure, second - first half",
+   "note": ""
+  },
+  {
+   "id": "S_ideal_mixture_V_rotor_B7",
+   "value": 1.1308265126286499,
+   "error": null,
+   "source": "runs/V_rotor/B7_r*.json: ND_geom; summaries: geom_pair_r_mean",
+   "note": "[N_M + 2N_D(1 + sinc(k d))]/N"
+  },
+  {
+   "id": "S_virial_estimate_V_rotor_B7",
+   "value": 1.7007138070213177,
+   "error": null,
+   "source": "data/family_geometry.json: B2_T1",
+   "note": "1/(1 + 2 B2 rho), second-virial compressibility estimate"
+  },
+  {
+   "id": "S_kz_excess_C_hex240_B7",
+   "value": 0.47639755775882753,
+   "error": 0.03841387281518748,
+   "source": "runs/C_hex240/B7_r*.json: structure",
+   "note": "S(k_z,min) - S(2pi/Lx)"
+  },
+  {
+   "id": "S_kz_excess_C_hex240_flux2_B7",
+   "value": 2.4322680180335716,
+   "error": 0.2252100227098858,
+   "source": "runs/C_hex240_flux2/B7_r*.json: structure",
+   "note": "S(k_z,min) - S(2pi/Lx)"
+  },
+  {
+   "id": "S_kz_excess_ratio_flux2_over_flux1_B7",
+   "value": 5.1055425839628,
+   "error": 0.6268650519602587,
+   "source": "runs/C_hex240*/*.json",
+   "note": "4 expected for a profile amplitude proportional to the flux"
+  },
+  {
+   "id": "S_kz_excess_C_hex240_B20",
+   "value": 0.6005718346462394,
+   "error": 0.02917154200822031,
+   "source": "runs/C_hex240/B20_r*.json: structure",
+   "note": "S(k_z,min) - S(2pi/Lx)"
+  },
+  {
+   "id": "S_kz_excess_C_hex240_flux2_B20",
+   "value": 2.474406497005321,
+   "error": 0.09180749108860402,
+   "source": "runs/C_hex240_flux2/B20_r*.json: structure",
+   "note": "S(k_z,min) - S(2pi/Lx)"
+  },
+  {
+   "id": "S_kz_excess_ratio_flux2_over_flux1_B20",
+   "value": 4.120084150237989,
+   "error": 0.25182954308334776,
+   "source": "runs/C_hex240*/*.json",
+   "note": "4 expected for a profile amplitude proportional to the flux"
+  },
+  {
+   "id": "FLAG_lines_total",
+   "value": 1163,
+   "error": null,
+   "source": "runs/*/*.txt",
+   "note": ""
+  },
+  {
+   "id": "FLAG_lines_excluding_T_header",
+   "value": 1090,
+   "error": null,
+   "source": "runs/*/*.txt",
+   "note": "the 'T nominal ... T measured' header repeats the T_meas FLAG"
+  },
+  {
+   "id": "runs_with_any_FLAG",
+   "value": 198,
+   "error": null,
+   "source": "runs/*/*.txt",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_ND_geom",
+   "value": 198,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_ND_bound",
+   "value": 197,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_U_per_N",
+   "value": 189,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_K_geom",
+   "value": 198,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_K_bound",
+   "value": 197,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_P",
+   "value": 5,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_T measured (header)",
+   "value": 73,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_T_meas",
+   "value": 73,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_T_trans",
+   "value": 25,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "FLAG_count_T_rot",
+   "value": 8,
+   "error": null,
+   "source": "runs/*/*.txt: 'FLAG tau_int > T/40'",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: ND_geom",
+   "value": 198,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: ND_bound",
+   "value": 197,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: U_per_N",
+   "value": 189,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: K_geom",
+   "value": 198,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: K_bound",
+   "value": 197,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: P",
+   "value": 5,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_ND_bound drifts (> 3 SE)",
+   "value": 29,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: T_meas",
+   "value": 73,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_zeta_full lags capped at T_run/10",
+   "value": 83,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: T_trans",
+   "value": 25,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "WARNING_count_tau_int > T/40: T_rot",
+   "value": 8,
+   "error": null,
+   "source": "runs/*/*.txt: WARNING lines",
+   "note": ""
+  },
+  {
+   "id": "hex_txt_files",
+   "value": 28,
+   "error": null,
+   "source": "hex/*/*.txt",
+   "note": ""
+  },
+  {
+   "id": "hex_failures",
+   "value": 2,
+   "error": null,
+   "source": "hex/*/*.txt (no result header)",
+   "note": ""
+  },
+  {
+   "id": "pooled_entries_zero_or_missing_error",
+   "value": 82,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_x_D_reactive",
+   "value": 21,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_K_bound_B20",
+   "value": 9,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_k_d_B20",
+   "value": 9,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_x_D_B20",
+   "value": 9,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_K_bound_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_k_d_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_T_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_L_EE_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_L_ED_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_L_DD_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_eta_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_lambda_eq_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_lambda_EE_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_lambda_0_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_lambda_R_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_h_ED_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_D_12_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_lambda_R_BB_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_h_ED_over_dH_half_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_zeta_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "pooled_zero_error_zeta_full_reactive",
+   "value": 2,
+   "error": null,
+   "source": "pooled/*/*.json",
+   "note": ""
+  },
+  {
+   "id": "run_txt_nan_error_x_D",
+   "value": 134,
+   "error": null,
+   "source": "runs/*/*.txt: '+- nan'",
+   "note": ""
+  },
+  {
+   "id": "run_txt_lines_with_nan_error",
+   "value": 134,
+   "error": null,
+   "source": "runs/*/*.txt: '+- nan'",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_K_bound",
+   "value": 2.908542426129954,
+   "error": 0.10278039372724443,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_K_bound",
+   "value": 3.053211023622174,
+   "error": 0.0903606310631076,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_K_bound",
+   "value": -1.0571063482514924,
+   "error": null,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_k_d",
+   "value": 0.0016258428123147762,
+   "error": 6.228712430039862e-05,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_k_d",
+   "value": 0.001547378823219835,
+   "error": 4.560907658110597e-05,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_k_d",
+   "value": 1.0163700404802762,
+   "error": null,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_T",
+   "value": 1.0000649618509652,
+   "error": 0.0001255379957178841,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_T",
+   "value": 0.9999434760712127,
+   "error": 0.0002116400417722146,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_T",
+   "value": 0.49370067991767563,
+   "error": null,
+   "source": "pooled/V_rotor/V_rotor__B7.json, pooled/V_rattle/V_rattle__B7.json (jackknife)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_ND_geom",
+   "value": 16.84404375,
+   "error": 0.45692701728218676,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_ND_geom",
+   "value": 17.480096875,
+   "error": 0.3931276638613708,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_ND_geom",
+   "value": -1.0552169765883113,
+   "error": null,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_U_per_N",
+   "value": -0.8365536222408243,
+   "error": 0.01640923421685795,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_U_per_N",
+   "value": -0.8600161530178543,
+   "error": 0.014220948859873909,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_U_per_N",
+   "value": 1.080524863777489,
+   "error": null,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_P",
+   "value": 0.023987242211251814,
+   "error": 6.522492399207428e-05,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_P",
+   "value": 0.023901952735674595,
+   "error": 5.4815646813127096e-05,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_P",
+   "value": 1.001049779785592,
+   "error": null,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_u_pair_geom",
+   "value": -8.68081098099055,
+   "error": 0.0007655703311218728,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_u_pair_geom",
+   "value": -8.683665825078961,
+   "error": 0.001178284664871536,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_u_pair_geom",
+   "value": 2.0316974233614045,
+   "error": null,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "V_rotor_S_kmin",
+   "value": 1.6126742499125453,
+   "error": 0.01467866565253563,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rattle_S_kmin",
+   "value": 1.628396258911014,
+   "error": 0.012594322796144886,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": ""
+  },
+  {
+   "id": "V_rotor_minus_rattle_signif_S_kmin",
+   "value": -0.812878588605844,
+   "error": null,
+   "source": "runs/V_ro*/*.json, summaries/V_ro*/*.json (mean +- SE over 16 replicas)",
+   "note": "(rotor - rattle)/combined error"
+  },
+  {
+   "id": "MC_dimers_N256_rho0.03",
+   "value": 17.79,
+   "error": 0.25575596006957746,
+   "source": "data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "mean of the MC seeds, SE = SD/sqrt(n)"
+  },
+  {
+   "id": "MC_K_N256_rho0.03",
+   "value": 3.124587295261092,
+   "error": 0.059422266291810515,
+   "source": "data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "N_D V/(N - 2N_D)^2, error propagated from N_D"
+  },
+  {
+   "id": "V_rotor_K_minus_MC_signif",
+   "value": -1.819760633000836,
+   "error": null,
+   "source": "pooled K_bound vs data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "MD and MC errors combined"
+  },
+  {
+   "id": "V_rotor_ND_minus_MC_signif",
+   "value": -1.8065190450527202,
+   "error": null,
+   "source": "runs ND_geom vs data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "MD and MC errors combined"
+  },
+  {
+   "id": "V_rattle_K_minus_MC_signif",
+   "value": -0.6599852994754334,
+   "error": null,
+   "source": "pooled K_bound vs data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "MD and MC errors combined"
+  },
+  {
+   "id": "V_rattle_ND_minus_MC_signif",
+   "value": -0.6607750479977624,
+   "error": null,
+   "source": "runs ND_geom vs data/finite_density_K.json (densities 0.03, N = 256; seeds 17.31, 18.18, 17.89)",
+   "note": "MD and MC errors combined"
+  },
+  {
+   "id": "V_dt_lambda_0",
+   "value": 0.5725147024242359,
+   "error": 0.015464315960038536,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_lambda_0",
+   "value": 0.5663819784343183,
+   "error": 0.016128371325740753,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_lambda_0",
+   "value": 0.2744643433615213,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_lambda_0",
+   "value": 1.0108278939362982,
+   "error": 0.03967413852118464,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_lambda_0",
+   "value": -0.014437191915064318,
+   "error": 0.05289885136157952,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_lambda_eq",
+   "value": 1.01464586247602,
+   "error": 0.021884678954026383,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_lambda_eq",
+   "value": 1.0080118603570194,
+   "error": 0.019071782896465474,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_lambda_eq",
+   "value": 0.22853162333948313,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_lambda_eq",
+   "value": 1.0065812738717685,
+   "error": 0.028880049229667602,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_lambda_eq",
+   "value": -0.008775031829024726,
+   "error": 0.038506732306223465,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_lambda_R",
+   "value": 0.4421311600517841,
+   "error": 0.023614876073831594,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_lambda_R",
+   "value": 0.4416298819227011,
+   "error": 0.010769917377181797,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_lambda_R",
+   "value": 0.019313477316351527,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_lambda_R",
+   "value": 1.0011350638840393,
+   "error": 0.05878205172430363,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_lambda_R",
+   "value": -0.0015134185120523704,
+   "error": 0.07837606896573818,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_eta",
+   "value": 0.11904429910946501,
+   "error": 0.005236200595994332,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_eta",
+   "value": 0.12308334793152496,
+   "error": 0.0038948229452325568,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_eta",
+   "value": -0.618925424010287,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_eta",
+   "value": 0.9671844413567057,
+   "error": 0.052407089915510824,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_eta",
+   "value": 0.0437540781910591,
+   "error": 0.06987611988734777,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_D_12",
+   "value": 5.138953968460408,
+   "error": 0.16122681645261763,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_D_12",
+   "value": 5.417983394118762,
+   "error": 0.16782939476409772,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_D_12",
+   "value": -1.198967750069202,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_D_12",
+   "value": 0.9484993944497427,
+   "error": 0.04181827632120069,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_D_12",
+   "value": 0.06866747406700968,
+   "error": 0.05575770176160092,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_K_bound",
+   "value": 2.8791929206018323,
+   "error": 0.14312309757407912,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_K_bound",
+   "value": 2.7961874073402515,
+   "error": 0.044358245839056,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_K_bound",
+   "value": 0.5539628376075753,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_K_bound",
+   "value": 1.0296852467912858,
+   "error": 0.05372836646289431,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_K_bound",
+   "value": -0.03958032905504775,
+   "error": 0.07163782195052575,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_k_d",
+   "value": 0.0016092213423853003,
+   "error": 8.692271574548838e-05,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_k_d",
+   "value": 0.0016268310741232002,
+   "error": 2.7673438219560524e-05,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_k_d",
+   "value": -0.19304347326408094,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_k_d",
+   "value": 0.9891754392831531,
+   "error": 0.05601759168969233,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_k_d",
+   "value": 0.01443274762246253,
+   "error": 0.0746901222529231,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_T",
+   "value": 1.0039293620812177,
+   "error": 0.0028325177948707496,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_T",
+   "value": 0.9974032626723212,
+   "error": 0.00273917813087523,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_T",
+   "value": 1.656228841224272,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_T",
+   "value": 1.006543090095185,
+   "error": 0.003963108119844071,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_T",
+   "value": -0.008724120126913407,
+   "error": 0.005284144159792095,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_L_EE",
+   "value": 1.022635350448593,
+   "error": 0.02205700250626569,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_L_EE",
+   "value": 1.0027835733770372,
+   "error": 0.018972862677245746,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_L_EE",
+   "value": 0.6823242613443905,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_L_EE",
+   "value": 1.0197966715835818,
+   "error": 0.029259215171269875,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_L_EE",
+   "value": -0.026395562111442374,
+   "error": 0.0390122868950265,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_L_DD",
+   "value": 0.016749699873968946,
+   "error": 0.0005254962009371454,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_L_DD",
+   "value": 0.01729950908097815,
+   "error": 0.000535875791337453,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_L_DD",
+   "value": -0.732552266782327,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_L_DD",
+   "value": 0.9682182191161857,
+   "error": 0.0426876572227129,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_L_DD",
+   "value": 0.04237570784508578,
+   "error": 0.05691687629695053,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_L_ED",
+   "value": -0.08639373162136076,
+   "error": 0.0021767458152906903,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_L_ED",
+   "value": -0.08718000703252075,
+   "error": 0.002050040124263281,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": ""
+  },
+  {
+   "id": "V_dt_minus_Bemd_signif_L_ED",
+   "value": 0.26295679322920845,
+   "error": null,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "(V_dt - B_emd)/combined error"
+  },
+  {
+   "id": "V_dt_over_Bemd_ratio_L_ED",
+   "value": 0.9909810122994519,
+   "error": 0.034153308892990175,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative errors added in quadrature"
+  },
+  {
+   "id": "dt_bias_production_L_ED",
+   "value": 0.01202531693406413,
+   "error": 0.04553774519065357,
+   "source": "pooled/V_dt/V_dt__B7.json, pooled/B_emd/B_emd__B7.json (jackknife)",
+   "note": "relative bias at dt = 2.5e-4 if the error goes as dt^2: (4/3)(1 - ratio); 1 SE; jackknife over 4 (V_dt) and 7 (B_emd) replicas"
+  },
+  {
+   "id": "V_dt_restore_f_minus_1",
+   "value": 7.3593013230160985e-06,
+   "error": 1.438976444323392e-07,
+   "source": "summaries/V_dt/*.json",
+   "note": ""
+  },
+  {
+   "id": "B_emd_B7_restore_f_minus_1",
+   "value": 5.7022115254274126e-05,
+   "error": 7.876161169824503e-07,
+   "source": "summaries/B_emd/B7_r*.json",
+   "note": ""
+  },
+  {
+   "id": "restore_ratio_dt2.5e-4_over_dt1.25e-4",
+   "value": 7.7483055457911965,
+   "error": 0.18549232808188995,
+   "source": "summaries/V_dt/*.json, summaries/B_emd/B7_r*.json",
+   "note": "dt^2 scaling would give 4; relative SEs over runs added in quadrature"
+  },
+  {
+   "id": "restore_dt_exponent",
+   "value": 2.9538808461334995,
+   "error": 0.03453772702498209,
+   "source": "summaries/V_dt/*.json, summaries/B_emd/B7_r*.json",
+   "note": "log2(ratio): |f - 1| ~ dt^exponent"
+  }
+ ]
+}

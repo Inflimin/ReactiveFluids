@@ -1,0 +1,612 @@
+## 4. HEX non-equilibrium conductivity and the finite-rate (Brokaw) theory
+
+All numbers in this section are computed by `python3 tools/report/hex_finite_rate.py`
+and stored, with error and source file, in `results/christmas2026_report/04_hex.json`.
+Errors are one standard error. For a single HEX run they come from `tools/hex.py` (block
+averages with Sokal's `tau_int`); for two replicas we take the plain mean and the error
+`sqrt(se1^2 + se2^2)/2`; the Green-Kubo inputs are jackknife errors over 7 replicas
+(`pooled/B_emd`). A comparison is quoted as `z` = (difference)/(combined error).
+
+### 4.1 What is measured
+
+In a HEX run (heat-exchange non-equilibrium MD) a box of length `Lz` has a hot slab and a
+cold slab (20 slabs, width `Lz/20`); energy is pumped from the cold to the hot slab at a
+fixed rate, so a heat flux `F` crosses each half of the box (`F Lz = 0.12` in every box, so
+the temperature difference is about the same). `hex.py` folds the two halves onto one
+coordinate `zeta` (0 = hot-slab centre, `Lz/2` = cold-slab centre) and reports three
+conductivities, all `F` divided by a temperature gradient:
+
+* `lambda_interior`: `F / |dT/dzeta|` from a straight-line fit to the interior, leaving out
+  one mean free path (11.3) next to each slab. This removes the temperature jumps at the
+  slabs (Knudsen layers), so for a non-reacting gas it should give the bulk conductivity.
+* `lambda_e2e_edge`: `F (Lz/2 - w) / (T_edge,hot - T_edge,cold)`, the conductance of the
+  whole region between the slab edges, jumps included.
+* `lambda_e2e_slab`: the same with slab-mean temperatures and the slab-centre distance
+  (biased by 15/14 even for pure conduction; kept for comparison).
+* `jump fraction`: (slab-mean temperature minus the interior fit line extrapolated to the
+  slab edge), summed over the hot and the cold slab, as a fraction of the slab-mean
+  temperature difference. It is not a pure temperature jump: for pure conduction with
+  uniform slab sources the parabolic profile inside the slab alone gives 0.0357 (1/28);
+  anything above that is a Knudsen-layer jump at the slab edge or curvature of the profile
+  next to the slab. A negative value means the slab means lie closer together than the
+  extrapolated interior line, which pure conduction cannot produce.
+
+The composition is the fraction of molecules bound in dimers, `x_bound`, in the hot and
+the cold slab and its interior slope `dx_bound/dzeta`. A chemical contribution to the heat
+transport needs dimers to form on the cold side and dissociate on the hot side, so it comes
+with `x_cold > x_hot`.
+
+The finite-rate prediction (`tools/brokaw.py`, DERIVATIONS §7) solves the linearised
+reaction-diffusion-conduction equations on the same periodic cell with the same slab
+sources and analyses the continuum profile with the very same `hex.py` estimators. Inputs
+are taken from the equilibrium runs of the same member (`pooled/B_emd`): `lambda_0`,
+`lambda_R` (Green-Kubo), `D_12`, `k_d`, `x_D`, and `n_s = rho/(1 + x_D)` with
+`rho = 0.02` (`inputs/B_emd`). Input errors are propagated by drawing 400 sets of
+independent normal inputs (seed fixed in the script); the bands are the 16-84 % range.
+Two length scales describe the chemistry:
+
+* chemical relaxation time `tau_chem = 1/(k_d (1 + 4 K n_M))` and the simple penetration
+  length `ell_D = sqrt(D_12 tau_chem)`;
+* Brokaw's penetration length `ell^2 = (lambda_0/lambda_eq) D_12 (1-x_D)/(k_d (1+x_D)^2)`,
+  which is the length that enters the theory; `phi = (Lz/4)/ell` (each quarter of the box
+  is one Brokaw cell) and the Damkohler number `Da = (Lz/4)^2/(D_12 tau_chem)`.
+
+The reaction contributes when `phi >~ 1`: then dimers formed on the cold side cannot diffuse
+back across the cell before they dissociate. For `phi << 1` the gas behaves as frozen
+(`lambda -> lambda_0`), for `phi >> 1` as in local equilibrium (`lambda -> lambda_eq`).
+
+### 4.2 Brokaw inputs and penetration lengths
+
+Source: `results/christmas2026/pooled/B_emd/B_emd__<member>.json` (jackknife over 7
+replicas); `x_D` error from the replica scatter in `results/christmas2026/runs/B_emd/*.json`
+(see the flag below); `n_s` from `results/christmas2026/inputs/B_emd/<member>_r0.json`.
+`tau_chem`, `ell_D` and `ell`: central value and standard deviation over the input samples.
+
+**Table 4.1.** Brokaw inputs, chemical time and penetration lengths.
+
+| member | lambda_0 | lambda_R | lambda_eq | D_12 | k_d (1e-3) | K | x_D | n_s | dH implied by lambda_R | tau_chem | ell_D = sqrt(D_12 tau_chem) | ell (Brokaw) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B6.5 | 0.600 ± 0.021 | 0.435 ± 0.028 | 1.035 ± 0.032 | 5.36 ± 0.09 | 2.6851 ± 0.0672 | 2.77 ± 0.07 | 0.0479 ± 0.0010 | 0.01909 | -10.12 | 310 ± 8 | 41 ± 1 | 32 ± 1 |
+| B7 | 0.566 ± 0.016 | 0.442 ± 0.011 | 1.008 ± 0.019 | 5.42 ± 0.17 | 1.6268 ± 0.0277 | 2.80 ± 0.04 | 0.0483 ± 0.0007 | 0.01908 | -10.11 | 511 ± 9 | 53 ± 1 | 40 ± 1 |
+| B10 | 0.593 ± 0.019 | 0.437 ± 0.057 | 1.030 ± 0.069 | 5.35 ± 0.28 | 0.0879 ± 0.0036 | 2.87 ± 0.09 | 0.0494 ± 0.0013 | 0.01906 | -10.02 | 9419 ± 383 | 225 ± 7 | 174 ± 8 |
+| B20 | 0.566 ± 0.014 | 0.524 ± 0.025 | 1.090 ± 0.020 | 5.57 ± 0.16 | 0.0000 ± 0.0000 | 2.93 ± 0.00 | 0.0503 ± 0.0000 | 0.01904 | -10.68 | inf | inf | inf |
+
+* [measured] Penetration lengths: B6.5 `ell = 32 ± 1` (`ell_D = 41 ± 1`), B7 `ell = 40 ± 1`
+  (`ell_D = 53 ± 1`), B10 `ell = 174 ± 8` (`ell_D = 225 ± 7`); B20 is frozen (`k_d = 0`,
+  no dissociation in any B_emd run), `ell` infinite. The order of magnitude matches the
+  campaign planning estimates (about 40 for B6.5, about 240 for B10, CAMPAIGN.md).
+* [measured] Damkohler numbers (Table 4.4): B6.5 `Da = 0.54` at `Lz = 120` and 2.2 at 240;
+  B7 0.33, 1.3, 5.2 at 120, 240, 480; B10 0.02, 0.07, 0.29, 1.1 at 120 ... 960. So the
+  campaign boxes should span the crossover from frozen to equilibrium for B6.5 and B7, but
+  only reach its beginning for B10.
+* [measured] The `dH` implied by Butler-Brokaw with the Green-Kubo `lambda_R` is about
+  -10.0 to -10.1 for the reactive members, against the family value `dH_vH_T1 = -9.68` for B7.
+  Since `lambda_R ~ dH^2`, this is a ratio `lambda_R / lambda_R(BB)` of 1.100 ± 0.074 (B6.5),
+  1.084 ± 0.043 (B7), 1.048 ± 0.148 (B10) and 1.172 ± 0.066 (B20) (errors combined as if
+  independent, an upper bound), i.e. `lambda_R` is 5-10 % larger than `lambda_R(BB)` for the
+  reactive members (section 03). `brokaw.py` uses `lambda_R` as given; with `lambda_R(BB)`
+  the predicted interior increment of B7 at `Lz = 480` would be 0.295 instead of 0.321
+  (B6.5 at 240: 0.204 instead of 0.225), which does not change any conclusion below.
+* [verified identity] `tau_chem` uses `4 K n_M = 4 x_D/(1 - x_D)` (exact, since
+  `K n_M = n_D/n_M`), so its error comes from `k_d` and `x_D` only. Section 02 quotes
+  `tau_chem(B10) = 9470 ± 400` from per-replica event-counted `k_a` instead of `K k_d`;
+  the difference to 9419 ± 383 here is 0.1 of the error and comes from that choice of
+  estimator.
+
+### 4.3 HEX results per member and box
+
+Source: `results/christmas2026/hex/<group>/<member>_r*.json` (the single runs are in
+Table 4.6 at the end of this section). `n` = number of replicas; `z_rep` = difference of
+the two replicas over their combined error; `z` in the last column = slope over its error.
+A cell in which a replica was analysed on its last third only (`hex.py` NOT STATIONARY)
+would be marked in the `Lz` column; there is none in the present data.
+
+**Table 4.2.** Replica means per box and member.
+
+| Lz | member | n | lambda_interior | z_rep | lambda_e2e_edge | z_rep | lambda_e2e_slab | z_rep | jump fraction | x_cold - x_hot | dx_bound/dzeta (1e-5) | z |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 120 | B6.5 | 2 | 0.488 ± 0.028 | -0.5 | 0.390 ± 0.016 | +1.1 | 0.382 ± 0.012 | +1.4 | 0.30 ± 0.04 | 0.0050 ± 0.0048 | 11.7 ± 9.2 | +1.3 |
+| 120 | B7 | 2 | 0.502 ± 0.041 | -0.3 | 0.373 ± 0.015 | -1.2 | 0.372 ± 0.011 | -0.7 | 0.33 ± 0.05 | 0.0030 ± 0.0049 | 2.6 ± 13.2 | +0.2 |
+| 120 | B10 | 2 | 0.444 ± 0.027 | +1.6 | 0.367 ± 0.012 | +1.4 | 0.362 ± 0.010 | +1.4 | 0.26 ± 0.04 | 0.0034 ± 0.0045 | -1.0 ± 12.2 | -0.1 |
+| 120 | B20 | 2 | 0.524 ± 0.037 | +0.8 | 0.384 ± 0.015 | +0.2 | 0.373 ± 0.012 | -0.1 | 0.36 ± 0.05 | 0.0114 ± 0.0044 | 30.1 ± 10.0 | +3.0 |
+| 240 | B6.5 | 1 | 0.527 ± 0.038 |  | 0.490 ± 0.034 |  | 0.472 ± 0.027 |  | 0.19 ± 0.06 | 0.0023 ± 0.0085 | -2.2 ± 7.0 | -0.3 |
+| 240 | B7 | 2 | 0.654 ± 0.038 | -0.0 | 0.586 ± 0.042 | -1.0 | 0.556 ± 0.036 | -0.8 | 0.24 ± 0.05 | 0.0065 ± 0.0042 | 2.0 ± 5.6 | +0.4 |
+| 240 | B10 | 2 | 0.577 ± 0.053 | -1.5 | 0.504 ± 0.031 | -2.0 | 0.533 ± 0.031 | -1.9 | 0.17 ± 0.05 | 0.0124 ± 0.0053 | 11.7 ± 8.0 | +1.5 |
+| 240 | B20 | 2 | 0.553 ± 0.044 | +1.0 | 0.515 ± 0.027 | +0.9 | 0.491 ± 0.026 | -0.2 | 0.19 ± 0.05 | 0.0023 ± 0.0043 | -0.8 ± 6.4 | -0.1 |
+| 240 (flux2) | B7 | 2 | 0.603 ± 0.025 | -1.1 | 0.515 ± 0.019 | -0.6 | 0.511 ± 0.015 | -0.6 | 0.24 ± 0.02 | 0.0142 ± 0.0068 | 13.6 ± 4.5 | +3.0 |
+| 240 (flux2) | B20 | 2 | 0.554 ± 0.022 | +0.8 | 0.506 ± 0.015 | -0.4 | 0.486 ± 0.012 | +1.3 | 0.21 ± 0.02 | 0.0068 ± 0.0036 | 3.8 ± 4.5 | +0.8 |
+| 480 | B7 | 2 | 0.726 ± 0.057 | +0.6 | 0.691 ± 0.048 | -1.7 | 0.663 ± 0.038 | -1.0 | 0.17 ± 0.07 | 0.0296 ± 0.0055 | 12.0 ± 3.5 | +3.5 |
+| 480 | B10 | 2 | 0.532 ± 0.049 | -1.7 | 0.534 ± 0.039 | -1.5 | 0.559 ± 0.022 | -2.0 | 0.04 ± 0.05 | 0.0129 ± 0.0064 | 7.9 ± 3.1 | +2.5 |
+| 480 | B20 | 2 | 0.623 ± 0.064 | +1.1 | 0.587 ± 0.045 | -0.1 | 0.586 ± 0.037 | +0.9 | 0.15 ± 0.06 | 0.0096 ± 0.0044 | 2.3 ± 3.0 | +0.8 |
+| 960 | B10 | 1 | 0.540 ± 0.065 |  | 0.626 ± 0.043 |  | 0.670 ± 0.054 |  | -0.12 ± 0.09 | 0.0017 ± 0.0071 | -1.1 ± 0.8 | -1.4 |
+
+
+**Error bars.** [measured] Over the 12 replica pairs the rms of `z_rep` is 1.04
+(`lambda_interior`), 1.16 (`lambda_e2e_edge`) and 1.17 (`lambda_e2e_slab`); about 1 is
+expected if the `hex.py` errors are right. So the block errors are realistic on average,
+perhaps 15 % small for the end-to-end estimators.
+
+**Frozen control B20.** [measured] `lambda_interior` of B20 does not depend on `Lz`: the
+weighted mean over 120, 240, 480 is `0.550 ± 0.026` with `chi^2 = 1.8` for 2 degrees of
+freedom, and agrees with the Green-Kubo `lambda_0 = 0.566 ± 0.014` of B20 (`z = -0.6`),
+as expected for a chemically frozen gas. This alone does not validate the interior
+estimator: [measured] B10, which is nearly frozen in these boxes too (`phi <= 0.7` and a
+predicted increment `<= 0.047` up to `Lz = 480`, Table 4.4), has a weighted mean of
+`0.484 ± 0.022` over 120, 240, 480 (`chi^2 = 6.2` for 2 dof), `z = -3.8` below its own
+`lambda_0 = 0.593 ± 0.019`; against its cell prediction in the four boxes
+`chi^2 = 34` for 4 dof. B10 minus B20 (weighted means over the same three boxes) is
+`-0.066 ± 0.034` (`-1.9` sigma). At `Lz = 120` all four members lie below their own
+`lambda_0`: `-0.112 ± 0.035` (B6.5), `-0.064 ± 0.044` (B7), `-0.149 ± 0.033` (B10),
+`-0.043 ± 0.040` (B20). [observation] So the interior estimator in the short boxes is
+probably biased low by a few hundredths to a tenth (Knudsen layers reaching beyond the
+one-mean-free-path margin, or the input `lambda_0`), and the absolute comparison with
+theory is not clean; only the increments over B20 in the same box (Table 4.5) test the
+chemistry, and even they assume the bias is the same for every member, which B10 makes
+doubtful at the 2-sigma level. [measured] The end-to-end estimators of B20 do depend on `Lz`
+(`lambda_e2e_edge` 0.384 ± 0.015, 0.515 ± 0.027, 0.587 ± 0.045 at 120, 240, 480;
+`chi^2 = 32` for 2 dof for a constant), and the jump fractions are 0.36 ± 0.05,
+0.19 ± 0.05, 0.15 ± 0.06, far above the 0.036 of pure conduction. [observation] The jump
+fraction falls with `Lz` for every member and is negative for B10 at 960
+(`-0.12 ± 0.09`) and B10 at 480 (`-0.03 ± 0.05`, replica r0); both are compatible with
+zero within 1.4 sigma, but a negative value cannot come from conduction with a
+temperature jump and would mean curvature of the profile near the slabs or noise in the
+extrapolated edge temperature (it is computed from 2 bins). [observation] With a mean
+free path of 11.3 and a half box of 60 at `Lz = 120`, the temperature jumps at the slabs
+(Knudsen layers) are a large part of the total temperature difference; the end-to-end
+values are therefore not bulk conductivities, and only the interior estimator, or a
+comparison with B20 in the same box, can be used for the chemistry.
+
+**Reactive members.** [measured] B7 rises with `Lz`: `lambda_interior` = 0.502 ± 0.041,
+0.654 ± 0.038, 0.726 ± 0.057 at 120, 240, 480. Compared with B20 in the same box
+(Table 4.5) the increment is `-0.022 ± 0.056`, `+0.101 ± 0.059`, `+0.104 ± 0.085`
+(1.7 and 1.2 standard errors above zero at 240 and 480). [measured] B6.5 shows no
+increment over B20 at 120 (`-0.036 ± 0.047`) or at 240 (`-0.025 ± 0.059`, one replica
+only). [measured] B10 is compatible with B20 in every box (within 1.7 sigma) (`-0.080 ± 0.046`, `+0.024 ± 0.069`,
+`-0.091 ± 0.080` at 120, 240, 480) and its single `Lz = 960` run gives
+`lambda_interior = 0.540 ± 0.065`, i.e. still frozen-like. [observation] Only B7 shows a
+reactive increase with box length, at the 1-2 sigma level; with two replicas per box the
+HEX errors (6-12 %) are as large as the effect at `Lz <= 240`.
+
+**Composition.** [measured] The cold slab is richer in dimers in all 14 (member, Lz)
+cells (Table 4.2, `x_cold - x_hot`). This sign test does not discriminate chemistry: the
+frozen B20 is positive in every box as well, with a weighted mean over 120, 240, 480 of
+`0.0077 ± 0.0025` (3.0 sigma; `chi^2 = 2.4` for 2 dof), and B6.5 and B10 are of the same
+size. The test of chemistry is the member minus B20 in the same box: only B7 at
+`Lz = 480` stands out, `+0.0200 ± 0.0070` (2.8 sigma); all other cells lie within
+1.5 sigma of B20 (`-0.008` to `+0.010`; JSON `x_cold_minus_hot/<group>/<member>_minus_B20`).
+B7 at 480 has `x_cold - x_hot = 0.0296 ± 0.0055` (5.4 sigma from zero) and an interior
+slope `(12.0 ± 3.5) x 1e-5` (3.5 sigma). [hypothesis] In a frozen mixture a composition
+difference can only come from thermal diffusion (Soret effect: the heavier dimers collect
+on the cold side); this is not in the Brokaw model, which assumes
+`J_D = -2 n_s D_12 x'/(1+x)` without a thermal-diffusion term. [measured, a weak test]
+Because `F Lz = 0.12` fixes the temperature difference, a Soret effect predicts the same
+`x_cold - x_hot` in every box (B20 is compatible with that, `chi^2 = 2.4`) and twice the
+value at double flux: `0.0154 ± 0.0051` expected, `0.0068 ± 0.0036` measured for B20
+at flux2 (`z = -1.4`). The data neither establish nor exclude the Soret explanation; a
+Soret coefficient from the equilibrium runs would settle it. Figure: `hex_composition.png`.
+
+![HEX composition](figures/christmas2026/hex_composition.png)
+
+*Figure 4.1.* Left: interior composition slope against `Lz` with the Brokaw prediction
+(lines and bands at the true `Lz`; same flux rule `F Lz = 0.12`; the data points are
+shifted by up to ±4.5 % in `Lz` so that they do not overlap; the B20 prediction is 0,
+thick dashed line). Middle: bound fraction in the cold minus
+the hot slab. Right: folded `x_bound(zeta)` profiles of the `Lz = 480` runs (single
+replicas; `hex.py` gives no per-bin errors, so the scatter between replicas is the guide);
+dotted lines mark the slab edges.
+
+**Temperature.** [measured] Over the 28 HEX runs (including the two that `hex.py`
+rejected) the molecule-averaged temperature `T_measured` (`runs/C_hex*/*.json`) has mean
+`0.9997` (standard error 0.0020) and standard deviation 0.0107 (range 0.9756 to 1.0285).
+The individual offsets from 1 are significant. The largest is `C_hex120/B6.5_r0`,
+`1.0285 ± 0.0051`. Among the reactive runs the most significant is `C_hex240/B10_r0`,
+`1.0116 ± 0.0011` (10.5 sigma); the B20 runs, whose errors are about `1e-4`, are offset by
+up to 76 sigma (`C_hex120/B20_r0`, `0.98819 ± 0.00016`; also `C_hex240/B20_r1` +53 and
+`C_hex120/B20_r1` +47 sigma). [measured] There is no common offset (mean `0.9997 ± 0.0020`),
+unlike the +1 to +3 % of the pilot (PILOT_RESULTS §6). [hypothesis] The longer
+equilibration removed the common offset, but each NVE run keeps its own energy, so
+individual runs sit up to 3 % from `T = 1`. [measured] 16 of the 28 temperatures (all of
+them reactive runs) carry the analyse.py flag `tau_int > T/40` (orange rings in
+Figure 4.2); [hypothesis] the composition, and with it the kinetic energy, relaxes slowly
+in NVE. **Effect on the prediction.** For the frozen part the temperature dependence is
+weak (`lambda_0 ~ sqrt(T)`, 1.5 % for 3 %), but the reactive part is strongly
+temperature dependent: at fixed density `d ln lambda_R / dT = -7.6` (van 't Hoff `x_D`
+with the family `dU`, Butler-Brokaw scaling) and `d ln k_d / dT = E_a = 8.7` (B6.5), 9.3
+(B7) from the A_thermo Arrhenius fit (B10: the B8 value 9.6 assumed). The two partly
+cancel in the cell prediction, because a larger `k_d` shortens `ell` and lets more of
+the smaller `lambda_R` act. Table 4.7 evaluates the predicted increment over B20 at the
+measured mean temperature of each cell ([observation]: a sensitivity estimate with
+assumed `sqrt(T)` scaling of `lambda_0` and `D_12`). For B6.5 at `Lz = 120`
+(`T = 1.0148`) moving everything except `k_d` to the measured temperature lowers the
+predicted increment from 0.090 to 0.083 (`lambda_R` alone falls by about 11 %); with
+`k_d` moved too it is 0.092. With both moved no predicted increment
+changes by more than 0.005 and no `z` by more than 0.1, so the temperature offsets do not
+explain the over-prediction (section 4.5). The `hex.py` `<T>` (bin average of the folded
+profile) lies 0.0017-0.0074 above `T_measured`, as expected for a bin average that gives the
+thin hot region the same weight as the dense cold one. Figure: `hex_temperature.png`.
+
+**Table 4.7.** Temperature sensitivity of the predicted interior increment over B20
+(central inputs; source `results/christmas2026/runs/C_hex*/*.json` for `T`,
+`pooled/B_emd`, `pooled/A_thermo/A_thermo__<member>__Temperature*.json` for `E_a`,
+`data/family_geometry.json` for `dU`). The frozen reference is evaluated at the B20
+temperature of the same box, `lambda_0 sqrt(T_B20)`; `z` uses the errors of Table 4.5.
+
+| Lz | member | T (member, mean of replicas) | T (B20) | dln lambda_R/dT | dln k_d/dT | pred. increment at T = 1 | at measured T, k_d kept at T = 1 | pred. increment at measured T | HEX member - B20 | z (at measured T) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 120 | B6.5 | 1.0148 | 0.9981 | -7.6 | +8.7 | +0.090 | +0.083 | +0.092 | -0.036 ± 0.047 | -2.3 |
+| 120 | B7 | 0.9944 | 0.9981 | -7.6 | +9.3 | +0.059 | +0.061 | +0.058 | -0.022 ± 0.056 | -1.3 |
+| 120 | B10 | 0.9922 | 0.9981 | -7.6 | +9.6 | +0.004 | +0.002 | +0.002 | -0.080 ± 0.046 | -1.5 |
+| 240 | B6.5 | 0.9947 | 1.0022 | -7.6 | +8.7 | +0.225 | +0.233 | +0.227 | -0.025 ± 0.059 | -3.8 |
+| 240 | B7 | 0.9908 | 1.0022 | -7.6 | +9.3 | +0.168 | +0.179 | +0.168 | +0.101 ± 0.059 | -1.1 |
+| 240 | B10 | 1.0100 | 1.0022 | -7.6 | +9.6 | +0.013 | +0.014 | +0.015 | +0.024 ± 0.069 | +0.1 |
+| 480 | B7 | 1.0028 | 1.0030 | -7.6 | +9.3 | +0.321 | +0.314 | +0.316 | +0.104 ± 0.085 | -2.4 |
+| 480 | B10 | 0.9932 | 1.0030 | -7.6 | +9.6 | +0.047 | +0.047 | +0.044 | -0.091 ± 0.080 | -1.6 |
+
+
+![HEX temperatures](figures/christmas2026/hex_temperature.png)
+
+*Figure 4.2.* Mean temperature of every HEX run: `T_measured` with its `tau_int` error
+(circles, coloured by member; open = run rejected by `hex.py`; orange ring = analyse.py
+flag `tau_int > T/40`) and the folded-profile `<T>` of `hex.py` (crosses).
+
+### 4.4 Linear response: double flux
+
+Source: `results/christmas2026/hex/C_hex240/{B7,B20}_r*.json` and
+`results/christmas2026/hex/C_hex240_flux2/{B7,B20}_r*.json`. In linear response the
+conductivities do not change when the flux is doubled and the composition differences
+double; `z` is `(value at 1e-3 - expected multiple x value at 5e-4)` over the combined
+error.
+
+**Table 4.3.** Linear response, `Lz = 240`.
+
+| member | quantity | F = 5e-4 | F = 1e-3 | ratio (expected 1 for lambda, 2 for gradients) | z of difference from linear |
+|---|---|---|---|---|---|
+| B7 | lambda_interior | 0.6539 ± 0.038 | 0.6028 ± 0.025 | 0.92 ± 0.07 | -1.1 |
+| B7 | lambda_e2e_edge | 0.586 ± 0.042 | 0.5155 ± 0.019 | 0.88 ± 0.07 | -1.5 |
+| B7 | lambda_e2e_slab | 0.5556 ± 0.036 | 0.5114 ± 0.015 | 0.92 ± 0.06 | -1.1 |
+| B7 | dx_bound_dzeta (1e-5) | 1.97 ± 5.6 | 13.56 ± 4.5 | – (denominator compatible with 0) | +0.8 |
+| B7 | x_cold_minus_hot | 0.006549 ± 0.0042 | 0.01419 ± 0.0068 | – (denominator compatible with 0) | +0.1 |
+| B20 | lambda_interior | 0.5526 ± 0.044 | 0.5536 ± 0.022 | 1.00 ± 0.09 | +0.0 |
+| B20 | lambda_e2e_edge | 0.5149 ± 0.027 | 0.5064 ± 0.015 | 0.98 ± 0.06 | -0.3 |
+| B20 | lambda_e2e_slab | 0.4909 ± 0.026 | 0.4864 ± 0.012 | 0.99 ± 0.06 | -0.2 |
+| B20 | dx_bound_dzeta (1e-5) | -0.7802 ± 6.4 | 3.785 ± 4.5 | – (denominator compatible with 0) | +0.4 |
+| B20 | x_cold_minus_hot | 0.00232 ± 0.0043 | 0.006763 ± 0.0036 | – (denominator compatible with 0) | +0.2 |
+
+* [measured] B20: all three conductivities agree between the two fluxes (ratios
+  1.00 ± 0.09, 0.98 ± 0.06, 0.99 ± 0.06).
+* [measured] B7: the double-flux conductivities are 8-12 % lower (ratios 0.92 ± 0.07,
+  0.88 ± 0.07, 0.92 ± 0.06; `z = -1.1, -1.5, -1.1`), not significant. [observation] All
+  three point the same way, but they come from the same profiles and are strongly
+  correlated, so this is one 1-1.5 sigma deviation, not three. The composition responses
+  are too noisy to test the doubling: the single-flux values are compatible with zero, so
+  no ratio is quoted; the differences from exact doubling are `z = +0.8, +0.1` (B7) and
+  `+0.4, +0.2` (B20).
+* Conclusion [observation]: the data are consistent with linear response. At 2 sigma they
+  exclude only departures larger than about 12-18 % for B20 (largest allowed
+  `|1 - ratio| + 2 se`: 0.18, 0.14, 0.12) and about 21-26 % for B7 (0.21, 0.26, 0.21).
+  A non-linearity of order 10 % at `F Lz = 0.12` therefore cannot be excluded with two
+  replicas.
+
+![HEX linear response](figures/christmas2026/hex_linear_response.png)
+
+*Figure 4.3.* Conductivities at `Lz = 240` with flux `5e-4` (circles) and `1e-3` (squares),
+replica means.
+
+### 4.5 HEX against the Brokaw finite-rate theory
+
+Source: prediction from `tools/brokaw.py` (`hex_view`) with the inputs of Table 4.1;
+HEX values from Table 4.2. Predictions are central value ± standard deviation over the
+input samples; `z` = (HEX - prediction)/(combined error). Lz = 1920 and 3840 are theory only.
+
+**Table 4.4.** Brokaw continuum cell against HEX.
+
+| member | Lz | phi = (Lz/4)/ell | Da | lambda* two-plate | pred. interior | HEX interior | z | pred. e2e_edge | HEX e2e_edge | z | pred. dx_bound/dzeta (1e-5) | HEX dx_bound/dzeta (1e-5) | z |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B6.5 | 120 | 0.95 | 0.54 | 0.661 | 0.690 ± 0.022 | 0.488 ± 0.028 | -5.6 | 0.667 ± 0.021 | 0.390 ± 0.016 | -10.5 | 24.0 ± 1.2 | 11.7 ± 9.2 | -1.3 |
+| B6.5 | 240 | 1.89 | 2.17 | 0.758 | 0.825 ± 0.026 | 0.527 ± 0.038 | -6.5 | 0.776 ± 0.024 | 0.490 ± 0.034 | -6.9 | 25.1 ± 0.9 | -2.2 ± 7.0 | -3.9 |
+| B6.5 | 480 | 3.79 | 8.66 | 0.869 | 0.962 ± 0.032 | – |  | 0.901 ± 0.028 | – |  | 17.3 ± 0.5 | – |  |
+| B6.5 | 960 | 7.58 | 34.66 | 0.945 | 1.019 ± 0.034 | – |  | 0.982 ± 0.032 | – |  | 9.5 ± 0.2 | – |  |
+| B6.5 | 1920 | 15.15 | 138.63 | 0.988 | 1.033 ± 0.035 | – |  | 1.018 ± 0.034 | – |  | 4.8 ± 0.1 | – |  |
+| B6.5 | 3840 | 30.31 | 554.52 | 1.011 | 1.035 ± 0.035 | – |  | 1.031 ± 0.035 | – |  | 2.4 ± 0.1 | – |  |
+| B7 | 120 | 0.75 | 0.33 | 0.607 | 0.625 ± 0.017 | 0.502 ± 0.041 | -2.8 | 0.611 ± 0.017 | 0.373 ± 0.015 | -10.7 | 17.1 ± 0.9 | 2.6 ± 13.2 | -1.1 |
+| B7 | 240 | 1.49 | 1.30 | 0.685 | 0.734 ± 0.017 | 0.654 ± 0.038 | -1.9 | 0.698 ± 0.017 | 0.586 ± 0.042 | -2.5 | 20.8 ± 0.9 | 2.0 ± 5.6 | -3.3 |
+| B7 | 480 | 2.98 | 5.20 | 0.800 | 0.887 ± 0.019 | 0.726 ± 0.057 | -2.7 | 0.828 ± 0.018 | 0.691 ± 0.048 | -2.7 | 16.5 ± 0.5 | 12.0 ± 3.5 | -1.3 |
+| B7 | 960 | 5.96 | 20.81 | 0.891 | 0.977 ± 0.020 | – |  | 0.929 ± 0.019 | – |  | 9.6 ± 0.2 | – |  |
+| B7 | 1920 | 11.92 | 83.23 | 0.946 | 1.003 ± 0.020 | – |  | 0.981 ± 0.020 | – |  | 5.0 ± 0.1 | – |  |
+| B7 | 3840 | 23.85 | 332.92 | 0.976 | 1.007 ± 0.020 | – |  | 1.000 ± 0.020 | – |  | 2.5 ± 0.1 | – |  |
+| B10 | 120 | 0.17 | 0.02 | 0.596 | 0.597 ± 0.018 | 0.444 ± 0.027 | -4.7 | 0.596 ± 0.018 | 0.367 ± 0.012 | -10.7 | 1.1 ± 0.1 | -1.0 ± 12.2 | -0.2 |
+| B10 | 240 | 0.34 | 0.07 | 0.603 | 0.606 ± 0.018 | 0.577 ± 0.053 | -0.5 | 0.604 ± 0.018 | 0.504 ± 0.031 | -2.8 | 2.0 ± 0.2 | 11.7 ± 8.0 | +1.2 |
+| B10 | 480 | 0.69 | 0.29 | 0.629 | 0.640 ± 0.019 | 0.532 ± 0.049 | -2.1 | 0.632 ± 0.019 | 0.534 ± 0.039 | -2.3 | 3.4 ± 0.4 | 7.9 ± 3.1 | +1.4 |
+| B10 | 960 | 1.38 | 1.14 | 0.701 | 0.736 ± 0.028 | 0.540 ± 0.065 | -2.8 | 0.712 ± 0.025 | 0.626 ± 0.043 | -1.7 | 4.5 ± 0.4 | -1.1 ± 0.8 | -6.4 |
+| B10 | 1920 | 2.76 | 4.57 | 0.814 | 0.887 ± 0.046 | – |  | 0.841 ± 0.039 | – |  | 3.9 ± 0.2 | – |  |
+| B10 | 3840 | 5.52 | 18.27 | 0.909 | 0.989 ± 0.059 | – |  | 0.945 ± 0.052 | – |  | 2.3 ± 0.1 | – |  |
+| B20 | 120 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | 0.524 ± 0.037 | -1.1 | 0.566 ± 0.013 | 0.384 ± 0.015 | -9.3 | -0.0 ± 0.0 | 30.1 ± 10.0 | +3.0 |
+| B20 | 240 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | 0.553 ± 0.044 | -0.3 | 0.566 ± 0.013 | 0.515 ± 0.027 | -1.7 | -0.0 ± 0.0 | -0.8 ± 6.4 | -0.1 |
+| B20 | 480 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | 0.623 ± 0.064 | +0.9 | 0.566 ± 0.013 | 0.587 ± 0.045 | +0.4 | 0.0 ± 0.0 | 2.3 ± 3.0 | +0.8 |
+| B20 | 960 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | – |  | 0.566 ± 0.013 | – |  | 0.0 ± 0.0 | – |  |
+| B20 | 1920 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | – |  | 0.566 ± 0.013 | – |  | 0.0 ± 0.0 | – |  |
+| B20 | 3840 | 0.00 | 0.00 | 0.566 | 0.566 ± 0.013 | – |  | 0.566 ± 0.013 | – |  | -0.0 ± 0.0 | – |  |
+
+The reactive increment over the frozen control in the same box removes most of the
+Knudsen-layer effect, which the continuum theory does not contain (Table 4.5:
+measured `lambda(member) - lambda(B20)`, predicted `lambda_cell(member) - lambda_0(member)`;
+the predicted error adds the cell and `lambda_0` errors as if independent, which
+overestimates it).
+
+**Table 4.5.** Reactive increment over the frozen control B20 in the same box.
+
+| Lz | member | estimator | HEX member - B20 | predicted cell - lambda_0 | z |
+|---|---|---|---|---|---|
+| 120 | B6.5 | lambda_interior | -0.036 ± 0.047 | +0.090 ± 0.030 | -2.2 |
+| 120 | B6.5 | lambda_e2e_edge | +0.006 ± 0.021 | +0.067 ± 0.030 | -1.7 |
+| 120 | B7 | lambda_interior | -0.022 ± 0.056 | +0.059 ± 0.023 | -1.3 |
+| 120 | B7 | lambda_e2e_edge | -0.011 ± 0.021 | +0.044 ± 0.023 | -1.8 |
+| 120 | B10 | lambda_interior | -0.080 ± 0.046 | +0.004 ± 0.026 | -1.6 |
+| 120 | B10 | lambda_e2e_edge | -0.016 ± 0.019 | +0.003 ± 0.026 | -0.6 |
+| 240 | B6.5 | lambda_interior | -0.025 ± 0.059 | +0.225 ± 0.033 | -3.7 |
+| 240 | B6.5 | lambda_e2e_edge | -0.025 ± 0.044 | +0.176 ± 0.032 | -3.7 |
+| 240 | B7 | lambda_interior | +0.101 ± 0.059 | +0.168 ± 0.024 | -1.0 |
+| 240 | B7 | lambda_e2e_edge | +0.071 ± 0.050 | +0.131 ± 0.024 | -1.1 |
+| 240 | B10 | lambda_interior | +0.024 ± 0.069 | +0.013 ± 0.026 | +0.2 |
+| 240 | B10 | lambda_e2e_edge | -0.011 ± 0.041 | +0.011 ± 0.026 | -0.4 |
+| 480 | B7 | lambda_interior | +0.104 ± 0.085 | +0.321 ± 0.025 | -2.4 |
+| 480 | B7 | lambda_e2e_edge | +0.104 ± 0.065 | +0.262 ± 0.024 | -2.3 |
+| 480 | B10 | lambda_interior | -0.091 ± 0.080 | +0.047 ± 0.027 | -1.6 |
+| 480 | B10 | lambda_e2e_edge | -0.053 ± 0.059 | +0.039 ± 0.026 | -1.4 |
+
+![HEX lambda vs Lz](figures/christmas2026/hex_lambda_vs_Lz.png)
+
+*Figure 4.4.* HEX conductivity against box length per member (columns). Top: interior fit;
+bottom: edge-to-edge. Filled squares: mean of two replicas; open diamonds: cells with one
+replica only (B6.5 at 240, B10 at 960); faint circles: single replicas; solid line and
+band: Brokaw continuum cell analysed with the same estimator (16-84 % of the input
+sampling); dotted: Brokaw's two-plate `lambda*(l = Lz/4)`; dashed and dash-dotted: Green-Kubo
+`lambda_0` and `lambda_eq` of the member (grey bands: their errors; no `lambda_eq` for
+the frozen B20, which cannot reach it).
+
+* [verified identity] For B20 (`k_d = 0`) the cell gives exactly `lambda_0` for
+  `lambda_interior` and `lambda_e2e_edge` in every box (Table 4.4); this is the
+  frozen limit checked by `brokaw.py --selftest`.
+* [measured] The frozen control agrees with the theory in the interior (`z = -1.1, -0.3,
+  +0.9` at 120, 240, 480). The edge-to-edge values of every member lie 9-11 sigma below
+  the cell at `Lz = 120` (Knudsen layers, see 4.3).
+* [measured] In absolute terms all three reactive members lie below the prediction in the
+  interior (B6.5 `z = -5.6, -6.5`; B7 `-2.8, -1.9, -2.7`; B10 `-4.7, -0.5, -2.1, -2.8`),
+  but these absolute `z` are not evidence about the chemistry: the nearly frozen B10, whose
+  predicted increment is at most 0.047 up to `Lz = 480`, is itself 0.11-0.15 below its
+  `lambda_0` at 120 and `z = -3.8` below it over 120-480 (section 4.3), so a common
+  estimator or Knudsen bias dominates them. The chemistry is tested by the increments over
+  B20 in the same box (Table 4.5), which are also smaller than predicted: B6.5
+  `z = -2.2` (120) and `-3.7` (240, one replica), B7 `-1.3, -1.0, -2.4` (120, 240, 480),
+  B10 within 1.6 sigma. [measured] The predicted interior composition slopes are also
+  larger than measured at `Lz = 240` (B6.5 `25.1 ± 0.9` vs `-2.2 ± 7.0`, `z = -3.9`; B7
+  `20.8 ± 0.8` vs `2.0 ± 5.6`, `z = -3.3`, in units of 1e-5), consistent with B7 at 480
+  (`z = -1.3`).
+* [measured] B7 rises from `Lz = 120` to 480 by `0.224 ± 0.070` in `lambda_interior`
+  (3.2 sigma), but B20 also changes by `+0.099 ± 0.074` between these boxes (1.3 sigma), so the
+  rise attributable to chemistry is the increment of Table 4.5. [observation] The data
+  follow the trend of theory for B7 but reach only
+  a third to two thirds of the predicted reactive increment (0.10 against 0.17 at 240,
+  0.10 against 0.32 at 480); B6.5, which should show the largest effect, shows none. The
+  composition gradients, which drive the reactive heat flux, are correspondingly smaller
+  than predicted. The theory therefore over-predicts the finite-rate enhancement in these
+  short, rarefied boxes.
+* [hypothesis] Candidate reasons, none established here: (i) the continuum description fails
+  when the penetration length (32-40 for B6.5/B7) is only 3-4 mean free paths: a
+  dimer formed near the cold slab travels a mean free path before its next collision, so
+  local chemical equilibrium and Fick's law do not hold on the scale of `ell`; (ii) the
+  reaction inside the slabs and the slab boundary conditions (mapping limits (a), (b), (e)
+  of DERIVATIONS §7); (iii) a Soret flux, which the model omits (see the B20 composition
+  gradient); (iv) the HEX temperature differs from 1 by up to 3 % per run while the inputs
+  are at `T = 1`: the sensitivity estimate of Table 4.7 shifts the predicted increments by
+  at most 0.005, so this is unlikely to matter, although the estimate rests on assumed
+  `sqrt(T)` scalings and, for B10, on the `E_a` of B8; (v) the `k_d` that relaxes the
+  composition may be smaller than the counted `k_d`: section 02 (02_equilibrium_kinetics,
+  2d) finds `tau_int(N_D)` 1.6 ± 0.3 (B6.5) and 2.0 ± 0.4 (B7) times the isothermal
+  `tau_chem` in B_emd and names geminate re-association (a pair that dissociates and
+  re-forms without relaxing the composition) as one possible cause, although it also calls
+  these `tau_int` values unreliable (all flagged `> T/40`). Table 4.8 shows the effect of
+  an effective `k_d / f` with these factors: for B7 `ell` grows from 40 to 57, `phi` at
+  480 falls from 2.98 to 2.11, the two-plate `lambda*` from 0.800 to 0.741, and the
+  predicted increment at 480 from 0.321 to 0.242 (at 240 from 0.168 to 0.100, which then
+  matches the measured `0.101 ± 0.059`). With the B7 increment at 480 (`0.104 ± 0.085`)
+  `z` would move from `-2.4` to about `-1.6`. So (v) could explain a third or more of the
+  over-prediction for B7, but not the absence of any increment for B6.5 at 240 (predicted
+  0.172 even with `k_d / f`). A larger `Lz` (where `ell` is many mean free paths) is the clean test:
+  the `C_hex960` B7 run is the first such point and is still to be reanalysed (4.6).
+**Table 4.8.** Sensitivity of the prediction to an effective `k_d / f`, with
+`f = tau_int(N_D) / tau_chem` from `results/christmas2026/runs/B_emd/<member>_r*.json`
+(mean ± SE over 7 replicas, every value flagged `tau_int > T/40`); central inputs
+otherwise.
+
+| member | f | Lz | ell | phi | lambda* two-plate | pred. interior increment (k_d) | pred. interior increment (k_d / f) |
+|---|---|---|---|---|---|---|---|
+| B6.5 | 1.56 ± 0.35 | 120 | 39.6 | 0.76 | 0.642 | +0.090 | +0.061 |
+| B6.5 | 1.56 ± 0.35 | 240 | 39.6 | 1.51 | 0.722 | +0.225 | +0.172 |
+| B6.5 | 1.56 ± 0.35 | 480 | 39.6 | 3.03 | 0.836 | +0.362 | +0.322 |
+| B7 | 2.00 ± 0.42 | 120 | 57.0 | 0.53 | 0.588 | +0.059 | +0.031 |
+| B7 | 2.00 ± 0.42 | 240 | 57.0 | 1.05 | 0.638 | +0.168 | +0.100 |
+| B7 | 2.00 ± 0.42 | 480 | 57.0 | 2.11 | 0.741 | +0.321 | +0.242 |
+
+* [observation] The B10 increments over B20 are compatible with the small predicted ones
+  up to `Lz = 480` (`phi <= 0.7`, predicted increment `<= 0.047`, `z` within 1.6); in
+  absolute terms, however, B10 lies 0.06-0.15 below `lambda_0(B10)` (section 4.3). At `Lz = 960`
+  the theory predicts the start of the rise (`0.736 ± 0.028` interior, `phi = 1.4`), the
+  single run gives `0.540 ± 0.065` (`z = -2.8`) and a composition slope of
+  `(-1.1 ± 0.8) x 1e-5` against `4.5 ± 0.4` predicted (`z = -6.4`). This run has
+  `tau_int(slope) = 5.7` blocks out of 120 (FLAG: the slowest thermal mode of the long box
+  is not short against the run), so its errors are the least reliable of the campaign.
+
+### 4.6 The two failed runs (tool fix in `tools/hex.py`)
+
+`hex.py` rejected `C_hex240/B6.5_r0` ("only 2 blocks start after skip 19526.2") and
+`C_hex960/B7_r0` ("only 0 blocks start after skip 43438.3"). The runs themselves finished
+normally (`analyse.py` gives `T_measured = 0.9936 ± 0.0072` and `0.9946 ± 0.0025`).
+
+**Cause.** [verified on the code] `--skip auto` fits
+`a + b exp(-t/tau1)` to the block series of the interior slope, with `tau1` scanned up to
+three run lengths, and drops the blocks before `3 tau1` whenever the fit "significance"
+exceeds 9. The two runs got `tau1 = 6509` (100 blocks, run 20000) and `tau1 = 14479`
+(120 blocks, run 24000), so `3 tau1` was 98 % and 181 % of the run. [hypothesis] The
+equilibration before sampling was `>= 3 tau_1` of the slowest thermal mode (CAMPAIGN.md),
+so such long transients are not expected and the fit most likely found a slow
+fluctuation; but `tau1 = 14479` for the B7 run at 960 is several times the slowest
+diffusive mode of that box, and a real slow drift (for example of the composition) is
+not excluded until the `--stationarity` output of the two runs has been looked at.
+[verified on synthetic data] The mechanism works as follows. In a stationary run
+the interior slope is correlated over the slowest thermal (and, for a reacting gas,
+chemical) mode; with only a few correlation times per run the best-fit exponential then
+removes a slow wiggle, the residual autocorrelation time (which normalises the
+significance) drops, and the significance passes 9 by chance. With synthetic stationary
+data whose profile amplitude fluctuates with a correlation time of 10 blocks (1/10 of
+the run; the generator of `tools/test_hex.py`), the old code finds a "significant"
+transient in 38 of 300 seeds and aborts in 8 (2.7 %), similar to the campaign rate (2 of
+28 HEX runs). The old code had no fallback for a `tau1` that is long but not at the end of
+the search range (that case only existed for `tau1` exactly at the grid edge). So the
+abort is certainly a weakness of the tool; whether the two runs are also not stationary
+is open until the reanalysis.
+
+**Fix** (`tools/hex.py`, function `choose_skip`, documented in the module docstring,
+item 3). When `3 tau1` would leave less than 1/3 of the run, or `tau1` is at the upper end
+of the search range, a split-half test decides: the mean interior slopes of the first
+and second half of the run differ by `z` combined standard errors, the errors computed with
+one variance and one `tau_int` from the residuals of the whole series after removing a
+constant, a step between the halves and a linear trend (the `tau_int` of a half alone is
+biased low; the raw whole series would count a drift as noise, and its `z` never exceeds 3
+on 100 blocks however large the drift; removing only the half means leaves the drift
+inside each half and caps `z` near 5). If `|z| < 5` the transient is treated as a
+fluctuation and nothing is skipped (warning). Otherwise the run is flagged
+`NOT STATIONARY` (`"stationary": false` in the JSON) and only the last third is used.
+**Calibration** [verified on synthetic data]. With only 5-10 correlation times per run
+the `tau_int` error underestimates the error of the half means, so `z` is not a unit
+normal: on the stationary generator of `tools/test_hex.py` (300 seeds) its standard
+deviation is 1.9 and `|z| > 3` in 11 % of the seeds, which is why the threshold is 5 and
+not 3. Of the 300 stationary seeds 20 reach the fallback and 2 of them (0.7 % of all seeds,
+10 % of those reaching the fallback) are flagged NOT STATIONARY. A linear drift of the
+profile amplitude by 40 % over the run is flagged in 16 of 20 seeds, by 60 % or more in
+20 of 20. (The first version of this fix, reviewed earlier, removed only the half means
+and used `|z| < 3`; it flagged 8 of the 20 stationary seeds that reach the fallback and
+detected a 40 % drift with `z = -3.42` only.) A flagged run loses two thirds of its data
+but stays unbiased; an undetected drift biases it; the `--stationarity` output should be
+looked at for every run that reaches the fallback. Every result now records `skip_reason`,
+`stationary` and `split_half`. Runs that did not reach the fallback are unchanged (all 26
+successful campaign HEX runs had significance below 9, and the four pilot runs in
+`runs/pilot2` give identical results). A new option
+`hex.py RUN/out --stationarity [--segments N]` prints the relaxation fit, the split-half
+test and, for N consecutive parts of the run, the interior slope, `lambda_interior`,
+the slab temperatures, `<T>` and `x_cold - x_hot`, without applying any skip. The error of
+a segment mean uses the `tau_int` of the whole series (a segment of 10-30 blocks gives an
+erratic, low Sokal `tau_int`) and is rough (factor about 1.5).
+
+**Test** (`tools/test_hex.py`, `check_stationarity_fallback`; `python3 tools/test_hex.py`
+passes in 1.3 s): split-half on white noise and on a step; a stationary synthetic run with
+a slow amplitude fluctuation on which the old code aborted (`tau1 = 1.23e4`, significance
+16.4, `z = -2.76`) now keeps all 100 blocks and recovers `lambda` within 2 SE; a run with a
+60 % linear drift is flagged NOT STATIONARY (`z = -6.38`) and analysed on its last third;
+60 stationary seeds never abort (0 flagged, at most 2 allowed). With 300 seeds none aborts
+and 2 are flagged not stationary (the old code aborted on 8 seeds). On the pilot data with
+the significance threshold set to 0 (to force the fallback), `hex120/B20` and `hex240/B20`
+keep all blocks (`z = +0.99`, `+1.94`); the four pilot runs give the same conductivities
+as before the change.
+
+**Commands for DelftBlue** (after the branch with this fix has been committed and pushed;
+login node is fine, seconds each):
+
+```bash
+ssh yizewu@login.delftblue.tudelft.nl
+cd /scratch/yizewu/ReactiveFluids
+git fetch origin && git checkout analysis/christmas2026 && git pull
+module load 2026 cpu python py-numpy
+python3 tools/test_hex.py
+# reanalysis (text report to .txt, JSON to .json, the layout of the archive;
+# 2>&1 so that an abort message also ends up in the .txt)
+python3 tools/hex.py /scratch/yizewu/xmas/C_hex240/B6.5_r0/out \
+    --json /scratch/yizewu/xmas/analysis/hex/C_hex240/B6.5_r0.json \
+    > /scratch/yizewu/xmas/analysis/hex/C_hex240/B6.5_r0.txt 2>&1
+python3 tools/hex.py /scratch/yizewu/xmas/C_hex960/B7_r0/out \
+    --json /scratch/yizewu/xmas/analysis/hex/C_hex960/B7_r0.json \
+    > /scratch/yizewu/xmas/analysis/hex/C_hex960/B7_r0.txt 2>&1
+cat /scratch/yizewu/xmas/analysis/hex/C_hex240/B6.5_r0.txt /scratch/yizewu/xmas/analysis/hex/C_hex960/B7_r0.txt
+# stationarity diagnostics of the temperature profile (no skip applied)
+python3 tools/hex.py /scratch/yizewu/xmas/C_hex240/B6.5_r0/out /scratch/yizewu/xmas/C_hex960/B7_r0/out \
+    --stationarity --segments 5
+```
+
+Then copy the four files into `results/christmas2026/hex/C_hex240/` and
+`results/christmas2026/hex/C_hex960/` (from the laptop:
+`scp yizewu@login.delftblue.tudelft.nl:/scratch/yizewu/xmas/analysis/hex/C_hex240/B6.5_r0.{json,txt} results/christmas2026/hex/C_hex240/`
+and the same for `C_hex960/B7_r0`) and rerun `python3 tools/report/hex_finite_rate.py`;
+the script picks them up and marks a run analysed on its last third (in Tables 4.2 and 4.6
+and in Figure 4.4); if `hex.py` aborts again the script lists the run as failed with the
+last line of the .txt. If the diagnostics show a drift (split-half `|z| >= 5`, or segment
+slopes moving monotonically), the run is genuinely not stationary and should be extended
+rather than trusted; a run flagged with `3 <= |z| < 5` should be looked at by eye.
+
+### 4.7 Open issues and flags
+
+* The two failed runs are not in the tables above (B6.5 at `Lz = 240` rests on one replica,
+  B7 at `Lz = 960` is missing completely); they need the reanalysis of 4.6.
+* `pooled/B_emd` gives `x_D` with a jackknife error of exactly 0 (aggregate.py keeps the
+  pooled `<N_D>` fixed); the replica standard error (0.0007-0.0013) is used here instead.
+  B20 `k_d = 0 ± 0` is genuine (no dissociation event).
+* The correlation between `lambda_0` and `lambda_R` (both from the same Onsager
+  coefficients) is not available from the pooled files and is neglected in the prediction
+  band; the band may be too wide or too narrow by an unknown amount (it is in any case
+  much narrower than the HEX errors).
+* `C_hex960/B10_r0`: `tau_int(slope) = 5.7` blocks of 120, the largest of the campaign;
+  its error is the least reliable. `hex.py` warns "no significant transient" for every
+  run (no skip anywhere). The B20 runs carry tiny `T_measured` errors (`1e-4`), so the
+  rms of `(T - 1)/se` over all runs (23.9) is dominated by them and is not a useful summary.
+* Per-bin profile errors are not written by `hex.py`, so Figure 4.1 (right) shows single
+  replicas without error bars.
+* The Brokaw prediction uses the Green-Kubo inputs at `T = 1`, while the HEX runs sit at
+  `T = 0.976 ... 1.029`. Table 4.7 estimates the effect (at most 0.005 in the predicted
+  increment) with assumed `sqrt(T)` scalings of `lambda_0` and `D_12` and, for B10, the
+  `E_a` of B8; the tables keep the `T = 1` prediction.
+* The interior estimator is not validated in the short boxes: B10 (nearly frozen) lies
+  `z = -3.8` below its `lambda_0` over 120-480, and all members lie 0.04-0.15 below
+  `lambda_0` at 120. Only increments over B20 are used for the chemistry.
+* The cold-side dimer excess of the frozen B20 (`0.0077 ± 0.0025`) is unexplained; the
+  Soret test at double flux is weak (`z = -1.4`).
+* The effective `k_d` (hypothesis (v)) can only be settled with the raw `series.bin` and
+  `events.csv` of B_emd on the cluster (section 02).
+* `hex.py` split-half test: calibrated on synthetic data only (threshold 5); its power
+  against slow drifts on real runs is unknown.
+
+### Table 4.6 (appendix) single HEX runs
+
+Source: `results/christmas2026/hex/<group>/<run>.json` (`hex.py`, no blocks skipped in any
+run) and `T_measured` from `results/christmas2026/runs/<group>/<run>.json`.
+
+**Table 4.6.** Single HEX runs.
+
+| group | run | lambda_interior | lambda_e2e_edge | lambda_e2e_slab | jump fraction | <T> (hex) | T_measured | x_bound hot | x_bound cold | dx_bound/dzeta (1e-5) | z(dx/dzeta) | tau_int(slope) blocks |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C_hex120 | B6.5_r0 | 0.475 ± 0.039 | 0.407 ± 0.024 | 0.398 ± 0.018 | 0.25 ± 0.06 | 1.0303 | 1.0285 ± 0.0051 | 0.0842 ± 0.0035 | 0.0885 ± 0.0069 | 20.5 ± 12.7 | +1.6 | 0.50 |
+| C_hex120 | B6.5_r1 | 0.501 ± 0.042 | 0.373 ± 0.020 | 0.365 ± 0.016 | 0.34 ± 0.05 | 1.0033 | 1.0010 ± 0.0067 | 0.0698 ± 0.0042 | 0.0754 ± 0.0041 | 2.9 ± 13.4 | +0.2 | 0.50 |
+| C_hex120 | B7_r0 | 0.490 ± 0.054 | 0.355 ± 0.021 | 0.365 ± 0.018 | 0.33 ± 0.06 | 1.0102 | 1.0076 ± 0.0057 | 0.0966 ± 0.0045 | 0.0975 ± 0.0047 | 1.3 ± 19.4 | +0.1 | 0.76 |
+| C_hex120 | B7_r1 | 0.514 ± 0.063 | 0.390 ± 0.021 | 0.380 ± 0.014 | 0.33 ± 0.07 | 0.9834 | 0.9811 ± 0.0074 | 0.0852 ± 0.0041 | 0.0902 ± 0.0061 | 3.8 ± 17.8 | +0.2 | 0.82 |
+| C_hex120 | B10_r0 | 0.489 ± 0.047 | 0.385 ± 0.018 | 0.375 ± 0.014 | 0.31 ± 0.06 | 0.9779 | 0.9756 ± 0.0093 | 0.0788 ± 0.0045 | 0.0856 ± 0.0038 | 1.1 ± 14.4 | +0.1 | 0.52 |
+| C_hex120 | B10_r1 | 0.399 ± 0.029 | 0.350 ± 0.016 | 0.348 ± 0.014 | 0.22 ± 0.05 | 1.0117 | 1.0088 ± 0.0096 | 0.1017 ± 0.0051 | 0.1016 ± 0.0046 | -3.0 ± 19.8 | -0.2 | 0.50 |
+| C_hex120 | B20_r0 | 0.553 ± 0.058 | 0.386 ± 0.020 | 0.372 ± 0.017 | 0.40 ± 0.08 | 0.9906 | 0.9882 ± 0.0002 | 0.0836 ± 0.0048 | 0.0959 ± 0.0041 | 25.1 ± 15.8 | +1.6 | 0.54 |
+| C_hex120 | B20_r1 | 0.494 ± 0.048 | 0.381 ± 0.021 | 0.375 ± 0.018 | 0.32 ± 0.07 | 1.0104 | 1.0081 ± 0.0002 | 0.0851 ± 0.0054 | 0.0956 ± 0.0031 | 35.1 ± 12.5 | +2.8 | 0.70 |
+| C_hex240 | B6.5_r0 | failed: `only 2 blocks start after skip 19526.2` | | | | | 0.9936 ± 0.0072 | | | | | |
+| C_hex240 | B6.5_r1 | 0.527 ± 0.038 | 0.490 ± 0.034 | 0.472 ± 0.027 | 0.19 ± 0.06 | 0.9978 | 0.9947 ± 0.0052 | 0.0877 ± 0.0072 | 0.0900 ± 0.0044 | -2.2 ± 7.0 | -0.3 | 0.74 |
+| C_hex240 | B7_r0 | 0.654 ± 0.060 | 0.546 ± 0.044 | 0.527 ± 0.048 | 0.27 ± 0.08 | 0.9982 | 0.9954 ± 0.0027 | 0.0805 ± 0.0044 | 0.0845 ± 0.0036 | -1.2 ± 8.0 | -0.2 | 0.61 |
+| C_hex240 | B7_r1 | 0.654 ± 0.047 | 0.626 ± 0.072 | 0.584 ± 0.052 | 0.20 ± 0.07 | 0.9887 | 0.9863 ± 0.0052 | 0.0875 ± 0.0045 | 0.0966 ± 0.0042 | 5.2 ± 7.9 | +0.7 | 0.50 |
+| C_hex240 | B10_r0 | 0.499 ± 0.069 | 0.442 ± 0.040 | 0.475 ± 0.040 | 0.14 ± 0.07 | 1.0151 | 1.0116 ± 0.0011 | 0.0940 ± 0.0055 | 0.1064 ± 0.0077 | 14.1 ± 14.0 | +1.0 | 1.77 |
+| C_hex240 | B10_r1 | 0.655 ± 0.080 | 0.566 ± 0.048 | 0.591 ± 0.049 | 0.19 ± 0.07 | 1.0108 | 1.0084 ± 0.0058 | 0.0969 ± 0.0032 | 0.1093 ± 0.0036 | 9.3 ± 7.8 | +1.2 | 1.17 |
+| C_hex240 | B20_r0 | 0.597 ± 0.074 | 0.539 ± 0.045 | 0.485 ± 0.039 | 0.27 ± 0.07 | 1.0012 | 0.9985 ± 0.0001 | 0.0908 ± 0.0043 | 0.0936 ± 0.0049 | 4.7 ± 9.5 | +0.5 | 0.95 |
+| C_hex240 | B20_r1 | 0.508 ± 0.049 | 0.491 ± 0.031 | 0.497 ± 0.034 | 0.12 ± 0.07 | 1.0088 | 1.0058 ± 0.0001 | 0.0875 ± 0.0042 | 0.0894 ± 0.0039 | -6.2 ± 8.4 | -0.7 | 1.04 |
+| C_hex240_flux2 | B7_r0 | 0.577 ± 0.031 | 0.504 ± 0.029 | 0.502 ± 0.020 | 0.22 ± 0.03 | 1.0043 | 0.9969 ± 0.0041 | 0.0876 ± 0.0049 | 0.1029 ± 0.0069 | 8.5 ± 6.8 | +1.3 | 1.10 |
+| C_hex240_flux2 | B7_r1 | 0.629 ± 0.038 | 0.527 ± 0.025 | 0.521 ± 0.023 | 0.25 ± 0.03 | 1.0097 | 1.0033 ± 0.0074 | 0.0825 ± 0.0034 | 0.0955 ± 0.0101 | 18.7 ± 5.9 | +3.2 | 1.25 |
+| C_hex240_flux2 | B20_r0 | 0.570 ± 0.032 | 0.501 ± 0.023 | 0.501 ± 0.017 | 0.21 ± 0.03 | 1.0139 | 1.0068 ± 0.0002 | 0.0842 ± 0.0031 | 0.1046 ± 0.0031 | 11.3 ± 4.8 | +2.3 | 1.27 |
+| C_hex240_flux2 | B20_r1 | 0.537 ± 0.029 | 0.512 ± 0.020 | 0.472 ± 0.016 | 0.21 ± 0.03 | 1.0166 | 1.0092 ± 0.0002 | 0.0978 ± 0.0036 | 0.0909 ± 0.0046 | -3.7 ± 7.6 | -0.5 | 1.10 |
+| C_hex480 | B7_r0 | 0.759 ± 0.065 | 0.610 ± 0.039 | 0.625 ± 0.041 | 0.26 ± 0.09 | 1.0060 | 1.0032 ± 0.0049 | 0.0836 ± 0.0072 | 0.1056 ± 0.0049 | 11.5 ± 5.5 | +2.1 | 0.99 |
+| C_hex480 | B7_r1 | 0.694 ± 0.092 | 0.771 ± 0.087 | 0.701 ± 0.064 | 0.09 ± 0.11 | 1.0050 | 1.0024 ± 0.0060 | 0.0788 ± 0.0049 | 0.1160 ± 0.0045 | 12.6 ± 4.2 | +3.0 | 2.08 |
+| C_hex480 | B10_r0 | 0.449 ± 0.027 | 0.474 ± 0.027 | 0.516 ± 0.025 | -0.03 ± 0.05 | 0.9972 | 0.9936 ± 0.0024 | 0.0929 ± 0.0071 | 0.1017 ± 0.0038 | 7.5 ± 4.9 | +1.5 | 1.18 |
+| C_hex480 | B10_r1 | 0.616 ± 0.093 | 0.594 ± 0.073 | 0.603 ± 0.036 | 0.12 ± 0.08 | 0.9959 | 0.9928 ± 0.0060 | 0.0812 ± 0.0081 | 0.0982 ± 0.0056 | 8.4 ± 3.9 | +2.1 | 3.42 |
+| C_hex480 | B20_r0 | 0.693 ± 0.123 | 0.582 ± 0.076 | 0.620 ± 0.065 | 0.19 ± 0.09 | 1.0083 | 1.0053 ± 0.0001 | 0.0892 ± 0.0052 | 0.1060 ± 0.0034 | 4.5 ± 4.2 | +1.1 | 2.17 |
+| C_hex480 | B20_r1 | 0.553 ± 0.038 | 0.592 ± 0.047 | 0.551 ± 0.034 | 0.10 ± 0.07 | 1.0038 | 1.0007 ± 0.0001 | 0.0923 ± 0.0033 | 0.0946 ± 0.0054 | 0.2 ± 4.4 | +0.0 | 0.89 |
+| C_hex960 | B7_r0 | failed: `only 0 blocks start after skip 43438.3` | | | | | 0.9946 ± 0.0025 | | | | | |
+| C_hex960 | B10_r0 | 0.540 ± 0.065 | 0.626 ± 0.043 | 0.670 ± 0.054 | -0.12 ± 0.09 | 0.9924 | 0.9892 ± 0.0020 | 0.0810 ± 0.0064 | 0.0827 ± 0.0030 | -1.1 ± 0.8 | -1.4 | 5.68 |

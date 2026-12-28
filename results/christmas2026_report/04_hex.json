@@ -1,0 +1,5384 @@
+{
+ "section": "04_hex",
+ "generator": "tools/report/hex_finite_rate.py",
+ "n_samples": 400,
+ "seed": 20261228,
+ "quantities": [
+  {
+   "name": "C_hex120/B6.5_r0/lambda_interior",
+   "value": 0.4752133312197706,
+   "error": 0.038687773689495004,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/lambda_e2e_edge",
+   "value": 0.40733933517302084,
+   "error": 0.02364508344046348,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/lambda_e2e_slab",
+   "value": 0.3981993924484804,
+   "error": 0.017697557291451445,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/jump_fraction",
+   "value": 0.2458556406998324,
+   "error": 0.06341592396958726,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/x_bound_hot",
+   "value": 0.08417090396601334,
+   "error": 0.003491413718653601,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/x_bound_cold",
+   "value": 0.0885058705093949,
+   "error": 0.00686903677580709,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/dx_bound_dzeta",
+   "value": 0.0002045681933119051,
+   "error": 0.00012696800416752487,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/T_mean_hex",
+   "value": 1.0302595551343878,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B6.5_r0/T_measured",
+   "value": 1.028530475743322,
+   "error": 0.005055720212166538,
+   "source": "results/christmas2026/runs/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r0/tau_int_slope_blocks",
+   "value": 0.5,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/lambda_interior",
+   "value": 0.5011939724783664,
+   "error": 0.041742666602093796,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/lambda_e2e_edge",
+   "value": 0.37257380084051556,
+   "error": 0.020486233134169137,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/lambda_e2e_slab",
+   "value": 0.36487540170949834,
+   "error": 0.016336754596323902,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/jump_fraction",
+   "value": 0.34478888500056093,
+   "error": 0.05313711378420533,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/x_bound_hot",
+   "value": 0.06979933164374179,
+   "error": 0.004216547558882478,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/x_bound_cold",
+   "value": 0.07538886187877752,
+   "error": 0.004076763945459793,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/dx_bound_dzeta",
+   "value": 2.881988666807201e-05,
+   "error": 0.00013354977802515274,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5_r1/T_mean_hex",
+   "value": 1.0032576697032158,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B6.5_r1/T_measured",
+   "value": 1.0009752740594435,
+   "error": 0.006661763259466784,
+   "source": "results/christmas2026/runs/C_hex120/B6.5_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex120/B6.5_r1/tau_int_slope_blocks",
+   "value": 0.5,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/lambda_interior",
+   "value": 0.4898542738371307,
+   "error": 0.05370433533801073,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/lambda_e2e_edge",
+   "value": 0.35548561204689433,
+   "error": 0.02123348396015241,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/lambda_e2e_slab",
+   "value": 0.36461765484532205,
+   "error": 0.01783510494567971,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/jump_fraction",
+   "value": 0.3300948733379901,
+   "error": 0.06095675127527725,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/x_bound_hot",
+   "value": 0.09659510112463757,
+   "error": 0.004499506675955393,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/x_bound_cold",
+   "value": 0.09754880624276009,
+   "error": 0.004712026031739944,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/dx_bound_dzeta",
+   "value": 1.33430676871968e-05,
+   "error": 0.00019376316265852674,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r0/T_mean_hex",
+   "value": 1.0102346458972358,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B7_r0/T_measured",
+   "value": 1.0076495185779324,
+   "error": 0.005678800032227491,
+   "source": "results/christmas2026/runs/C_hex120/B7_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex120/B7_r0/tau_int_slope_blocks",
+   "value": 0.7620169590573529,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/lambda_interior",
+   "value": 0.5142830775057594,
+   "error": 0.06275132429329286,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/lambda_e2e_edge",
+   "value": 0.39008774373553506,
+   "error": 0.020527501956298145,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/lambda_e2e_slab",
+   "value": 0.3801006167903605,
+   "error": 0.013699113487185834,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/jump_fraction",
+   "value": 0.33482051019364245,
+   "error": 0.07041697171578165,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/x_bound_hot",
+   "value": 0.08517885213006507,
+   "error": 0.00409504843345898,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/x_bound_cold",
+   "value": 0.09023576357041359,
+   "error": 0.006106591398076527,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/dx_bound_dzeta",
+   "value": 3.772976227764508e-05,
+   "error": 0.0001780015245595816,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7_r1/T_mean_hex",
+   "value": 0.9834466201919132,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B7_r1/T_measured",
+   "value": 0.9811117751269961,
+   "error": 0.007392934209304606,
+   "source": "results/christmas2026/runs/C_hex120/B7_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex120/B7_r1/tau_int_slope_blocks",
+   "value": 0.8172662486932051,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/lambda_interior",
+   "value": 0.4885341878913478,
+   "error": 0.046657737586049526,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/lambda_e2e_edge",
+   "value": 0.3845369249568502,
+   "error": 0.017779642168229668,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/lambda_e2e_slab",
+   "value": 0.37522082548612534,
+   "error": 0.013990927565699106,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/jump_fraction",
+   "value": 0.30875105303250827,
+   "error": 0.06436438566099577,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/x_bound_hot",
+   "value": 0.07884281392305376,
+   "error": 0.004503950733223276,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/x_bound_cold",
+   "value": 0.0856182780086254,
+   "error": 0.003818653667453193,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/dx_bound_dzeta",
+   "value": 1.0799051815345828e-05,
+   "error": 0.0001440329081686162,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r0/T_mean_hex",
+   "value": 0.977900323808519,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B10_r0/T_measured",
+   "value": 0.9755708111786163,
+   "error": 0.00933142982773433,
+   "source": "results/christmas2026/runs/C_hex120/B10_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex120/B10_r0/tau_int_slope_blocks",
+   "value": 0.5163984646532084,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/lambda_interior",
+   "value": 0.3992368575389215,
+   "error": 0.029006539891338702,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/lambda_e2e_edge",
+   "value": 0.34978128279771037,
+   "error": 0.0163946175708921,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/lambda_e2e_slab",
+   "value": 0.34783072145080113,
+   "error": 0.013956246162096127,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/jump_fraction",
+   "value": 0.21588489791376,
+   "error": 0.054536829258545964,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/x_bound_hot",
+   "value": 0.1016641952596539,
+   "error": 0.005084761322785967,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/x_bound_cold",
+   "value": 0.1016138797417398,
+   "error": 0.004646509590735184,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/dx_bound_dzeta",
+   "value": -2.9836373515661753e-05,
+   "error": 0.0001981699560497937,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10_r1/T_mean_hex",
+   "value": 1.0116908545027288,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B10_r1/T_measured",
+   "value": 1.008785728343669,
+   "error": 0.009559431617026916,
+   "source": "results/christmas2026/runs/C_hex120/B10_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex120/B10_r1/tau_int_slope_blocks",
+   "value": 0.5,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/lambda_interior",
+   "value": 0.553384067836856,
+   "error": 0.05770053540853919,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/lambda_e2e_edge",
+   "value": 0.38613405422683333,
+   "error": 0.0197084609879883,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/lambda_e2e_slab",
+   "value": 0.37162388810383784,
+   "error": 0.01689170102901741,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/jump_fraction",
+   "value": 0.3956069234142514,
+   "error": 0.08132348229699508,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/x_bound_hot",
+   "value": 0.08362070631702827,
+   "error": 0.004783604703869483,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/x_bound_cold",
+   "value": 0.09592628791468422,
+   "error": 0.004092534820327855,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/dx_bound_dzeta",
+   "value": 0.0002508002771723732,
+   "error": 0.00015763962159866287,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/T_mean_hex",
+   "value": 0.9905758385448823,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B20_r0/T_measured",
+   "value": 0.9881867179663656,
+   "error": 0.00015501965071818054,
+   "source": "results/christmas2026/runs/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r0/tau_int_slope_blocks",
+   "value": 0.5395539832808225,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/lambda_interior",
+   "value": 0.49408493261653985,
+   "error": 0.047500276319646345,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/lambda_e2e_edge",
+   "value": 0.3811492940782137,
+   "error": 0.02147882971383472,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/lambda_e2e_slab",
+   "value": 0.3745587881664026,
+   "error": 0.018229877712935785,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/jump_fraction",
+   "value": 0.317722749478401,
+   "error": 0.06693166734226666,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/x_bound_hot",
+   "value": 0.08508403582068304,
+   "error": 0.005433353446339859,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/x_bound_cold",
+   "value": 0.09559038836428915,
+   "error": 0.0031469901159747946,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/dx_bound_dzeta",
+   "value": 0.0003513537868582511,
+   "error": 0.0001246110799943497,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/T_mean_hex",
+   "value": 1.01041444286138,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex120/B20_r1/T_measured",
+   "value": 1.0080698400131882,
+   "error": 0.00017322054929224548,
+   "source": "results/christmas2026/runs/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20_r1/tau_int_slope_blocks",
+   "value": 0.6974568307171161,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r0/failed",
+   "value": null,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r0.txt",
+   "note": "/scratch/yizewu/xmas/C_hex240/B6.5_r0/out: only 2 blocks start after skip 19526.2"
+  },
+  {
+   "name": "C_hex240/B6.5_r1/lambda_interior",
+   "value": 0.5272901206636376,
+   "error": 0.03819027517094241,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/lambda_e2e_edge",
+   "value": 0.4899821843578405,
+   "error": 0.03417002946738171,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/lambda_e2e_slab",
+   "value": 0.47198417204089255,
+   "error": 0.02680746599358233,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/jump_fraction",
+   "value": 0.194398419029403,
+   "error": 0.058280006871186105,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/x_bound_hot",
+   "value": 0.08769800796993406,
+   "error": 0.007239029981967351,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/x_bound_cold",
+   "value": 0.08998971487203718,
+   "error": 0.004380063923907072,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/dx_bound_dzeta",
+   "value": -2.1600132560946825e-05,
+   "error": 7.022950886636918e-05,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5_r1/T_mean_hex",
+   "value": 0.9977814731191754,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B6.5_r1/T_measured",
+   "value": 0.9946988882825657,
+   "error": 0.0052286457829527596,
+   "source": "results/christmas2026/runs/C_hex240/B6.5_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex240/B6.5_r1/tau_int_slope_blocks",
+   "value": 0.7424163921331298,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/lambda_interior",
+   "value": 0.6537942880064251,
+   "error": 0.06010108930965997,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/lambda_e2e_edge",
+   "value": 0.5455228524820741,
+   "error": 0.044195037655771555,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/lambda_e2e_slab",
+   "value": 0.5270648415186331,
+   "error": 0.04828554148916935,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/jump_fraction",
+   "value": 0.2744531941182881,
+   "error": 0.08216217156346647,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/x_bound_hot",
+   "value": 0.08045601644433407,
+   "error": 0.00439359431076707,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/x_bound_cold",
+   "value": 0.08448475601894095,
+   "error": 0.0035662109053299436,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/dx_bound_dzeta",
+   "value": -1.2131967773778024e-05,
+   "error": 8.007135114847266e-05,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/T_mean_hex",
+   "value": 0.9981919242444491,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B7_r0/T_measured",
+   "value": 0.9953887809046901,
+   "error": 0.002656378902947871,
+   "source": "results/christmas2026/runs/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r0/tau_int_slope_blocks",
+   "value": 0.606438325856069,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/lambda_interior",
+   "value": 0.6539654061602616,
+   "error": 0.04715787831668113,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/lambda_e2e_edge",
+   "value": 0.6264573863088398,
+   "error": 0.07189666908058133,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/lambda_e2e_slab",
+   "value": 0.5840559701865723,
+   "error": 0.052286378390523885,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/jump_fraction",
+   "value": 0.19621073497716707,
+   "error": 0.07117698671944192,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/x_bound_hot",
+   "value": 0.08753605410946072,
+   "error": 0.004497682878095141,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/x_bound_cold",
+   "value": 0.09660579558506616,
+   "error": 0.004210047467741924,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/dx_bound_dzeta",
+   "value": 5.1540474317672444e-05,
+   "error": 7.907703438973757e-05,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7_r1/T_mean_hex",
+   "value": 0.9887107676137664,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B7_r1/T_measured",
+   "value": 0.986259742564581,
+   "error": 0.005219825128953759,
+   "source": "results/christmas2026/runs/C_hex240/B7_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex240/B7_r1/tau_int_slope_blocks",
+   "value": 0.5,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/lambda_interior",
+   "value": 0.4986156765193338,
+   "error": 0.06866182020295028,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/lambda_e2e_edge",
+   "value": 0.44244125187632743,
+   "error": 0.04009359053820085,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/lambda_e2e_slab",
+   "value": 0.47472931059042156,
+   "error": 0.0396768140918824,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/jump_fraction",
+   "value": 0.1431148284107098,
+   "error": 0.0655355682294667,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/x_bound_hot",
+   "value": 0.09401665848249906,
+   "error": 0.005510604489816119,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/x_bound_cold",
+   "value": 0.10642135123687789,
+   "error": 0.00766779666668401,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/dx_bound_dzeta",
+   "value": 0.00014051892606194058,
+   "error": 0.00013994483788521805,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/T_mean_hex",
+   "value": 1.0150559329156825,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B10_r0/T_measured",
+   "value": 1.0115991486403242,
+   "error": 0.0011061260383508087,
+   "source": "results/christmas2026/runs/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r0/tau_int_slope_blocks",
+   "value": 1.7710772445704317,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/lambda_interior",
+   "value": 0.6554659963422712,
+   "error": 0.08032110262710015,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/lambda_e2e_edge",
+   "value": 0.5656830369984027,
+   "error": 0.04753498272300116,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/lambda_e2e_slab",
+   "value": 0.5912955303312372,
+   "error": 0.04854601492935074,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/jump_fraction",
+   "value": 0.1881104736663914,
+   "error": 0.07433232858191556,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/x_bound_hot",
+   "value": 0.09686352656302911,
+   "error": 0.003226171313060335,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/x_bound_cold",
+   "value": 0.10928901843380405,
+   "error": 0.003599655919824286,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/dx_bound_dzeta",
+   "value": 9.310934732978346e-05,
+   "error": 7.813775688632682e-05,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10_r1/T_mean_hex",
+   "value": 1.0107538288754383,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B10_r1/T_measured",
+   "value": 1.0083993300052934,
+   "error": 0.005763915777600014,
+   "source": "results/christmas2026/runs/C_hex240/B10_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex240/B10_r1/tau_int_slope_blocks",
+   "value": 1.1705313013355871,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/lambda_interior",
+   "value": 0.5973252300429294,
+   "error": 0.07397106350689006,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/lambda_e2e_edge",
+   "value": 0.5385148020441032,
+   "error": 0.044635557237447304,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/lambda_e2e_slab",
+   "value": 0.4845950051737981,
+   "error": 0.038612000972315035,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/jump_fraction",
+   "value": 0.26985253138382687,
+   "error": 0.06646500862358988,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/x_bound_hot",
+   "value": 0.0908230697925683,
+   "error": 0.004319248468522025,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/x_bound_cold",
+   "value": 0.09356647155655383,
+   "error": 0.004863659016851239,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/dx_bound_dzeta",
+   "value": 4.667770937535426e-05,
+   "error": 9.535225927712255e-05,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/T_mean_hex",
+   "value": 1.001213971408091,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B20_r0/T_measured",
+   "value": 0.9984919529156392,
+   "error": 0.0001383026523825703,
+   "source": "results/christmas2026/runs/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r0/tau_int_slope_blocks",
+   "value": 0.9469279336275955,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/lambda_interior",
+   "value": 0.5078453878056103,
+   "error": 0.049054840025542217,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/lambda_e2e_edge",
+   "value": 0.491227864809275,
+   "error": 0.030989595159804224,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/lambda_e2e_slab",
+   "value": 0.49714964812544576,
+   "error": 0.0343733619647469,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/jump_fraction",
+   "value": 0.11895491412010738,
+   "error": 0.06918636632762824,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/x_bound_hot",
+   "value": 0.08746260212320095,
+   "error": 0.004218616627425828,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/x_bound_cold",
+   "value": 0.08935875807051939,
+   "error": 0.00394473489232046,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/dx_bound_dzeta",
+   "value": -6.228228686094046e-05,
+   "error": 8.433392531733439e-05,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/T_mean_hex",
+   "value": 1.008789835169581,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240/B20_r1/T_measured",
+   "value": 1.0058243406795369,
+   "error": 0.00010966690141048102,
+   "source": "results/christmas2026/runs/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20_r1/tau_int_slope_blocks",
+   "value": 1.0411242403762946,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/lambda_interior",
+   "value": 0.5766332015970753,
+   "error": 0.031168985573443633,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/lambda_e2e_edge",
+   "value": 0.5038123861591726,
+   "error": 0.029034120021772764,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/lambda_e2e_slab",
+   "value": 0.501781007127384,
+   "error": 0.019968106780015992,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/jump_fraction",
+   "value": 0.21682812372950244,
+   "error": 0.030077756304009606,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/x_bound_hot",
+   "value": 0.08757275453399396,
+   "error": 0.004900902871695083,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/x_bound_cold",
+   "value": 0.10290070072285017,
+   "error": 0.006937393608499717,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/dx_bound_dzeta",
+   "value": 8.469885259060529e-05,
+   "error": 6.7578109058452e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/T_mean_hex",
+   "value": 1.004256672682274,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/T_measured",
+   "value": 0.9969250067539668,
+   "error": 0.004098423471870067,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r0/tau_int_slope_blocks",
+   "value": 1.098016801607358,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/lambda_interior",
+   "value": 0.6289294830568211,
+   "error": 0.038356789902620585,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/lambda_e2e_edge",
+   "value": 0.5271015048635332,
+   "error": 0.025151770248806132,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/lambda_e2e_slab",
+   "value": 0.5210039703748778,
+   "error": 0.022638640985735783,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/jump_fraction",
+   "value": 0.2544417363639057,
+   "error": 0.03232533162442052,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/x_bound_hot",
+   "value": 0.08245438341966133,
+   "error": 0.0034188015755124788,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/x_bound_cold",
+   "value": 0.09550839078479414,
+   "error": 0.010098206809632327,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/dx_bound_dzeta",
+   "value": 0.00018658447708964608,
+   "error": 5.868726684830261e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/T_mean_hex",
+   "value": 1.0097261835721978,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/T_measured",
+   "value": 1.003286228336748,
+   "error": 0.007356777682641084,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B7_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex240_flux2/B7_r1/tau_int_slope_blocks",
+   "value": 1.250152348350123,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/lambda_interior",
+   "value": 0.5698764695175225,
+   "error": 0.032369212716109465,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/lambda_e2e_edge",
+   "value": 0.5005905732831627,
+   "error": 0.023186052673704636,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/lambda_e2e_slab",
+   "value": 0.5012820013406342,
+   "error": 0.016559892990430265,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/jump_fraction",
+   "value": 0.20833053242480176,
+   "error": 0.03385419649689331,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/x_bound_hot",
+   "value": 0.0842237018658464,
+   "error": 0.0030617232825567737,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/x_bound_cold",
+   "value": 0.10464472563589286,
+   "error": 0.003087167026940176,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/dx_bound_dzeta",
+   "value": 0.00011295664640909267,
+   "error": 4.823002337079136e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/T_mean_hex",
+   "value": 1.0139357916692058,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/T_measured",
+   "value": 1.0067755919125012,
+   "error": 0.00017352020032086982,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r0/tau_int_slope_blocks",
+   "value": 1.2674313054635316,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/lambda_interior",
+   "value": 0.5372819968062348,
+   "error": 0.02857781509158441,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/lambda_e2e_edge",
+   "value": 0.5122441524291405,
+   "error": 0.02012036657439138,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/lambda_e2e_slab",
+   "value": 0.4715513845906468,
+   "error": 0.016269006499763657,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/jump_fraction",
+   "value": 0.21010521727078055,
+   "error": 0.02719020700170212,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/x_bound_hot",
+   "value": 0.09779784540783203,
+   "error": 0.003624503570219183,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/x_bound_cold",
+   "value": 0.09090187213841196,
+   "error": 0.004558461380657682,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/dx_bound_dzeta",
+   "value": -3.7254457272571275e-05,
+   "error": 7.596179947114417e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/T_mean_hex",
+   "value": 1.0166152309636522,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/T_measured",
+   "value": 1.0092113755157541,
+   "error": 0.00022303542006247597,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20_r1/tau_int_slope_blocks",
+   "value": 1.0958084013937528,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/lambda_interior",
+   "value": 0.759341499141543,
+   "error": 0.06536572098196343,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/lambda_e2e_edge",
+   "value": 0.6098647004693413,
+   "error": 0.039152768628257506,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/lambda_e2e_slab",
+   "value": 0.6248158738115313,
+   "error": 0.04064209147353396,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/jump_fraction",
+   "value": 0.2594448122931344,
+   "error": 0.08848874034912689,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/x_bound_hot",
+   "value": 0.08361890962298776,
+   "error": 0.007181883354738389,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/x_bound_cold",
+   "value": 0.105550342561344,
+   "error": 0.004892070915044188,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/dx_bound_dzeta",
+   "value": 0.00011488173791665249,
+   "error": 5.4954576067645954e-05,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r0/T_mean_hex",
+   "value": 1.005978086358326,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B7_r0/T_measured",
+   "value": 1.0032262459353305,
+   "error": 0.0049366798917566835,
+   "source": "results/christmas2026/runs/C_hex480/B7_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex480/B7_r0/tau_int_slope_blocks",
+   "value": 0.9891985862036208,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/lambda_interior",
+   "value": 0.6936243545435486,
+   "error": 0.09222780016259045,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/lambda_e2e_edge",
+   "value": 0.7713610071014659,
+   "error": 0.08723905282511209,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/lambda_e2e_slab",
+   "value": 0.7010465415331375,
+   "error": 0.06435198778302438,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/jump_fraction",
+   "value": 0.09036947268810085,
+   "error": 0.10839591872271756,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/x_bound_hot",
+   "value": 0.07878626423305236,
+   "error": 0.004874049242902526,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/x_bound_cold",
+   "value": 0.1159867759206682,
+   "error": 0.004451737622054121,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/dx_bound_dzeta",
+   "value": 0.0001255965639118241,
+   "error": 4.184490127396608e-05,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7_r1/T_mean_hex",
+   "value": 1.0050487317729382,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B7_r1/T_measured",
+   "value": 1.002411331096085,
+   "error": 0.006044308815063381,
+   "source": "results/christmas2026/runs/C_hex480/B7_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex480/B7_r1/tau_int_slope_blocks",
+   "value": 2.075603984920071,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B7_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/lambda_interior",
+   "value": 0.44900088787592796,
+   "error": 0.026652464977718518,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/lambda_e2e_edge",
+   "value": 0.4740210944081255,
+   "error": 0.02725857016823725,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/lambda_e2e_slab",
+   "value": 0.515834736157261,
+   "error": 0.024507692015606184,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/jump_fraction",
+   "value": -0.03396513253626594,
+   "error": 0.052385884302481575,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/x_bound_hot",
+   "value": 0.09291913297556163,
+   "error": 0.007101354810580031,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/x_bound_cold",
+   "value": 0.10169547735127862,
+   "error": 0.0037551674241079434,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/dx_bound_dzeta",
+   "value": 7.504286742726443e-05,
+   "error": 4.8793706709154764e-05,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r0/T_mean_hex",
+   "value": 0.9972473858585886,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B10_r0/T_measured",
+   "value": 0.9935540805871694,
+   "error": 0.0023956978131914213,
+   "source": "results/christmas2026/runs/C_hex480/B10_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex480/B10_r0/tau_int_slope_blocks",
+   "value": 1.1823885226585655,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/lambda_interior",
+   "value": 0.6156491870961659,
+   "error": 0.09336353966917561,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/lambda_e2e_edge",
+   "value": 0.5942574688908658,
+   "error": 0.07278937260125712,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/lambda_e2e_slab",
+   "value": 0.6026012650006883,
+   "error": 0.035618099185799564,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/jump_fraction",
+   "value": 0.1190743854325848,
+   "error": 0.08294902433989293,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/x_bound_hot",
+   "value": 0.08123907673491715,
+   "error": 0.008148448611139777,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/x_bound_cold",
+   "value": 0.09818340903816644,
+   "error": 0.0055511501390781695,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/dx_bound_dzeta",
+   "value": 8.387359869880005e-05,
+   "error": 3.91790404720681e-05,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10_r1/T_mean_hex",
+   "value": 0.9958522798752291,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B10_r1/T_measured",
+   "value": 0.9928040075893888,
+   "error": 0.006041274831516163,
+   "source": "results/christmas2026/runs/C_hex480/B10_r1.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex480/B10_r1/tau_int_slope_blocks",
+   "value": 3.4174453931911484,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B10_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/lambda_interior",
+   "value": 0.6931939066542618,
+   "error": 0.12266160986804782,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/lambda_e2e_edge",
+   "value": 0.5815321046667308,
+   "error": 0.0758484637647447,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/lambda_e2e_slab",
+   "value": 0.6203885990251151,
+   "error": 0.06547442915365441,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/jump_fraction",
+   "value": 0.19452589850723148,
+   "error": 0.08870101936056077,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/x_bound_hot",
+   "value": 0.08915868655766473,
+   "error": 0.005152126622666134,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/x_bound_cold",
+   "value": 0.1060054134285036,
+   "error": 0.0033659730465492683,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/dx_bound_dzeta",
+   "value": 4.4695016132403015e-05,
+   "error": 4.238095624226538e-05,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/T_mean_hex",
+   "value": 1.0082899147959987,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B20_r0/T_measured",
+   "value": 1.0052636036059404,
+   "error": 0.000131076776109564,
+   "source": "results/christmas2026/runs/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r0/tau_int_slope_blocks",
+   "value": 2.165795398075522,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/lambda_interior",
+   "value": 0.5525353474822357,
+   "error": 0.037514542041833084,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/lambda_e2e_edge",
+   "value": 0.5920497185662266,
+   "error": 0.04665149919826641,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/lambda_e2e_slab",
+   "value": 0.5513337963666982,
+   "error": 0.033535419366919846,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/jump_fraction",
+   "value": 0.10195715262183916,
+   "error": 0.06565410131077948,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/x_bound_hot",
+   "value": 0.09234431824417355,
+   "error": 0.0033278568555991884,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/x_bound_cold",
+   "value": 0.09462508883947425,
+   "error": 0.005428412094223953,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/dx_bound_dzeta",
+   "value": 1.7882081325897488e-06,
+   "error": 4.3837309487221224e-05,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/T_mean_hex",
+   "value": 1.003835086981527,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex480/B20_r1/T_measured",
+   "value": 1.0006664480420007,
+   "error": 0.00010553340361307401,
+   "source": "results/christmas2026/runs/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20_r1/tau_int_slope_blocks",
+   "value": 0.8906037358435861,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B7_r0/failed",
+   "value": null,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B7_r0.txt",
+   "note": "/scratch/yizewu/xmas/C_hex960/B7_r0/out: only 0 blocks start after skip 43438.3"
+  },
+  {
+   "name": "C_hex960/B10_r0/lambda_interior",
+   "value": 0.5403756316614483,
+   "error": 0.06453240595683546,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/lambda_e2e_edge",
+   "value": 0.6258795594114868,
+   "error": 0.04263665420513653,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/lambda_e2e_slab",
+   "value": 0.6698826911662502,
+   "error": 0.054485871874331133,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/jump_fraction",
+   "value": -0.11569505863163289,
+   "error": 0.08576189787817833,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/x_bound_hot",
+   "value": 0.08104995036173931,
+   "error": 0.006406249941245826,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/x_bound_cold",
+   "value": 0.08272180308912828,
+   "error": 0.0029635197430460947,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/dx_bound_dzeta",
+   "value": -1.119004244268518e-05,
+   "error": 8.008386476111185e-06,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10_r0/T_mean_hex",
+   "value": 0.9924296243530205,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": "bin average of folded profile, no error in hex.py"
+  },
+  {
+   "name": "C_hex960/B10_r0/T_measured",
+   "value": 0.9891726714040704,
+   "error": 0.0019640874169143158,
+   "source": "results/christmas2026/runs/C_hex960/B10_r0.json",
+   "note": "FLAG tau_int > T/40"
+  },
+  {
+   "name": "C_hex960/B10_r0/tau_int_slope_blocks",
+   "value": 5.677874846383654,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex960/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5/lambda_interior/mean",
+   "value": 0.4882036518490685,
+   "error": 0.0284569589384703,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": "mean of 2 replicas; replica z -0.46"
+  },
+  {
+   "name": "C_hex120/B6.5/lambda_e2e_edge/mean",
+   "value": 0.3899565680067682,
+   "error": 0.015642695731027386,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": "mean of 2 replicas; replica z +1.11"
+  },
+  {
+   "name": "C_hex120/B6.5/lambda_e2e_slab/mean",
+   "value": 0.38153739707898937,
+   "error": 0.012042560824267365,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": "mean of 2 replicas; replica z +1.38"
+  },
+  {
+   "name": "C_hex120/B6.5/jump_fraction/mean",
+   "value": 0.2953222628501967,
+   "error": 0.04136765727664565,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B6.5/x_cold_minus_hot/mean",
+   "value": 0.004962248389208647,
+   "error": 0.004841820772331198,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex120/B6.5/dx_bound_dzeta/mean",
+   "value": 0.00011669403998998857,
+   "error": 9.213633552086303e-05,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7/lambda_interior/mean",
+   "value": 0.5020686756714451,
+   "error": 0.04129734959612879,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.30"
+  },
+  {
+   "name": "C_hex120/B7/lambda_e2e_edge/mean",
+   "value": 0.37278667789121467,
+   "error": 0.014766847815731307,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -1.17"
+  },
+  {
+   "name": "C_hex120/B7/lambda_e2e_slab/mean",
+   "value": 0.3723591358178413,
+   "error": 0.01124451731687721,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.69"
+  },
+  {
+   "name": "C_hex120/B7/jump_fraction/mean",
+   "value": 0.3324576917658163,
+   "error": 0.04656789514154899,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B7/x_cold_minus_hot/mean",
+   "value": 0.003005308279235522,
+   "error": 0.004911940294481375,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex120/B7/dx_bound_dzeta/mean",
+   "value": 2.5536414982420942e-05,
+   "error": 0.00013155674246211215,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10/lambda_interior/mean",
+   "value": 0.44388552271513465,
+   "error": 0.027469637024888416,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": "mean of 2 replicas; replica z +1.63"
+  },
+  {
+   "name": "C_hex120/B10/lambda_e2e_edge/mean",
+   "value": 0.3671591038772803,
+   "error": 0.012092344281880319,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": "mean of 2 replicas; replica z +1.44"
+  },
+  {
+   "name": "C_hex120/B10/lambda_e2e_slab/mean",
+   "value": 0.36152577346846326,
+   "error": 0.009880825637132532,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": "mean of 2 replicas; replica z +1.39"
+  },
+  {
+   "name": "C_hex120/B10/jump_fraction/mean",
+   "value": 0.2623179754731341,
+   "error": 0.04218127513214007,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B10/x_cold_minus_hot/mean",
+   "value": 0.003362574283828773,
+   "error": 0.004536312850921725,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex120/B10/dx_bound_dzeta/mean",
+   "value": -9.518660850157962e-06,
+   "error": 0.00012249164269072216,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20/lambda_interior/mean",
+   "value": 0.523734500226698,
+   "error": 0.037368529663591395,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +0.79"
+  },
+  {
+   "name": "C_hex120/B20/lambda_e2e_edge/mean",
+   "value": 0.3836416741525235,
+   "error": 0.01457535214318136,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +0.17"
+  },
+  {
+   "name": "C_hex120/B20/lambda_e2e_slab/mean",
+   "value": 0.3730913381351202,
+   "error": 0.012426363155427864,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": "mean of 2 replicas; replica z -0.12"
+  },
+  {
+   "name": "C_hex120/B20/jump_fraction/mean",
+   "value": 0.3566648364463262,
+   "error": 0.05266250294594228,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex120/B20/x_cold_minus_hot/mean",
+   "value": 0.011405967070631032,
+   "error": 0.004445688689094595,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex120/B20/dx_bound_dzeta/mean",
+   "value": 0.00030107703201531213,
+   "error": 0.00010047160239979234,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5/lambda_interior/mean",
+   "value": 0.5272901206636376,
+   "error": 0.03819027517094241,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex240/B6.5/lambda_e2e_edge/mean",
+   "value": 0.4899821843578405,
+   "error": 0.03417002946738171,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex240/B6.5/lambda_e2e_slab/mean",
+   "value": 0.47198417204089255,
+   "error": 0.02680746599358233,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex240/B6.5/jump_fraction/mean",
+   "value": 0.194398419029403,
+   "error": 0.058280006871186105,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B6.5/x_cold_minus_hot/mean",
+   "value": 0.002291706902103119,
+   "error": 0.008460999648820135,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240/B6.5/dx_bound_dzeta/mean",
+   "value": -2.1600132560946825e-05,
+   "error": 7.022950886636918e-05,
+   "source": "results/christmas2026/hex/C_hex240/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7/lambda_interior/mean",
+   "value": 0.6538798470833433,
+   "error": 0.0381968795307242,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.00"
+  },
+  {
+   "name": "C_hex240/B7/lambda_e2e_edge/mean",
+   "value": 0.585990119395457,
+   "error": 0.04219695598700718,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.96"
+  },
+  {
+   "name": "C_hex240/B7/lambda_e2e_slab/mean",
+   "value": 0.5555604058526027,
+   "error": 0.035585667346908566,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.80"
+  },
+  {
+   "name": "C_hex240/B7/jump_fraction/mean",
+   "value": 0.2353319645477276,
+   "error": 0.05435252035205936,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B7/x_cold_minus_hot/mean",
+   "value": 0.006549240525106158,
+   "error": 0.004182558491564983,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240/B7/dx_bound_dzeta/mean",
+   "value": 1.970425327194721e-05,
+   "error": 5.626854948063295e-05,
+   "source": "results/christmas2026/hex/C_hex240/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10/lambda_interior/mean",
+   "value": 0.5770408364308025,
+   "error": 0.05283447047339319,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -1.48"
+  },
+  {
+   "name": "C_hex240/B10/lambda_e2e_edge/mean",
+   "value": 0.5040621444373651,
+   "error": 0.03109288738892276,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -1.98"
+  },
+  {
+   "name": "C_hex240/B10/lambda_e2e_slab/mean",
+   "value": 0.5330124204608293,
+   "error": 0.03134870468616902,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -1.86"
+  },
+  {
+   "name": "C_hex240/B10/jump_fraction/mean",
+   "value": 0.1656126510385506,
+   "error": 0.049548475696960005,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B10/x_cold_minus_hot/mean",
+   "value": 0.012415092312576884,
+   "error": 0.005303950689041412,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240/B10/dx_bound_dzeta/mean",
+   "value": 0.00011681413669586201,
+   "error": 8.014060565959474e-05,
+   "source": "results/christmas2026/hex/C_hex240/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20/lambda_interior/mean",
+   "value": 0.5525853089242698,
+   "error": 0.044379318286426786,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +1.01"
+  },
+  {
+   "name": "C_hex240/B20/lambda_e2e_edge/mean",
+   "value": 0.5148713334266891,
+   "error": 0.027169320832816174,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +0.87"
+  },
+  {
+   "name": "C_hex240/B20/lambda_e2e_slab/mean",
+   "value": 0.49087232664962194,
+   "error": 0.02584770121232044,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": "mean of 2 replicas; replica z -0.24"
+  },
+  {
+   "name": "C_hex240/B20/jump_fraction/mean",
+   "value": 0.19440372275196713,
+   "error": 0.047969653576387876,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240/B20/x_cold_minus_hot/mean",
+   "value": 0.0023197788556519883,
+   "error": 0.004349389209558982,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240/B20/dx_bound_dzeta/mean",
+   "value": -7.8022887427931e-06,
+   "error": 6.364798564896091e-05,
+   "source": "results/christmas2026/hex/C_hex240/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7/lambda_interior/mean",
+   "value": 0.6027813423269481,
+   "error": 0.024712087089677967,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -1.06"
+  },
+  {
+   "name": "C_hex240_flux2/B7/lambda_e2e_edge/mean",
+   "value": 0.5154569455113529,
+   "error": 0.01920671544074777,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.61"
+  },
+  {
+   "name": "C_hex240_flux2/B7/lambda_e2e_slab/mean",
+   "value": 0.511392488751131,
+   "error": 0.015093320990252249,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -0.64"
+  },
+  {
+   "name": "C_hex240_flux2/B7/jump_fraction/mean",
+   "value": 0.23563493004670408,
+   "error": 0.022077128939878884,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B7/x_cold_minus_hot/mean",
+   "value": 0.014190976776994511,
+   "error": 0.006815575251214551,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240_flux2/B7/dx_bound_dzeta/mean",
+   "value": 0.0001356416648401257,
+   "error": 4.475208406890095e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20/lambda_interior/mean",
+   "value": 0.5535792331618786,
+   "error": 0.02158968183687252,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +0.75"
+  },
+  {
+   "name": "C_hex240_flux2/B20/lambda_e2e_edge/mean",
+   "value": 0.5064173628561516,
+   "error": 0.015349447788729173,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": "mean of 2 replicas; replica z -0.38"
+  },
+  {
+   "name": "C_hex240_flux2/B20/lambda_e2e_slab/mean",
+   "value": 0.4864166929656405,
+   "error": 0.011607224348911474,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +1.28"
+  },
+  {
+   "name": "C_hex240_flux2/B20/jump_fraction/mean",
+   "value": 0.20921787484779114,
+   "error": 0.021710676965756237,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex240_flux2/B20/x_cold_minus_hot/mean",
+   "value": 0.006762525250313192,
+   "error": 0.0036339147623690904,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex240_flux2/B20/dx_bound_dzeta/mean",
+   "value": 3.7851094568260694e-05,
+   "error": 4.498980477075167e-05,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7/lambda_interior/mean",
+   "value": 0.7264829268425459,
+   "error": 0.05652133358812983,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": "mean of 2 replicas; replica z +0.58"
+  },
+  {
+   "name": "C_hex480/B7/lambda_e2e_edge/mean",
+   "value": 0.6906128537854036,
+   "error": 0.047811064695006955,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -1.69"
+  },
+  {
+   "name": "C_hex480/B7/lambda_e2e_slab/mean",
+   "value": 0.6629312076723344,
+   "error": 0.03805574178415664,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": "mean of 2 replicas; replica z -1.00"
+  },
+  {
+   "name": "C_hex480/B7/jump_fraction/mean",
+   "value": 0.17490714249061762,
+   "error": 0.06996415575906921,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B7/x_cold_minus_hot/mean",
+   "value": 0.029565972312986036,
+   "error": 0.005456329586744655,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex480/B7/dx_bound_dzeta/mean",
+   "value": 0.00012023915091423829,
+   "error": 3.4536217198046796e-05,
+   "source": "results/christmas2026/hex/C_hex480/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10/lambda_interior/mean",
+   "value": 0.5323250374860469,
+   "error": 0.048546638475146356,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -1.72"
+  },
+  {
+   "name": "C_hex480/B10/lambda_e2e_edge/mean",
+   "value": 0.5341392816494956,
+   "error": 0.03886297213061989,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -1.55"
+  },
+  {
+   "name": "C_hex480/B10/lambda_e2e_slab/mean",
+   "value": 0.5592180005789746,
+   "error": 0.021617562059245157,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": "mean of 2 replicas; replica z -2.01"
+  },
+  {
+   "name": "C_hex480/B10/jump_fraction/mean",
+   "value": 0.04255462644815943,
+   "error": 0.049053087347008896,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B10/x_cold_minus_hot/mean",
+   "value": 0.012860338339483142,
+   "error": 0.006358911171808484,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex480/B10/dx_bound_dzeta/mean",
+   "value": 7.945823306303225e-05,
+   "error": 3.1288268675060006e-05,
+   "source": "results/christmas2026/hex/C_hex480/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20/lambda_interior/mean",
+   "value": 0.6228646270682487,
+   "error": 0.06413503605680289,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +1.10"
+  },
+  {
+   "name": "C_hex480/B20/lambda_e2e_edge/mean",
+   "value": 0.5867909116164787,
+   "error": 0.044523454024024356,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": "mean of 2 replicas; replica z -0.12"
+  },
+  {
+   "name": "C_hex480/B20/lambda_e2e_slab/mean",
+   "value": 0.5858611976959067,
+   "error": 0.0367815348548429,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": "mean of 2 replicas; replica z +0.94"
+  },
+  {
+   "name": "C_hex480/B20/jump_fraction/mean",
+   "value": 0.14824152556453532,
+   "error": 0.05517773974740328,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex480/B20/x_cold_minus_hot/mean",
+   "value": 0.009563748733069782,
+   "error": 0.0044276537918562665,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex480/B20/dx_bound_dzeta/mean",
+   "value": 2.324161213249638e-05,
+   "error": 3.0487108566930502e-05,
+   "source": "results/christmas2026/hex/C_hex480/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10/lambda_interior/mean",
+   "value": 0.5403756316614483,
+   "error": 0.06453240595683546,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B10/lambda_e2e_edge/mean",
+   "value": 0.6258795594114868,
+   "error": 0.04263665420513653,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B10/lambda_e2e_slab/mean",
+   "value": 0.6698826911662502,
+   "error": 0.054485871874331133,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": "mean of 1 replicas"
+  },
+  {
+   "name": "C_hex960/B10/jump_fraction/mean",
+   "value": -0.11569505863163289,
+   "error": 0.08576189787817833,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "C_hex960/B10/x_cold_minus_hot/mean",
+   "value": 0.00167185272738897,
+   "error": 0.007058504627549389,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": "hot and cold errors combined as independent"
+  },
+  {
+   "name": "C_hex960/B10/dx_bound_dzeta/mean",
+   "value": -1.119004244268518e-05,
+   "error": 8.008386476111185e-06,
+   "source": "results/christmas2026/hex/C_hex960/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/positive_cells",
+   "value": 14.0,
+   "error": null,
+   "source": "results/christmas2026/hex/*/*.json",
+   "note": "of 14 (group, member) cells"
+  },
+  {
+   "name": "B7/lambda_interior/rise_120_to_480",
+   "value": 0.2244142511711008,
+   "error": 0.0700009445239529,
+   "source": "results/christmas2026/hex/C_hex{120,480}/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_interior/change_120_to_480",
+   "value": 0.09913012684155076,
+   "error": 0.07422741986103328,
+   "source": "results/christmas2026/hex/C_hex{120,480}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "replica_z_rms/lambda_interior",
+   "value": 1.0393393704315967,
+   "error": null,
+   "source": "results/christmas2026/hex/*/*.json",
+   "note": "12 replica pairs; 1 if the hex.py errors are right"
+  },
+  {
+   "name": "replica_z_rms/lambda_e2e_edge",
+   "value": 1.1574993532877567,
+   "error": null,
+   "source": "results/christmas2026/hex/*/*.json",
+   "note": "12 replica pairs; 1 if the hex.py errors are right"
+  },
+  {
+   "name": "replica_z_rms/lambda_e2e_slab",
+   "value": 1.170383482832241,
+   "error": null,
+   "source": "results/christmas2026/hex/*/*.json",
+   "note": "12 replica pairs; 1 if the hex.py errors are right"
+  },
+  {
+   "name": "T_measured/mean_over_runs",
+   "value": 0.9996769263615514,
+   "error": 0.00201268367764674,
+   "source": "results/christmas2026/runs/C_hex*/*.json",
+   "note": "28 runs; error = sd/sqrt(n)"
+  },
+  {
+   "name": "T_measured/sd_over_runs",
+   "value": 0.010650120957784328,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/min",
+   "value": 0.9755708111786163,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/max",
+   "value": 1.028530475743322,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "T_hex_minus_T_measured/min",
+   "value": 0.001729079391065813,
+   "error": null,
+   "source": "results/christmas2026/{hex,runs}/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "T_hex_minus_T_measured/max",
+   "value": 0.007403855447898122,
+   "error": null,
+   "source": "results/christmas2026/{hex,runs}/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/largest_offset_z_reactive",
+   "value": 10.486281163417932,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/B10_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/largest_offset_z_all",
+   "value": -76.20506160932125,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/B20_r0.json",
+   "note": "C_hex120/B20_r0"
+  },
+  {
+   "name": "T_measured/largest_offset_all_value",
+   "value": 0.9881867179663656,
+   "error": 0.00015501965071818054,
+   "source": "results/christmas2026/runs/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex120/B20_r0",
+   "value": -76.20506160932125,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex120/B20_r1",
+   "value": 46.587082457366876,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex240/B20_r0",
+   "value": -10.903963578292597,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex240/B20_r1",
+   "value": 53.10937579731977,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex480/B20_r0",
+   "value": 40.1566453048909,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex480/B20_r1",
+   "value": 6.315043570887957,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex240_flux2/B20_r0",
+   "value": 39.04785667589095,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B20_r0.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/z_from_1/C_hex240_flux2/B20_r1",
+   "value": 41.30005679444936,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240_flux2/B20_r1.json",
+   "note": ""
+  },
+  {
+   "name": "T_measured/rms_z_from_1",
+   "value": 23.917221628359503,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex*/*.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/lambda_0",
+   "value": 0.5999882644049633,
+   "error": 0.020929060780860816,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/lambda_R",
+   "value": 0.4351461680008813,
+   "error": 0.02816116484527562,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/lambda_eq",
+   "value": 1.0351344324058447,
+   "error": 0.03208727749625285,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/D_12",
+   "value": 5.360193207611441,
+   "error": 0.09267374629500358,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/k_d",
+   "value": 0.002685146393686707,
+   "error": 6.71515506417201e-05,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/K_bound",
+   "value": 2.7669169476885167,
+   "error": 0.06960089929081618,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B6.5/x_D",
+   "value": 0.047874595140025455,
+   "error": 0.001047043527922531,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "error: replica s.e. from runs/B_emd (pooled jackknife s.e. is 0)"
+  },
+  {
+   "name": "brokaw_input/B6.5/n_s",
+   "value": 0.019086253348214285,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json + inputs/B_emd",
+   "note": "rho/(1+x_D)"
+  },
+  {
+   "name": "brokaw_input/B6.5/dH_implied",
+   "value": -10.12224151028974,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "Butler-Brokaw dH implied by lambda_R"
+  },
+  {
+   "name": "chem/B6.5/tau_chem",
+   "value": 310.05804586414223,
+   "error": 7.7517786408562035,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B6.5/ell_D",
+   "value": 40.76727893061115,
+   "error": 0.632228666930432,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B6.5/ell",
+   "value": 31.675027710704317,
+   "error": 0.670375694522193,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "brokaw_input/B7/lambda_0",
+   "value": 0.5663819784343183,
+   "error": 0.016128371325740753,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/lambda_R",
+   "value": 0.4416298819227011,
+   "error": 0.010769917377181797,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/lambda_eq",
+   "value": 1.0080118603570194,
+   "error": 0.019071782896465474,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/D_12",
+   "value": 5.417983394118762,
+   "error": 0.16782939476409772,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/k_d",
+   "value": 0.0016268310741232002,
+   "error": 2.7673438219560524e-05,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/K_bound",
+   "value": 2.7961874073402515,
+   "error": 0.044358245839056,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B7/x_D",
+   "value": 0.0483158662284605,
+   "error": 0.0006682280006665918,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error: replica s.e. from runs/B_emd (pooled jackknife s.e. is 0)"
+  },
+  {
+   "name": "brokaw_input/B7/n_s",
+   "value": 0.019078219308035715,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json + inputs/B_emd",
+   "note": "rho/(1+x_D)"
+  },
+  {
+   "name": "brokaw_input/B7/dH_implied",
+   "value": -10.105139930970195,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "Butler-Brokaw dH implied by lambda_R"
+  },
+  {
+   "name": "chem/B7/tau_chem",
+   "value": 510.9339475086761,
+   "error": 8.763742032266345,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B7/ell_D",
+   "value": 52.61398714309299,
+   "error": 0.921986107322726,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B7/ell",
+   "value": 40.25536351771827,
+   "error": 0.7685413815042458,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "brokaw_input/B10/lambda_0",
+   "value": 0.5932134643684952,
+   "error": 0.018758764011934027,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/lambda_R",
+   "value": 0.43704431108936753,
+   "error": 0.0574073524105518,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/lambda_eq",
+   "value": 1.0302577754578628,
+   "error": 0.0691140055546433,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/D_12",
+   "value": 5.3547717424692065,
+   "error": 0.2752749504306381,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/k_d",
+   "value": 8.790410595928321e-05,
+   "error": 3.569211683228703e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/K_bound",
+   "value": 2.8670750202196498,
+   "error": 0.08535121631379469,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B10/x_D",
+   "value": 0.04937990896065658,
+   "error": 0.0012755412008853652,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error: replica s.e. from runs/B_emd (pooled jackknife s.e. is 0)"
+  },
+  {
+   "name": "brokaw_input/B10/n_s",
+   "value": 0.01905887451171875,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json + inputs/B_emd",
+   "note": "rho/(1+x_D)"
+  },
+  {
+   "name": "brokaw_input/B10/dH_implied",
+   "value": -10.023000159961297,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "Butler-Brokaw dH implied by lambda_R"
+  },
+  {
+   "name": "chem/B10/tau_chem",
+   "value": 9418.962833803691,
+   "error": 383.36492404758945,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B10/ell_D",
+   "value": 224.580488969589,
+   "error": 7.197236566921754,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "chem/B10/ell",
+   "value": 174.00799366101893,
+   "error": 7.906902614200876,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "sampling, 400 draws"
+  },
+  {
+   "name": "brokaw_input/B20/lambda_0",
+   "value": 0.5664664833663218,
+   "error": 0.013660802802681837,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/lambda_R",
+   "value": 0.52366679967059,
+   "error": 0.02534142032247308,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/lambda_eq",
+   "value": 1.0901332830369117,
+   "error": 0.019744421583303865,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/D_12",
+   "value": 5.568669890022183,
+   "error": 0.16342127009041263,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/k_d",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/K_bound",
+   "value": 2.9257961738870835,
+   "error": 1.0877919644084146e-15,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_input/B20/x_D",
+   "value": 0.050256410256410255,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "error: replica s.e. from runs/B_emd (pooled jackknife s.e. is 0)"
+  },
+  {
+   "name": "brokaw_input/B20/n_s",
+   "value": 0.01904296875,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json + inputs/B_emd",
+   "note": "rho/(1+x_D)"
+  },
+  {
+   "name": "brokaw_input/B20/dH_implied",
+   "value": -10.68269623659047,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "Butler-Brokaw dH implied by lambda_R"
+  },
+  {
+   "name": "chem/B20/tau_chem",
+   "value": null,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "frozen: infinite"
+  },
+  {
+   "name": "chem/B20/ell_D",
+   "value": null,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "frozen: infinite"
+  },
+  {
+   "name": "chem/B20/ell",
+   "value": null,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "frozen: infinite"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/lambda_interior",
+   "value": 0.6897170132455691,
+   "error": 0.02154597768608963,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz120/lambda_interior",
+   "value": -5.645656072837511,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/lambda_e2e_edge",
+   "value": 0.667454965777262,
+   "error": 0.02120739005740473,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz120/lambda_e2e_edge",
+   "value": -10.53030198503063,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/dx_bound_dzeta",
+   "value": 0.00023976863123438295,
+   "error": 1.1698655784889815e-05,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz120/dx_bound_dzeta",
+   "value": -1.3251486847392833,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/phi",
+   "value": 0.9471183505819553,
+   "error": 0.020024124146451175,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/Da",
+   "value": 0.5415256842584547,
+   "error": 0.016769053713863825,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz120/lambda_star",
+   "value": 0.6612210398591015,
+   "error": 0.02113112155001642,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/lambda_interior",
+   "value": 0.8249358056311847,
+   "error": 0.02554859058970684,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz240/lambda_interior",
+   "value": -6.47786754517314,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/lambda_e2e_edge",
+   "value": 0.776019821756901,
+   "error": 0.023767658530236768,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz240/lambda_e2e_edge",
+   "value": -6.872068817064175,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/dx_bound_dzeta",
+   "value": 0.0002512892793363712,
+   "error": 9.143881226521656e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B6.5/Lz240/dx_bound_dzeta",
+   "value": -3.8531580093899973,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/phi",
+   "value": 1.8942367011639105,
+   "error": 0.04004824829290235,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/Da",
+   "value": 2.166102737033819,
+   "error": 0.0670762148554553,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz240/lambda_star",
+   "value": 0.7578236837396779,
+   "error": 0.023227475970456053,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/lambda_interior",
+   "value": 0.9615809382010407,
+   "error": 0.03158821070703923,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/lambda_e2e_edge",
+   "value": 0.9013044340394314,
+   "error": 0.028492211869950577,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/dx_bound_dzeta",
+   "value": 0.0001732673151996382,
+   "error": 4.781905772885088e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/phi",
+   "value": 3.788473402327821,
+   "error": 0.0800964965858047,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/Da",
+   "value": 8.664410948135275,
+   "error": 0.2683048594218212,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz480/lambda_star",
+   "value": 0.8689539219049152,
+   "error": 0.027023568949480912,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/lambda_interior",
+   "value": 1.0192149909859736,
+   "error": 0.03448764869599559,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/lambda_e2e_edge",
+   "value": 0.9815337557758217,
+   "error": 0.03237890652609032,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/dx_bound_dzeta",
+   "value": 9.476239611058049e-05,
+   "error": 2.3416058359728197e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/phi",
+   "value": 7.576946804655642,
+   "error": 0.1601929931716094,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/Da",
+   "value": 34.6576437925411,
+   "error": 1.0732194376872848,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz960/lambda_star",
+   "value": 0.9447079738374773,
+   "error": 0.030372283981649047,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/lambda_interior",
+   "value": 1.0325944733157009,
+   "error": 0.035171535759084084,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/lambda_e2e_edge",
+   "value": 1.0181796839843287,
+   "error": 0.034361062443994075,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/dx_bound_dzeta",
+   "value": 4.825983471900972e-05,
+   "error": 1.1612542097796098e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/phi",
+   "value": 15.153893609311284,
+   "error": 0.3203859863432188,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/Da",
+   "value": 138.6305751701644,
+   "error": 4.292877750749139,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz1920/lambda_star",
+   "value": 0.9878561301401493,
+   "error": 0.032591084435545266,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/lambda_interior",
+   "value": 1.0347968124868294,
+   "error": 0.03528151982722357,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/lambda_e2e_edge",
+   "value": 1.0306367464731572,
+   "error": 0.03504942639507937,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/dx_bound_dzeta",
+   "value": 2.420114277035351e-05,
+   "error": 5.795445482333737e-07,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/phi",
+   "value": 30.30778721862257,
+   "error": 0.6407719726864376,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/Da",
+   "value": 554.5223006806576,
+   "error": 17.171511002996557,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B6.5/Lz3840/lambda_star",
+   "value": 1.0109428224759753,
+   "error": 0.03387633696562266,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/lambda_interior",
+   "value": 0.624905834401188,
+   "error": 0.01661339364993643,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz120/lambda_interior",
+   "value": -2.7595315368547984,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/lambda_e2e_edge",
+   "value": 0.6106509513090124,
+   "error": 0.01655586874367236,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz120/lambda_e2e_edge",
+   "value": -10.722043558773102,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/dx_bound_dzeta",
+   "value": 0.0001710516161624138,
+   "error": 8.823856997639874e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz120/dx_bound_dzeta",
+   "value": -1.1036225232049337,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/phi",
+   "value": 0.7452423075696631,
+   "error": 0.01423413914791407,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/Da",
+   "value": 0.3251173008752374,
+   "error": 0.011420645132333778,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz120/lambda_star",
+   "value": 0.6066621366227123,
+   "error": 0.016541362476794417,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/lambda_interior",
+   "value": 0.733894925814192,
+   "error": 0.017444016155844757,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz240/lambda_interior",
+   "value": -1.9055015714130643,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/lambda_e2e_edge",
+   "value": 0.6976421783566834,
+   "error": 0.017186465761644953,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz240/lambda_e2e_edge",
+   "value": -2.4505156827480836,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/dx_bound_dzeta",
+   "value": 0.00020845124694745382,
+   "error": 8.513184474964933e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz240/dx_bound_dzeta",
+   "value": -3.316651041513534,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/phi",
+   "value": 1.4904846151393263,
+   "error": 0.02846827829582814,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/Da",
+   "value": 1.3004692035009495,
+   "error": 0.04568258052933511,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz240/lambda_star",
+   "value": 0.6845042848635058,
+   "error": 0.017105161142161204,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/lambda_interior",
+   "value": 0.887378790666607,
+   "error": 0.01877176300308879,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz480/lambda_interior",
+   "value": -2.7015426126060498,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/lambda_e2e_edge",
+   "value": 0.8283010200144709,
+   "error": 0.018312230594956402,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz480/lambda_e2e_edge",
+   "value": -2.6893267957842744,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/dx_bound_dzeta",
+   "value": 0.00016517780163996932,
+   "error": 4.936321326087062e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B7/Lz480/dx_bound_dzeta",
+   "value": -1.2881124070642065,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/phi",
+   "value": 2.9809692302786526,
+   "error": 0.05693655659165628,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/Da",
+   "value": 5.201876814003798,
+   "error": 0.18273032211734044,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz480/lambda_star",
+   "value": 0.799864310628995,
+   "error": 0.018121667898459135,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/lambda_interior",
+   "value": 0.9770414252270484,
+   "error": 0.01973236111218318,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/lambda_e2e_edge",
+   "value": 0.9292723116404841,
+   "error": 0.019254240435586746,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/dx_bound_dzeta",
+   "value": 9.596190309671445e-05,
+   "error": 2.3914299327006634e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/phi",
+   "value": 5.961938460557305,
+   "error": 0.11387311318331256,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/Da",
+   "value": 20.807507256015192,
+   "error": 0.7309212884693618,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz960/lambda_star",
+   "value": 0.8914271413657471,
+   "error": 0.018965208001000395,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/lambda_interior",
+   "value": 1.0025081373409606,
+   "error": 0.020119721854848553,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/lambda_e2e_edge",
+   "value": 0.9809256579876104,
+   "error": 0.019839544751854676,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/dx_bound_dzeta",
+   "value": 4.9662004619562253e-05,
+   "error": 1.1709814455063288e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/phi",
+   "value": 11.92387692111461,
+   "error": 0.22774622636662512,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/Da",
+   "value": 83.23002902406077,
+   "error": 2.923685153877447,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz1920/lambda_star",
+   "value": 0.9461408331395391,
+   "error": 0.01951416007899685,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/lambda_interior",
+   "value": 1.0072386433284226,
+   "error": 0.020205337071007974,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/lambda_e2e_edge",
+   "value": 1.0004692424982728,
+   "error": 0.020105516938861274,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/dx_bound_dzeta",
+   "value": 2.4982451430795393e-05,
+   "error": 5.822995386752318e-07,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/phi",
+   "value": 23.84775384222922,
+   "error": 0.45549245273325023,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/Da",
+   "value": 332.9201160962431,
+   "error": 11.694740615509788,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B7/Lz3840/lambda_star",
+   "value": 0.9760968879699797,
+   "error": 0.01984193084956468,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/lambda_interior",
+   "value": 0.5967321186861891,
+   "error": 0.01760409852482682,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz120/lambda_interior",
+   "value": -4.684744914518732,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/lambda_e2e_edge",
+   "value": 0.5959173417719549,
+   "error": 0.01759805568010421,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz120/lambda_e2e_edge",
+   "value": -10.713568657867944,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/dx_bound_dzeta",
+   "value": 1.0986195380893113e-05,
+   "error": 1.3036834680440655e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz120/dx_bound_dzeta",
+   "value": -0.16738852171999838,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/phi",
+   "value": 0.17240587267756405,
+   "error": 0.007849558329064348,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/Da",
+   "value": 0.017844256745451578,
+   "error": 0.0011580504668631739,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz120/lambda_star",
+   "value": 0.5956877436389829,
+   "error": 0.017596515198610867,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/lambda_interior",
+   "value": 0.6063175508789539,
+   "error": 0.017744865723079588,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz240/lambda_interior",
+   "value": -0.5252866182981716,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/lambda_e2e_edge",
+   "value": 0.6037982546911764,
+   "error": 0.01769615835143573,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz240/lambda_e2e_edge",
+   "value": -2.7877943342396367,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/dx_bound_dzeta",
+   "value": 2.0134363975740078e-05,
+   "error": 2.3246871549374573e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz240/dx_bound_dzeta",
+   "value": 1.2058696387725036,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/phi",
+   "value": 0.3448117453551281,
+   "error": 0.015699116658128696,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/Da",
+   "value": 0.07137702698180631,
+   "error": 0.0046322018674526955,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz240/lambda_star",
+   "value": 0.6028894022294592,
+   "error": 0.01768073028124619,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/lambda_interior",
+   "value": 0.6401936893711672,
+   "error": 0.01916849400186415,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz480/lambda_interior",
+   "value": -2.066689234958023,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/lambda_e2e_edge",
+   "value": 0.6321634517501021,
+   "error": 0.018698214894824733,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz480/lambda_e2e_edge",
+   "value": -2.272909221933446,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/dx_bound_dzeta",
+   "value": 3.4182593579437764e-05,
+   "error": 3.579904491240655e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz480/dx_bound_dzeta",
+   "value": 1.4376685985839934,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/phi",
+   "value": 0.6896234907102562,
+   "error": 0.03139823331625739,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/Da",
+   "value": 0.28550810792722525,
+   "error": 0.018528807469810782,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz480/lambda_star",
+   "value": 0.6287506583253893,
+   "error": 0.01852330262559743,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/lambda_interior",
+   "value": 0.7356409162965646,
+   "error": 0.027948828158141075,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz960/lambda_interior",
+   "value": -2.7766230960915084,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/lambda_e2e_edge",
+   "value": 0.7120024571374975,
+   "error": 0.025037658645838384,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz960/lambda_e2e_edge",
+   "value": -1.7418058767381954,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/dx_bound_dzeta",
+   "value": 4.50919629268586e-05,
+   "error": 3.610575776137706e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B10/Lz960/dx_bound_dzeta",
+   "value": -6.4068399382765975,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/phi",
+   "value": 1.3792469814205124,
+   "error": 0.06279646663251479,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/Da",
+   "value": 1.142032431708901,
+   "error": 0.07411522987924313,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz960/lambda_star",
+   "value": 0.7006268749372399,
+   "error": 0.023765535215258937,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/lambda_interior",
+   "value": 0.8867525234027602,
+   "error": 0.04598604799543824,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/lambda_e2e_edge",
+   "value": 0.8406397601325675,
+   "error": 0.039026638674336984,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/dx_bound_dzeta",
+   "value": 3.854826020542508e-05,
+   "error": 2.0322627682644776e-06,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/phi",
+   "value": 2.7584939628410248,
+   "error": 0.12559293326502957,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/Da",
+   "value": 4.568129726835604,
+   "error": 0.2964609195169725,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz1920/lambda_star",
+   "value": 0.8144697101216534,
+   "error": 0.035212618618523435,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/lambda_interior",
+   "value": 0.9892309459775012,
+   "error": 0.05851587338261045,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/lambda_e2e_edge",
+   "value": 0.945321923777623,
+   "error": 0.051943491139997924,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/dx_bound_dzeta",
+   "value": 2.3309233113809418e-05,
+   "error": 9.195328559766157e-07,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/phi",
+   "value": 5.5169879256820495,
+   "error": 0.25118586653005914,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/Da",
+   "value": 18.272518907342416,
+   "error": 1.18584367806789,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B10/Lz3840/lambda_star",
+   "value": 0.9088884346679443,
+   "error": 0.046185116088123854,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/lambda_interior",
+   "value": 0.5664664833663194,
+   "error": 0.01318713705046616,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz120/lambda_interior",
+   "value": -1.0783523349946302,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/lambda_e2e_edge",
+   "value": 0.5664664833663243,
+   "error": 0.01318713705046571,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz120/lambda_e2e_edge",
+   "value": -9.301424448971378,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/dx_bound_dzeta",
+   "value": -2.6907625580070818e-19,
+   "error": 3.6588410004526836e-19,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz120/dx_bound_dzeta",
+   "value": 2.9966381029465365,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz120/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/lambda_interior",
+   "value": 0.5664664833663273,
+   "error": 0.013187137050465675,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz240/lambda_interior",
+   "value": -0.2998279526354913,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/lambda_e2e_edge",
+   "value": 0.566466483366326,
+   "error": 0.013187137050465862,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz240/lambda_e2e_edge",
+   "value": -1.708418161388799,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/dx_bound_dzeta",
+   "value": -1.95879266674845e-19,
+   "error": 1.1334151059364068e-19,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz240/dx_bound_dzeta",
+   "value": -0.12258500663045384,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz240/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/lambda_interior",
+   "value": 0.5664664833663308,
+   "error": 0.01318713705046605,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz480/lambda_interior",
+   "value": 0.8613462431682551,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/lambda_e2e_edge",
+   "value": 0.5664664833663293,
+   "error": 0.013187137050465801,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz480/lambda_e2e_edge",
+   "value": 0.4376933365219833,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/dx_bound_dzeta",
+   "value": 3.277210807829138e-20,
+   "error": 3.777077233879163e-20,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "hex_vs_brokaw_z/B20/Lz480/dx_bound_dzeta",
+   "value": 0.762342289084988,
+   "error": null,
+   "source": "results/christmas2026/hex/*/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz480/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/lambda_interior",
+   "value": 0.5664664833663251,
+   "error": 0.013187137050465713,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/lambda_e2e_edge",
+   "value": 0.5664664833663253,
+   "error": 0.013187137050464672,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/dx_bound_dzeta",
+   "value": 0.0,
+   "error": 4.6497070582188567e-20,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz960/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/lambda_interior",
+   "value": 0.566466483366344,
+   "error": 0.013187137050464929,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/lambda_e2e_edge",
+   "value": 0.5664664833663615,
+   "error": 0.013187137050464816,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/dx_bound_dzeta",
+   "value": 0.0,
+   "error": 2.7301994239209805e-20,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz1920/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/lambda_interior",
+   "value": 0.5664664833664181,
+   "error": 0.013187137050465822,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/lambda_e2e_edge",
+   "value": 0.5664664833664057,
+   "error": 0.013187137050467342,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/dx_bound_dzeta",
+   "value": -2.3997420328787833e-20,
+   "error": 1.3101997537399934e-20,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "brokaw.hex_view, 400 samples"
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/phi",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/Da",
+   "value": 0.0,
+   "error": 0.0,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "brokaw_pred/B20/Lz3840/lambda_star",
+   "value": 0.5664664833663218,
+   "error": 0.013187137050465614,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_interior/hex",
+   "value": -0.03553084837762949,
+   "error": 0.046970262094696624,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_interior/pred",
+   "value": 0.08972874884060578,
+   "error": 0.030037555486730916,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_e2e_edge/hex",
+   "value": 0.006314893854244719,
+   "error": 0.021380711396753006,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_e2e_edge/pred",
+   "value": 0.06746670137229871,
+   "error": 0.029795620117995116,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_interior/hex",
+   "value": -0.0216658245552529,
+   "error": 0.05569450684657858,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_interior/pred",
+   "value": 0.05852385596686971,
+   "error": 0.023154464152485253,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_e2e_edge/hex",
+   "value": -0.010854996261308814,
+   "error": 0.02074851041667112,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_e2e_edge/pred",
+   "value": 0.04426897287469411,
+   "error": 0.02311322460148484,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz120/lambda_interior/hex",
+   "value": -0.07984897751156333,
+   "error": 0.04637874478139561,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz120/lambda_interior/pred",
+   "value": 0.0035186543176939367,
+   "error": 0.025725386530181447,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz120/lambda_e2e_edge/hex",
+   "value": -0.01648257027524319,
+   "error": 0.018938470907897107,
+   "source": "results/christmas2026/hex/C_hex120/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz120/lambda_e2e_edge/pred",
+   "value": 0.0027038774034596758,
+   "error": 0.02572125173811491,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_interior/hex",
+   "value": -0.025295188260632262,
+   "error": 0.058549304088095486,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_interior/pred",
+   "value": 0.2249475412262214,
+   "error": 0.033026596347329275,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_e2e_edge/hex",
+   "value": -0.024889149068848593,
+   "error": 0.043655044477336556,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_e2e_edge/pred",
+   "value": 0.17603155735193765,
+   "error": 0.0316690255167238,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_interior/hex",
+   "value": 0.10129453815907352,
+   "error": 0.0585536121640043,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_interior/pred",
+   "value": 0.16751294737987377,
+   "error": 0.023757484321079735,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_e2e_edge/hex",
+   "value": 0.07111878596876786,
+   "error": 0.05018720045077151,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_e2e_edge/pred",
+   "value": 0.13126019992236515,
+   "error": 0.02356902558438025,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz240/lambda_interior/hex",
+   "value": 0.02445552750653268,
+   "error": 0.06900003740413357,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz240/lambda_interior/pred",
+   "value": 0.01310408651045869,
+   "error": 0.02582191872780867,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz240/lambda_e2e_edge/hex",
+   "value": -0.010809188989324037,
+   "error": 0.04129091474763826,
+   "source": "results/christmas2026/hex/C_hex240/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz240/lambda_e2e_edge/pred",
+   "value": 0.010584790322681226,
+   "error": 0.025788471215923595,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_interior/hex",
+   "value": 0.10361829977429715,
+   "error": 0.08548663053710831,
+   "source": "results/christmas2026/hex/C_hex480/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_interior/pred",
+   "value": 0.3209968122322887,
+   "error": 0.02474880699882541,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_e2e_edge/hex",
+   "value": 0.10382194216892493,
+   "error": 0.06533173704639691,
+   "source": "results/christmas2026/hex/C_hex480/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_e2e_edge/pred",
+   "value": 0.26191904158015267,
+   "error": 0.02440209316808363,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz480/lambda_interior/hex",
+   "value": -0.09053958958220187,
+   "error": 0.08043680101324248,
+   "source": "results/christmas2026/hex/C_hex480/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz480/lambda_interior/pred",
+   "value": 0.04698022500267196,
+   "error": 0.02682018623266686,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "increment/B10/Lz480/lambda_e2e_edge/hex",
+   "value": -0.05265162996698303,
+   "error": 0.059098803380903994,
+   "source": "results/christmas2026/hex/C_hex480/*.json",
+   "note": ""
+  },
+  {
+   "name": "increment/B10/Lz480/lambda_e2e_edge/pred",
+   "value": 0.03894998738160693,
+   "error": 0.026486118392631198,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "error neglects the correlation of cell and lambda_0 (conservative)"
+  },
+  {
+   "name": "B20/lambda_interior/weighted_mean_over_Lz",
+   "value": 0.5501483986819865,
+   "error": 0.02610891173991194,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_interior/chi2_flat",
+   "value": 1.7881501368416473,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "2 degrees of freedom"
+  },
+  {
+   "name": "B20/lambda_interior/z_vs_lambda0",
+   "value": -0.5537784881896958,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_e2e_edge/weighted_mean_over_Lz",
+   "value": 0.4263223707132686,
+   "error": 0.012340653859004631,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_e2e_edge/chi2_flat",
+   "value": 32.18668258575424,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "2 degrees of freedom"
+  },
+  {
+   "name": "B20/lambda_e2e_edge/z_vs_lambda0",
+   "value": -7.612602154356815,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_e2e_slab/weighted_mean_over_Lz",
+   "value": 0.41137906148186737,
+   "error": 0.010713731378713526,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B20/lambda_e2e_slab/chi2_flat",
+   "value": 41.45507749256426,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "2 degrees of freedom"
+  },
+  {
+   "name": "B20/lambda_e2e_slab/z_vs_lambda0",
+   "value": -8.933133391567399,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B7/lambda_interior/ratio",
+   "value": 0.9218533726275215,
+   "error": 0.06578917204322215,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B7/lambda_interior/ratio_2sigma_bound",
+   "value": 0.20972497145892277,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B7/lambda_interior/z",
+   "value": -1.12319629330172,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_edge/ratio",
+   "value": 0.8796341925408736,
+   "error": 0.07131991661409619,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_edge/ratio_2sigma_bound",
+   "value": 0.2630056406873188,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_edge/z",
+   "value": -1.5213411775221768,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_slab/ratio",
+   "value": 0.9204984433084491,
+   "error": 0.06491932226222476,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_slab/ratio_2sigma_bound",
+   "value": 0.20934020121600042,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B7/lambda_e2e_slab/z",
+   "value": -1.142641784699147,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B7/dx_bound_dzeta/z",
+   "value": 0.7946007048742109,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "vb - 2 va over combined error"
+  },
+  {
+   "name": "linear_response/B7/x_cold_minus_hot/z",
+   "value": 0.10124939354566166,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B7_r*.json",
+   "note": "vb - 2 va over combined error"
+  },
+  {
+   "name": "linear_response/B20/lambda_interior/ratio",
+   "value": 1.0017986801703862,
+   "error": 0.08944135561615947,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B20/lambda_interior/ratio_2sigma_bound",
+   "value": 0.18068139140270514,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B20/lambda_interior/z",
+   "value": 0.020139416713297838,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_edge/ratio",
+   "value": 0.9835804209291032,
+   "error": 0.05985530503128572,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_edge/ratio_2sigma_bound",
+   "value": 0.1361301891334682,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_edge/z",
+   "value": -0.2709136294052628,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_slab/ratio",
+   "value": 0.990923029386495,
+   "error": 0.05728661367709768,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_slab/ratio_2sigma_bound",
+   "value": 0.12365019796770034,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "largest relative departure from linear response allowed at 2 sigma"
+  },
+  {
+   "name": "linear_response/B20/lambda_e2e_slab/z",
+   "value": -0.15725241593833297,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "vb - 1 va over combined error"
+  },
+  {
+   "name": "linear_response/B20/dx_bound_dzeta/z",
+   "value": 0.3959315883375509,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "vb - 2 va over combined error"
+  },
+  {
+   "name": "linear_response/B20/x_cold_minus_hot/z",
+   "value": 0.22519346770993015,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240{,_flux2}/B20_r*.json",
+   "note": "vb - 2 va over combined error"
+  },
+  {
+   "name": "B10/lambda_interior/weighted_mean_120_480",
+   "value": 0.48431964057705407,
+   "error": 0.021781478538508533,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/{B10,B20}_r*.json",
+   "note": "chi2 6.22 for 2 dof"
+  },
+  {
+   "name": "B10/lambda_interior/z_vs_lambda0",
+   "value": -3.788157748388111,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/{B10,B20}_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "B10_minus_B20/lambda_interior/weighted_means_120_480",
+   "value": -0.06582875810493244,
+   "error": 0.034001589368234234,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/{B10,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "B10/lambda_interior/chi2_vs_cell_4_boxes",
+   "value": 34.203601157112416,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex*/{B10,B20}_r*.json",
+   "note": "4 dof"
+  },
+  {
+   "name": "Lz120/B6.5/lambda_interior_minus_lambda0",
+   "value": -0.11178461255589484,
+   "error": 0.03532455374374531,
+   "source": "results/christmas2026/hex/C_hex120/B6.5_r*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "Lz120/B7/lambda_interior_minus_lambda0",
+   "value": -0.06431330276287317,
+   "error": 0.044335036317633206,
+   "source": "results/christmas2026/hex/C_hex120/B7_r*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "Lz120/B10/lambda_interior_minus_lambda0",
+   "value": -0.14932794165336055,
+   "error": 0.03326367666892149,
+   "source": "results/christmas2026/hex/C_hex120/B10_r*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": ""
+  },
+  {
+   "name": "Lz120/B20/lambda_interior_minus_lambda0",
+   "value": -0.042731983139623786,
+   "error": 0.039787240950240194,
+   "source": "results/christmas2026/hex/C_hex120/B20_r*.json + results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": ""
+  },
+  {
+   "name": "B20/x_cold_minus_hot/weighted_mean_120_480",
+   "value": 0.007688150742498888,
+   "error": 0.002544369960072968,
+   "source": "results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "chi2 2.40 for 2 dof"
+  },
+  {
+   "name": "B20/x_cold_minus_hot/flux2_vs_soret_expectation_z",
+   "value": -1.3775323816778717,
+   "error": null,
+   "source": "results/christmas2026/hex/C_hex240_flux2/B20_r*.json + results/christmas2026/hex/C_hex{120,240,480}/B20_r*.json",
+   "note": "Soret: doubled at double flux"
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex120/B6.5_minus_B20",
+   "value": -0.006443718681422385,
+   "error": 0.006573231801155464,
+   "source": "results/christmas2026/hex/C_hex120/{B6.5,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex120/B7_minus_B20",
+   "value": -0.00840065879139551,
+   "error": 0.006625051349000504,
+   "source": "results/christmas2026/hex/C_hex120/{B7,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex120/B10_minus_B20",
+   "value": -0.008043392786802259,
+   "error": 0.006351557462684346,
+   "source": "results/christmas2026/hex/C_hex120/{B10,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex240/B6.5_minus_B20",
+   "value": -2.8071953548869377e-05,
+   "error": 0.009513448457502807,
+   "source": "results/christmas2026/hex/C_hex240/{B6.5,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex240/B7_minus_B20",
+   "value": 0.0042294616694541695,
+   "error": 0.0060341513099681585,
+   "source": "results/christmas2026/hex/C_hex240/{B7,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex240/B10_minus_B20",
+   "value": 0.010095313456924895,
+   "error": 0.006859233150142293,
+   "source": "results/christmas2026/hex/C_hex240/{B10,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex480/B7_minus_B20",
+   "value": 0.020002223579916253,
+   "error": 0.007026780959993293,
+   "source": "results/christmas2026/hex/C_hex480/{B7,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex480/B10_minus_B20",
+   "value": 0.0032965896064133596,
+   "error": 0.007748539823185394,
+   "source": "results/christmas2026/hex/C_hex480/{B10,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "x_cold_minus_hot/C_hex240_flux2/B7_minus_B20",
+   "value": 0.007428451526681319,
+   "error": 0.0077238204604413415,
+   "source": "results/christmas2026/hex/C_hex240_flux2/{B7,B20}_r*.json",
+   "note": ""
+  },
+  {
+   "name": "lambda_R_over_lambda_R_BB/B6.5",
+   "value": 1.099772932325833,
+   "error": 0.07366961782762753,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "errors combined as independent (upper bound)"
+  },
+  {
+   "name": "lambda_R_over_lambda_R_BB/B7",
+   "value": 1.0844705370258543,
+   "error": 0.04275411907856692,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "errors combined as independent (upper bound)"
+  },
+  {
+   "name": "lambda_R_over_lambda_R_BB/B10",
+   "value": 1.0483048932202712,
+   "error": 0.1478685812054581,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "errors combined as independent (upper bound)"
+  },
+  {
+   "name": "lambda_R_over_lambda_R_BB/B20",
+   "value": 1.1721540536857493,
+   "error": 0.0663384427796123,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B20.json",
+   "note": "errors combined as independent (upper bound)"
+  },
+  {
+   "name": "increment/B6.5/Lz120/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.08145676274756375,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "increment/B6.5/Lz240/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.2040563468804536,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "increment/B6.5/Lz480/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.32824283643839647,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "increment/B7/Lz120/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.053912180596633275,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "increment/B7/Lz240/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.15419460722300815,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "increment/B7/Lz480/lambda_interior/pred_with_lambda_R_BB",
+   "value": 0.2954973390925396,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs"
+  },
+  {
+   "name": "E_a_kd/B6.5",
+   "value": 8.663059126256847,
+   "error": 0.2681761810015607,
+   "source": "results/christmas2026/pooled/A_thermo/A_thermo__B6.5__Temperature*.json",
+   "note": "weighted fit of ln k_d vs 1/T, T = 0.95-1.1"
+  },
+  {
+   "name": "E_a_kd/B7",
+   "value": 9.34068238234606,
+   "error": 0.3091297664043049,
+   "source": "results/christmas2026/pooled/A_thermo/A_thermo__B7__Temperature*.json",
+   "note": "weighted fit of ln k_d vs 1/T, T = 0.95-1.1"
+  },
+  {
+   "name": "E_a_kd/B8",
+   "value": 9.577441781495743,
+   "error": 0.3765734579388393,
+   "source": "results/christmas2026/pooled/A_thermo/A_thermo__B8__Temperature*.json",
+   "note": "weighted fit of ln k_d vs 1/T, T = 0.95-1.1"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz120/T_member",
+   "value": 1.0147528749013828,
+   "error": 0.004181488867284319,
+   "source": "results/christmas2026/runs/C_hex120/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz120/T_B20",
+   "value": 0.998128278989777,
+   "error": 0.0001162287085941915,
+   "source": "results/christmas2026/runs/C_hex120/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/dlnlambdaR_dT",
+   "value": -7.639674829457521,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz120/pred_increment_at_T",
+   "value": 0.0921218500158606,
+   "error": 0.030037555486730916,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz120/z_at_T",
+   "value": -2.289587997588861,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz120/pred_increment_at_T_kd_fixed",
+   "value": 0.083484540495395,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz120/T_member",
+   "value": 0.9943806468524643,
+   "error": 0.004661122344165975,
+   "source": "results/christmas2026/runs/C_hex120/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz120/T_B20",
+   "value": 0.998128278989777,
+   "error": 0.0001162287085941915,
+   "source": "results/christmas2026/runs/C_hex120/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/dlnlambdaR_dT",
+   "value": -7.6302888462230545,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz120/pred_increment_at_T",
+   "value": 0.05770145176392816,
+   "error": 0.023154464152485253,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz120/z_at_T",
+   "value": -1.3158600246580723,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz120/pred_increment_at_T_kd_fixed",
+   "value": 0.06055560604495469,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz120/T_member",
+   "value": 0.9921782697611427,
+   "error": 0.006679414560246725,
+   "source": "results/christmas2026/runs/C_hex120/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz120/T_B20",
+   "value": 0.998128278989777,
+   "error": 0.0001162287085941915,
+   "source": "results/christmas2026/runs/C_hex120/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/dlnlambdaR_dT",
+   "value": -7.629470755371409,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz120/pred_increment_at_T",
+   "value": 0.0017404290563114433,
+   "error": 0.025725386530181447,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz120/z_at_T",
+   "value": -1.5383870770073211,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz120/pred_increment_at_T_kd_fixed",
+   "value": 0.0020139374798952003,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex120/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz240/T_member",
+   "value": 0.9946988882825657,
+   "error": 0.0052286457829527596,
+   "source": "results/christmas2026/runs/C_hex240/B6.5_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz240/T_B20",
+   "value": 1.002158146797588,
+   "error": 8.825312022958486e-05,
+   "source": "results/christmas2026/runs/C_hex240/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/dlnlambdaR_dT",
+   "value": -7.639674829457521,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz240/pred_increment_at_T",
+   "value": 0.22745120023757537,
+   "error": 0.033026596347329275,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz240/z_at_T",
+   "value": -3.759884467191997,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B6.5/Lz240/pred_increment_at_T_kd_fixed",
+   "value": 0.23334872106021742,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B6.5.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz240/T_member",
+   "value": 0.9908242617346356,
+   "error": 0.0029284348743349093,
+   "source": "results/christmas2026/runs/C_hex240/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz240/T_B20",
+   "value": 1.002158146797588,
+   "error": 8.825312022958486e-05,
+   "source": "results/christmas2026/runs/C_hex240/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/dlnlambdaR_dT",
+   "value": -7.6302888462230545,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz240/pred_increment_at_T",
+   "value": 0.1681755926863585,
+   "error": 0.023757484321079735,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz240/z_at_T",
+   "value": -1.0584163167732519,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz240/pred_increment_at_T_kd_fixed",
+   "value": 0.17854813794151014,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz240/T_member",
+   "value": 1.0099992393228088,
+   "error": 0.0029345459573835286,
+   "source": "results/christmas2026/runs/C_hex240/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz240/T_B20",
+   "value": 1.002158146797588,
+   "error": 8.825312022958486e-05,
+   "source": "results/christmas2026/runs/C_hex240/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/dlnlambdaR_dT",
+   "value": -7.629470755371409,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz240/pred_increment_at_T",
+   "value": 0.01542918445946373,
+   "error": 0.02582191872780867,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz240/z_at_T",
+   "value": 0.12251826858403163,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz240/pred_increment_at_T_kd_fixed",
+   "value": 0.014273005803693062,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex240/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz480/T_member",
+   "value": 1.0028187885157078,
+   "error": 0.0039020660362661624,
+   "source": "results/christmas2026/runs/C_hex480/B7_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz480/T_B20",
+   "value": 1.0029650258239706,
+   "error": 8.414038939985475e-05,
+   "source": "results/christmas2026/runs/C_hex480/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/dlnlambdaR_dT",
+   "value": -7.6302888462230545,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz480/pred_increment_at_T",
+   "value": 0.316165354258671,
+   "error": 0.02474880699882541,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B7/Lz480/z_at_T",
+   "value": -2.388249437288796,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B7/Lz480/pred_increment_at_T_kd_fixed",
+   "value": 0.3135194578227657,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B7.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz480/T_member",
+   "value": 0.9931790440882791,
+   "error": 0.0032494757116356787,
+   "source": "results/christmas2026/runs/C_hex480/B10_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz480/T_B20",
+   "value": 1.0029650258239706,
+   "error": 8.414038939985475e-05,
+   "source": "results/christmas2026/runs/C_hex480/B20_r*.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/dlnlambdaR_dT",
+   "value": -7.629470755371409,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "at fixed density, Butler-Brokaw scaling"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz480/pred_increment_at_T",
+   "value": 0.044206394855339615,
+   "error": 0.02682018623266686,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "sensitivity estimate (assumed sqrt(T) scaling of lambda_0, D_12; B10 uses E_a of B8)"
+  },
+  {
+   "name": "T_sensitivity/B10/Lz480/z_at_T",
+   "value": -1.5891667409820145,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": ""
+  },
+  {
+   "name": "T_sensitivity/B10/Lz480/pred_increment_at_T_kd_fixed",
+   "value": 0.04709831704582579,
+   "error": null,
+   "source": "results/christmas2026/runs/C_hex480/*.json + results/christmas2026/pooled/B_emd/B_emd__B10.json + data/family_geometry.json",
+   "note": "only K, x_D, lambda_R, lambda_0, D_12 moved to T"
+  },
+  {
+   "name": "geminate/B6.5/f_tauint_over_tauchem",
+   "value": 1.5639675171120044,
+   "error": 0.3452845170900029,
+   "source": "results/christmas2026/runs/B_emd/B6.5_r*.json",
+   "note": "tau_int(N_D) flagged > T/40 in the runs; estimator unreliable (section 02)"
+  },
+  {
+   "name": "geminate/B6.5/Lz120/ell_with_kd_over_f",
+   "value": 39.61237373271,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz120/phi_with_kd_over_f",
+   "value": 0.757339113339412,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz120/lambda_star_with_kd_over_f",
+   "value": 0.641976841662823,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz120/pred_increment_with_kd_over_f",
+   "value": 0.060962163054669394,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz240/ell_with_kd_over_f",
+   "value": 39.61237373271,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz240/phi_with_kd_over_f",
+   "value": 1.514678226678824,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz240/lambda_star_with_kd_over_f",
+   "value": 0.7215209322969607,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz240/pred_increment_with_kd_over_f",
+   "value": 0.17186643888775244,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz480/ell_with_kd_over_f",
+   "value": 39.61237373271,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz480/phi_with_kd_over_f",
+   "value": 3.029356453357648,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz480/lambda_star_with_kd_over_f",
+   "value": 0.8359364105073616,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B6.5/Lz480/pred_increment_with_kd_over_f",
+   "value": 0.3221622874621326,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/f_tauint_over_tauchem",
+   "value": 2.0043315544655975,
+   "error": 0.415525257223193,
+   "source": "results/christmas2026/runs/B_emd/B7_r*.json",
+   "note": "tau_int(N_D) flagged > T/40 in the runs; estimator unreliable (section 02)"
+  },
+  {
+   "name": "geminate/B7/Lz120/ell_with_kd_over_f",
+   "value": 56.991296205420966,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz120/phi_with_kd_over_f",
+   "value": 0.5263961691951555,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz120/lambda_star_with_kd_over_f",
+   "value": 0.5877976103346546,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz120/pred_increment_with_kd_over_f",
+   "value": 0.030792254237677508,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz240/ell_with_kd_over_f",
+   "value": 56.991296205420966,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz240/phi_with_kd_over_f",
+   "value": 1.052792338390311,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz240/lambda_star_with_kd_over_f",
+   "value": 0.6380475265057363,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz240/pred_increment_with_kd_over_f",
+   "value": 0.09989252099591728,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz480/ell_with_kd_over_f",
+   "value": 56.991296205420966,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz480/phi_with_kd_over_f",
+   "value": 2.105584676780622,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz480/lambda_star_with_kd_over_f",
+   "value": 0.7414595227586349,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "geminate/B7/Lz480/pred_increment_with_kd_over_f",
+   "value": 0.24150830390113143,
+   "error": null,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "central inputs, k_d / f"
+  },
+  {
+   "name": "jump_fraction_conduction",
+   "value": 0.03571428571428572,
+   "error": null,
+   "source": "results/christmas2026/hex/*/*.json",
+   "note": "pure conduction, uniform slab sources"
+  }
+ ]
+}
