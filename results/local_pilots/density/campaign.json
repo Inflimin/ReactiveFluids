@@ -1,0 +1,60 @@
+{
+ "spec": {
+  "family": "data/family_geometry.json",
+  "base": {
+   "Integrator": "Rattle",
+   "N": 2048,
+   "Temperature": 1.0,
+   "Dimers": "auto",
+   "Dt": 0.00025,
+   "Preparation": {
+    "LangevinTime": 50.0,
+    "Dt": 0.000125
+   },
+   "Production": {
+    "Time": 1500.0,
+    "Ensemble": {
+     "Csvr": 1.0
+    }
+   },
+   "Sampling": {
+    "ObserveStride": 0.01,
+    "SeriesStride": 0.5,
+    "KineticsStride": 0.002,
+    "MsdStride": 0.1,
+    "ModesStride": 0.25,
+    "Modes": [
+     1,
+     2,
+     3
+    ],
+    "Correlator": [
+     16,
+     2,
+     24
+    ]
+   }
+  },
+  "groups": [
+   {
+    "name": "density",
+    "members": [
+     "B7"
+    ],
+    "replicas": 1,
+    "grid": {
+     "Density": [
+      0.01,
+      0.02,
+      0.03,
+      0.05,
+      0.08
+     ]
+    }
+   }
+  ]
+ },
+ "git": "0d86f31-dirty",
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "runs": 5
+}

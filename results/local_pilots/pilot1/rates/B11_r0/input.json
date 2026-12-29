@@ -1,0 +1,30 @@
+{
+ "Integrator": "Rattle",
+ "N": 1024,
+ "Density": 0.03,
+ "Temperature": 1.0,
+ "Dimers": 63,
+ "Dt": 0.00025,
+ "Preparation": {
+  "LangevinTime": 100.0,
+  "Dt": 0.000125
+ },
+ "Production": {
+  "Time": 5000.0,
+  "Ensemble": {
+   "Csvr": 1.0
+  }
+ },
+ "Potential": {
+  "eps_b": 9.290388650007921,
+  "sigma_b": 0.534539,
+  "r_h": 0.85,
+  "u_h": 3.927183945815315,
+  "theta_max_deg": 27.0,
+  "dtheta_deg": 3.0,
+  "r_cut": 2.5
+ },
+ "Seed": 142729734094598,
+ "Label": "rates B11_r0 (dW 11.0)",
+ "Output": "out"
+}

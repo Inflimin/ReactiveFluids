@@ -1,0 +1,9 @@
+{"family": "data/family_geometry.json",
+ "base": {"Integrator": "Rattle", "N": 1024, "Density": 0.03, "Temperature": 1.0, "Dimers": "auto", "Dt": 2.5e-4,
+          "Preparation": {"LangevinTime": 100.0, "Dt": 1.25e-4},
+          "Production": {"Time": 5000.0, "Ensemble": "Nve"}},
+ "groups": [
+   {"name": "rates", "members": ["B6.5", "B7", "B8", "B9", "B10", "B11"], "replicas": 1,
+    "set": {"Production": {"Ensemble": {"Csvr": 1.0}}}},
+   {"name": "emd", "members": ["B7", "B10", "B20"], "replicas": 2}
+ ]}

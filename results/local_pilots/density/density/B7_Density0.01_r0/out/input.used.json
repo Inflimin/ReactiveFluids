@@ -1,0 +1,61 @@
+{
+  "Label": "density B7_Density0.01_r0 (dW 7.0)",
+  "Potential": {
+    "eps_b": 9.24439936761328,
+    "sigma_b": 0.534539,
+    "r_h": 0.85,
+    "u_h": -0.09004453867930123,
+    "theta_max_deg": 27.0,
+    "dtheta_deg": 3.0,
+    "r_cut": 2.5,
+    "lj_only": false
+  },
+  "Offset": 0.5,
+  "Inertia": 0.25,
+  "Integrator": "Rattle",
+  "N": 2048,
+  "Density": 0.01,
+  "BoxShape": null,
+  "Temperature": 1.0,
+  "Dimers": 50,
+  "Seed": 47359692175848,
+  "Dt": 0.00025,
+  "Skin": 0.5,
+  "Preparation": {
+    "LangevinTime": 50.0,
+    "Friction": 1.0,
+    "Dt": 0.000125
+  },
+  "Production": {
+    "Time": 1500.0,
+    "Ensemble": {
+      "Csvr": 1.0
+    },
+    "RestoreEvery": 100.0
+  },
+  "Sampling": {
+    "ObserveStride": 0.01,
+    "SeriesStride": 0.5,
+    "KineticsStride": 0.002,
+    "MsdStride": 0.1,
+    "ModesStride": 0.25,
+    "Modes": [
+      1,
+      2,
+      3
+    ],
+    "Correlator": [
+      16,
+      2,
+      24
+    ]
+  },
+  "Kinetics": {
+    "RGeom": 0.8,
+    "RCore": 0.7,
+    "RFree": 1.0
+  },
+  "Hex": null,
+  "Output": "out",
+  "CheckpointEvery": 1800.0
+}

@@ -1,0 +1,54 @@
+{
+ "spec": {
+  "family": "data/family_geometry.json",
+  "base": {
+   "Integrator": "Rattle",
+   "N": 1024,
+   "Density": 0.03,
+   "Temperature": 1.0,
+   "Dimers": "auto",
+   "Dt": 0.00025,
+   "Preparation": {
+    "LangevinTime": 100.0,
+    "Dt": 0.000125
+   },
+   "Production": {
+    "Time": 5000.0,
+    "Ensemble": "Nve"
+   }
+  },
+  "groups": [
+   {
+    "name": "rates",
+    "members": [
+     "B6.5",
+     "B7",
+     "B8",
+     "B9",
+     "B10",
+     "B11"
+    ],
+    "replicas": 1,
+    "set": {
+     "Production": {
+      "Ensemble": {
+       "Csvr": 1.0
+      }
+     }
+    }
+   },
+   {
+    "name": "emd",
+    "members": [
+     "B7",
+     "B10",
+     "B20"
+    ],
+    "replicas": 2
+   }
+  ]
+ },
+ "git": "266b38b",
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "runs": 12
+}

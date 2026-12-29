@@ -1,0 +1,4 @@
+# N 500 rho 0.03 L 25.544 dimers_inserted 31 integrator Rotor
+# dt steps rms_dE_per_N drift_per_N_per_1000tau max_abs_dE_per_N T_kin steps_per_s us_per_molstep
+1.25e-4 1600000 8.021e-5 -5.749e-4 1.806e-4 1.0080 32690 0.0612
+6.25e-5 3200000 7.224e-6 8.194e-5 1.819e-5 1.0089 33719 0.0593

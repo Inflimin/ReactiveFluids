@@ -1,0 +1,8 @@
+/home/user/reactivefluids/runs/dtbias/Rattle_1.25e-4
+/home/user/reactivefluids/runs/dtbias/Rattle_2.5e-4
+/home/user/reactivefluids/runs/dtbias/Rattle_3.5e-4
+/home/user/reactivefluids/runs/dtbias/Rattle_6.25e-5
+/home/user/reactivefluids/runs/dtbias/Rotor_1.25e-4
+/home/user/reactivefluids/runs/dtbias/Rotor_2.5e-4
+/home/user/reactivefluids/runs/dtbias/Rotor_3.5e-4
+/home/user/reactivefluids/runs/dtbias/Rotor_6.25e-5

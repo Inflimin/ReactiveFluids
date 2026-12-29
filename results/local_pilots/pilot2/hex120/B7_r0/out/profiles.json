@@ -1,0 +1,18 @@
+{
+  "area": 144.11108968865864,
+  "bin_columns": [
+    "n",
+    "T_trans",
+    "T_rot",
+    "x_bound",
+    "x_geom",
+    "phi"
+  ],
+  "bins": 80,
+  "block_time": 100.0,
+  "dtype": "<f8",
+  "flux": 0.001,
+  "layout": "t_end, energy added to the hot slab so far, then per bin the columns",
+  "lz": 120.04627844654686,
+  "slabs": 20
+}

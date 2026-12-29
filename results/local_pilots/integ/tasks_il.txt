@@ -1,0 +1,16 @@
+/home/user/reactivefluids/runs/integ/rotor/B7_r0
+/home/user/reactivefluids/runs/integ/rattle/B7_r0
+/home/user/reactivefluids/runs/integ/rotor/B7_r1
+/home/user/reactivefluids/runs/integ/rattle/B7_r1
+/home/user/reactivefluids/runs/integ/rotor/B7_r2
+/home/user/reactivefluids/runs/integ/rattle/B7_r2
+/home/user/reactivefluids/runs/integ/rotor/B7_r3
+/home/user/reactivefluids/runs/integ/rattle/B7_r3
+/home/user/reactivefluids/runs/integ/rotor/B7_r4
+/home/user/reactivefluids/runs/integ/rattle/B7_r4
+/home/user/reactivefluids/runs/integ/rotor/B7_r5
+/home/user/reactivefluids/runs/integ/rattle/B7_r5
+/home/user/reactivefluids/runs/integ/rotor/B7_r6
+/home/user/reactivefluids/runs/integ/rattle/B7_r6
+/home/user/reactivefluids/runs/integ/rotor/B7_r7
+/home/user/reactivefluids/runs/integ/rattle/B7_r7

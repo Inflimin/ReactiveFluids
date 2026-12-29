@@ -1,0 +1,7 @@
+{"family": "data/family_geometry.json",
+ "base": {"Integrator": "Rattle", "N": 2048, "Temperature": 1.0, "Dimers": "auto", "Dt": 2.5e-4,
+          "Preparation": {"LangevinTime": 50.0, "Dt": 1.25e-4},
+          "Production": {"Time": 1500.0, "Ensemble": {"Csvr": 1.0}},
+          "Sampling": {"ObserveStride": 0.01, "SeriesStride": 0.5, "KineticsStride": 0.002, "MsdStride": 0.1,
+                       "ModesStride": 0.25, "Modes": [1, 2, 3], "Correlator": [16, 2, 24]}},
+ "groups": [{"name": "density", "members": ["B7"], "replicas": 1, "grid": {"Density": [0.01, 0.02, 0.03, 0.05, 0.08]}}]}

@@ -1,0 +1,29 @@
+{
+ "Integrator": "Rattle",
+ "N": 1024,
+ "Density": 0.03,
+ "Temperature": 1.0,
+ "Dimers": 63,
+ "Dt": 0.00025,
+ "Preparation": {
+  "LangevinTime": 100.0,
+  "Dt": 0.000125
+ },
+ "Production": {
+  "Time": 5000.0,
+  "Ensemble": "Nve"
+ },
+ "Potential": {
+  "eps_b": 9.35623207458585,
+  "sigma_b": 0.534539,
+  "r_h": 0.85,
+  "u_h": 13.011872963622272,
+  "theta_max_deg": 27.0,
+  "dtheta_deg": 3.0,
+  "r_cut": 2.5
+ },
+ "Seed": 4721510562658,
+ "Label": "emd B20_r0 (dW 20.0)",
+ "Output": "out",
+ "CheckpointEvery": 300.0
+}

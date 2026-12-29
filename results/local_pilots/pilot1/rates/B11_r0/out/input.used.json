@@ -1,0 +1,61 @@
+{
+  "Label": "rates B11_r0 (dW 11.0)",
+  "Potential": {
+    "eps_b": 9.290388650007921,
+    "sigma_b": 0.534539,
+    "r_h": 0.85,
+    "u_h": 3.927183945815315,
+    "theta_max_deg": 27.0,
+    "dtheta_deg": 3.0,
+    "r_cut": 2.5,
+    "lj_only": false
+  },
+  "Offset": 0.5,
+  "Inertia": 0.25,
+  "Integrator": "Rattle",
+  "N": 1024,
+  "Density": 0.03,
+  "BoxShape": null,
+  "Temperature": 1.0,
+  "Dimers": 63,
+  "Seed": 142729734094598,
+  "Dt": 0.00025,
+  "Skin": 0.5,
+  "Preparation": {
+    "LangevinTime": 100.0,
+    "Friction": 1.0,
+    "Dt": 0.000125
+  },
+  "Production": {
+    "Time": 5000.0,
+    "Ensemble": {
+      "Csvr": 1.0
+    },
+    "RestoreEvery": 100.0
+  },
+  "Sampling": {
+    "ObserveStride": 0.01,
+    "SeriesStride": 0.5,
+    "KineticsStride": 0.002,
+    "MsdStride": 0.1,
+    "ModesStride": 0.25,
+    "Modes": [
+      1,
+      2,
+      3
+    ],
+    "Correlator": [
+      16,
+      2,
+      24
+    ]
+  },
+  "Kinetics": {
+    "RGeom": 0.8,
+    "RCore": 0.7,
+    "RFree": 1.0
+  },
+  "Hex": null,
+  "Output": "out",
+  "CheckpointEvery": 1800.0
+}

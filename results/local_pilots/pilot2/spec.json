@@ -1,0 +1,80 @@
+{
+ "family": "data/family_geometry.json",
+ "base": {
+  "Integrator": "Rattle",
+  "Density": 0.02,
+  "Temperature": 1.0,
+  "Dimers": "auto",
+  "Dt": 0.00025,
+  "Preparation": {
+   "LangevinTime": 100.0,
+   "Dt": 0.000125
+  },
+  "Production": {
+   "Time": 6000.0,
+   "Ensemble": "Nve"
+  }
+ },
+ "groups": [
+  {
+   "name": "hex120",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 1,
+   "set": {
+    "N": 346,
+    "BoxShape": [
+     1,
+     1,
+     10
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.001,
+     "Bins": 80,
+     "ProfileStride": 0.1,
+     "BlockTime": 100.0
+    }
+   }
+  },
+  {
+   "name": "hex240",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 1,
+   "set": {
+    "N": 691,
+    "BoxShape": [
+     1,
+     1,
+     20
+    ],
+    "Hex": {
+     "Slabs": 20,
+     "Flux": 0.0005,
+     "Bins": 80,
+     "ProfileStride": 0.1,
+     "BlockTime": 100.0
+    }
+   }
+  },
+  {
+   "name": "emd02",
+   "members": [
+    "B7",
+    "B20"
+   ],
+   "replicas": 1,
+   "set": {
+    "N": 1024,
+    "Production": {
+     "Time": 5000.0
+    }
+   }
+  }
+ ]
+}

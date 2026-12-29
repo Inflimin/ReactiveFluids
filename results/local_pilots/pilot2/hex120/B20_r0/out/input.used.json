@@ -1,0 +1,70 @@
+{
+  "Label": "hex120 B20_r0 (dW 20.0)",
+  "Potential": {
+    "eps_b": 9.35623207458585,
+    "sigma_b": 0.534539,
+    "r_h": 0.85,
+    "u_h": 13.011872963622272,
+    "theta_max_deg": 27.0,
+    "dtheta_deg": 3.0,
+    "r_cut": 2.5,
+    "lj_only": false
+  },
+  "Offset": 0.5,
+  "Inertia": 0.25,
+  "Integrator": "Rattle",
+  "N": 346,
+  "Density": 0.02,
+  "BoxShape": [
+    1.0,
+    1.0,
+    10.0
+  ],
+  "Temperature": 1.0,
+  "Dimers": 15,
+  "Seed": 175165590313913,
+  "Dt": 0.00025,
+  "Skin": 0.5,
+  "Preparation": {
+    "LangevinTime": 100.0,
+    "Friction": 1.0,
+    "Dt": 0.000125
+  },
+  "Production": {
+    "Time": 6000.0,
+    "Ensemble": "Nve",
+    "RestoreEvery": 100.0
+  },
+  "Sampling": {
+    "ObserveStride": 0.01,
+    "SeriesStride": 0.5,
+    "KineticsStride": 0.002,
+    "MsdStride": 0.1,
+    "ModesStride": 0.25,
+    "Modes": [
+      1,
+      2,
+      3
+    ],
+    "Correlator": [
+      16,
+      2,
+      24
+    ]
+  },
+  "Kinetics": {
+    "RGeom": 0.8,
+    "RCore": 0.7,
+    "RFree": 1.0
+  },
+  "Hex": {
+    "Slabs": 20,
+    "Flux": 0.001,
+    "Period": 1,
+    "Bins": 80,
+    "ProfileStride": 0.1,
+    "BlockTime": 100.0
+  },
+  "Output": "out",
+  "CheckpointEvery": 1800.0
+}

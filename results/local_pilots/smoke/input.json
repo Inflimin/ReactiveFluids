@@ -1,0 +1,9 @@
+{
+  "Label": "smoke B7 rotor",
+  "Potential": {"eps_b": 9.2444, "sigma_b": 0.534539, "r_h": 0.85, "u_h": -0.09, "theta_max_deg": 27.0, "dtheta_deg": 3.0, "r_cut": 2.5},
+  "N": 300, "Density": 0.03, "Temperature": 1.0, "Dimers": 19, "Seed": 1,
+  "Dt": 1.25e-4,
+  "Preparation": {"LangevinTime": 20.0},
+  "Production": {"Time": 50.0, "Ensemble": "Nve"},
+  "Output": "out"
+}

@@ -1,0 +1,10 @@
+/home/user/reactivefluids/runs/pilot1/rates/B10_r0
+/home/user/reactivefluids/runs/pilot1/rates/B11_r0
+/home/user/reactivefluids/runs/pilot2/hex120/B7_r0
+/home/user/reactivefluids/runs/pilot2/hex120/B20_r0
+/home/user/reactivefluids/runs/pilot2/hex240/B7_r0
+/home/user/reactivefluids/runs/pilot2/hex240/B20_r0
+/home/user/reactivefluids/runs/pilot2/emd02/B7_r0
+/home/user/reactivefluids/runs/pilot2/emd02/B20_r0
+/home/user/reactivefluids/runs/pilot1/emd/B7_r0
+/home/user/reactivefluids/runs/pilot1/emd/B20_r0

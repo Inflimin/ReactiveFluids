@@ -1,0 +1,6 @@
+# N 500 rho 0.03 L 25.544 dimers_inserted 31 integrator Rattle
+# dt steps rms_dE_per_N drift_per_N_per_1000tau max_abs_dE_per_N T_kin steps_per_s us_per_molstep
+1e-3 200000 NaN NaN 1.038e3 NaN 5255 0.3806
+5e-4 400000 1.680e-2 1.347e-1 2.612e-2 1.0061 31174 0.0642
+2.5e-4 800000 7.801e-4 1.946e-3 1.215e-3 1.0117 32667 0.0612
+1.25e-4 1600000 2.438e-5 -2.448e-4 7.458e-5 1.0057 33170 0.0603

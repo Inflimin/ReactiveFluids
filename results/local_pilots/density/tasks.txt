@@ -1,0 +1,5 @@
+/home/user/reactivefluids/runs/density/density/B7_Density0.01_r0
+/home/user/reactivefluids/runs/density/density/B7_Density0.02_r0
+/home/user/reactivefluids/runs/density/density/B7_Density0.03_r0
+/home/user/reactivefluids/runs/density/density/B7_Density0.05_r0
+/home/user/reactivefluids/runs/density/density/B7_Density0.08_r0
