@@ -712,6 +712,63 @@ the significance threshold set to 0 (to force the fallback), `hex120/B20` and `h
 keep all blocks (`z = +0.99`, `+1.94`); the four pilot runs give the same conductivities
 as before the change.
 
+### 4.6b Diagnostic of C_hex960/B7_r0 (30 December 2026)
+
+The `--stationarity --segments 6` diagnostic recommended above was run on
+DelftBlue (output in `results/christmas2026/hex/C_hex960/diagnostics/B7_r0_stationarity.txt`).
+It settles the question: the run was **not stationary in its first half, and
+is stationary in its second half** [measured].
+
+| segment (time units) | interior conductivity | x_cold - x_hot |
+|---|---|---|
+| 0-4000 | 1.58 ± 1.1 | 0.038 ± 0.018 |
+| 4000-8000 | 1.22 ± 0.57 | 0.054 ± 0.017 |
+| 8000-12000 | 0.86 ± 0.35 | 0.031 ± 0.015 |
+| 12000-16000 | 0.66 ± 0.20 | 0.030 ± 0.012 |
+| 16000-20000 | 0.68 ± 0.12 | 0.029 ± 0.012 |
+| 20000-24000 | 0.69 ± 0.17 | 0.042 ± 0.010 |
+
+The interior temperature gradient grows steadily over the first three
+segments and is flat over the last three: a transient that ended near
+t = 12000, not a slow fluctuation. (The segment errors use the whole-run
+tau_int of 6 blocks, which the transient inflates, so they are too large.)
+The 15000 time units of equilibration before sampling were not enough for
+this box; the CAMPAIGN.md rule (3 tau_1 of the slowest thermal mode) does
+not cover the slow chemical part of the transient [hypothesis].
+
+**Second half only** (`--skip 12000`, 60 blocks; output in
+`diagnostics/B7_r0_skip12000.txt`) [measured]:
+
+| quantity | HEX, t > 12000 | Brokaw cell | z |
+|---|---|---|---|
+| lambda_interior | 0.675 ± 0.035 | 0.977 ± 0.020 | -7.6 (-3.3 with error 0.09) |
+| lambda_e2e_edge | 0.788 ± 0.069 | 0.929 ± 0.019 | -2.0 |
+| increment over B20 (interior; B20 mean over Lz 120-480, 0.550 ± 0.026) | +0.125 ± 0.043 | +0.411 ± 0.025 | -5.7 (-2.9 with error 0.09) |
+| x_cold - x_hot | 0.034 ± 0.011 | 0.039 ± 0.001 | -0.5 |
+| dx_bound/dzeta (1e-5) | 7.4 ± 2.4 | 9.6 ± 0.2 | -0.9 |
+
+The error of lambda_interior over the second half is uncertain: hex.py gives
+0.035 (tau_int of the slope 0.79 blocks), while the weighted mean of the
+three steady segments, 0.677 ± 0.088, uses the drift-inflated tau_int. The
+true error lies between the two, so the interior value is 3.3 to 7.6 sigma
+below the Brokaw cell [measured]. The end-to-end value (0.79 ± 0.07) is
+higher than the interior one and only 2 sigma below its prediction; the
+difference between the two estimators in this box is not understood
+[observation].
+
+**Consequence.** The B7 point at Lz = 960 is now usable, and it agrees with
+the shorter boxes: the measured conductivity gain from chemistry is well
+below the finite-rate prediction (about 30 % of the predicted interior
+increment), **while the composition gradient matches the prediction**
+(z = -0.5) [measured, one run]. Chemistry is clearly happening in the box,
+but it carries less heat than the theory says. If confirmed, this points to
+the reactive heat flux per unit composition gradient (the enthalpy carried
+per transported dimer, or the effective D_12 in the gradient) rather than to
+the reaction rate [hypothesis]. The extension to 68 000 is no longer needed
+to settle stationarity; a second replica at Lz = 960 (started from an
+equilibrated HEX state, or with a longer equilibration) would test the
+conclusion [hypothesis].
+
 ### 4.7 Open issues and flags
 
 * `C_hex960/B7_r0` is borderline stationary (split-half `z = -4.66` against the threshold

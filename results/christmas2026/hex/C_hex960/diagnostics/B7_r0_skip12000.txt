@@ -1,0 +1,19 @@
+# python3 tools/hex.py /scratch/yizewu/xmas/C_hex960/B7_r0/out --skip 12000 --json B7_r0_skip12000.json
+# run on DelftBlue login node, 2026-12-30, repo at 1234370; the JSON (with profiles) is in
+# /scratch/yizewu/xmas/analysis/hex/C_hex960/B7_r0_skip12000.json
+== /scratch/yizewu/xmas/C_hex960/B7_r0/out: Lz 960, 320 bins, 20 slabs, <T> 0.9966, n 0.02, mean free path 11.3
+   flux nominal 0.000125  measured 0.000125
+   relaxation tau1 1.448e+04 (significance 19.8); skip 12000 -> 60 of 120 blocks of 200
+   skip reason: given; stationary True; split-half slopes -0.0001093 +- 1.2e-05 / -0.0001853 +- 1.2e-05 (z = -4.66)
+   interior margin 11.3 sigma = 4 bins; tau_int(slope) 0.789 blocks
+   lambda_interior            0.67476 +- 0.035
+   lambda_e2e_edge            0.78803 +- 0.069
+   lambda_e2e_slab            0.80225 +- 0.14
+   jump_fraction              -0.07005 +- 0.16
+   jump_fraction_conduction   0.035714
+   x_bound_hot                0.089272 +- 0.0068
+   x_bound_cold               0.12283 +- 0.0081
+   dx_bound_dzeta             7.3823e-05 +- 2.4e-05
+   lambda_interior margin 5   0.68859 +- 0.034
+   lambda_interior margin 10  0.67476 +- 0.035
+   lambda_interior margin 20  0.656 +- 0.034

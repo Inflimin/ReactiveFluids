@@ -54,35 +54,31 @@ its Green–Kubo lambda_0 (z = −0.6) [measured]. The reacting members rise wit
 box length (B7: +0.22 ± 0.07 from Lz = 120 to 480), but **less than the
 Brokaw theory predicts**: the gain of B7 over B20 at Lz = 480 is
 0.10 ± 0.09 against 0.32 predicted (z = −2.4), and B6.5 at Lz = 240 gains
-0.04 ± 0.07 against 0.23 (z = −2.6) [measured]. The one B7 run at Lz = 960
-(0.85 ± 0.14, compatible with the theory, z = −0.9) is borderline stationary:
-its two halves give 1.14 ± 0.12 and 0.67 ± 0.04 (nominal errors, 2–3
-times too small), so it does not settle the question [measured]; its dimer
-excess on the cold side, 0.037 ± 0.007, matches the theory's 0.039
-(0.030 ± 0.008 after subtracting the frozen B20 excess, still within 1.3
-sigma; whether it is stationary is unchecked, §4.6) [measured]. Part of
+0.04 ± 0.07 against 0.23 (z = −2.6) [measured]. In the longest box,
+Lz = 960, the B7 run needed 12 000 time units to become steady (§4.6b); over
+its steady second half it gains +0.13 ± 0.04 over B20 against +0.41
+predicted (z = −5.7, or −2.9 with a cautious error), **while its dimer excess
+on the cold side, 0.034 ± 0.011, matches the theory's 0.039** (z = −0.5)
+[measured, one run]: the chemistry happens, but carries less heat than the
+theory predicts [observation]. Part of
 the gap may come from an effective dissociation rate 1.5–2 times slower than the event count
 (re-binding) [hypothesis]; the short boxes also read low for all members,
 so only the differences to B20 in the same box are a fair test.
 
 ## What is not settled and what it needs
 
-* **B7 at Lz = 960 is borderline stationary.** The two HEX analyses that
-  failed in the archive (C_hex240/B6.5_r0, C_hex960/B7_r0) were rerun with
-  the fixed `tools/hex.py`; both pass its split-half test and keep all
-  blocks. B6.5 at 240 is an ordinary run (z = −1.94), but in the B7 run at
-  960 the temperature gradient of the second half is 1.7 times that of the
-  first (z = −4.66, threshold 5). Recommended (§4.6): look at the
-  `--stationarity` output (seconds), then extend that run from its
-  checkpoint to 68 000 time units (about 16.5 core-h).
+* **B7 at Lz = 960 was not steady in its first half.** The diagnostic
+  (§4.6b) shows a transient that ended near t = 12 000 and a steady second
+  half, which is now used. Its error is uncertain by a factor of about 2.
+  The other failed analysis (B6.5 at Lz = 240) is an ordinary run.
 * **Why the composition relaxes more slowly than the event rate suggests**
   (re-binding, non-exponential relaxation, or estimator bias) decides both
   the bulk-viscosity and the HEX discrepancy. It needs a short analysis of
   the raw `series.bin` and `events.csv` files on the cluster, not new runs.
 * **More simulation would help the HEX comparison only**: the HEX error bars
   (0.05–0.09 on increments of 0.1–0.3) and the short-box bias limit the test
-  of the finite-rate theory. After the extension of C_hex960/B7_r0, a
-  second replica of C_hex960/B7 and of C_hex480/B7, and new B6.5 runs at
+  of the finite-rate theory. A second replica of C_hex960/B7
+  (with a longer equilibration) and of C_hex480/B7, and new B6.5 runs at
   Lz = 480 and 960, would be the most informative [hypothesis].
 * A_thermo at T = 0.9 condensed (S(k_min) grew to about 200): those runs are
   excluded from the van 't Hoff and Arrhenius fits [observation].

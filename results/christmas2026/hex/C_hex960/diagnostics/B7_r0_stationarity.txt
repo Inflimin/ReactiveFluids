@@ -1,0 +1,15 @@
+# python3 tools/hex.py /scratch/yizewu/xmas/C_hex960/B7_r0/out --stationarity --segments 6
+# run on DelftBlue login node, 2026-12-30, repo at 1234370 (analysis/christmas2026)
+== stationarity /scratch/yizewu/xmas/C_hex960/B7_r0/out: Lz 960, 120 blocks of 200 (run 24000)
+   relaxation fit of the interior slope: tau1 1.448e+04, significance 19.8, edge False, a -0.0002284, b 0.0001662
+   tau_int(slope) 5.98 blocks = 1195 time units
+   split-half slope -0.0001093 +- 1.2e-05 / -0.0001853 +- 1.2e-05, z = -4.66
+   --skip auto: skip 0 (split-half test: halves agree); stationary True
+   WARNING 3 tau1 = 43438.3 would leave less than 0.33 of the run 24000 (significance 19.8), but the mean interior slopes of the two halves agree (z = -4.66, |z| < 5): treated as a slow fluctuation, nothing skipped
+         t0       t1               dT/dzeta    lambda_interior             T_hot            T_cold               <T>       x_cold - x_hot
+          0     4000 -7.9289e-05 +- 5.5e-05      1.5765 +- 1.1  1.03702 +- 1.0e-02  0.97921 +- 1.3e-02  1.00713 +- 6.0e-03 +3.78e-02 +- 1.8e-02
+       4000     8000 -1.0258e-04 +- 4.8e-05     1.2185 +- 0.57  1.04738 +- 1.5e-02  0.95407 +- 1.1e-02  0.98919 +- 4.3e-03 +5.39e-02 +- 1.7e-02
+       8000    12000 -1.4606e-04 +- 6.0e-05     0.8558 +- 0.35  1.05500 +- 1.0e-02  0.97478 +- 1.3e-02  0.99767 +- 3.4e-03 +3.12e-02 +- 1.5e-02
+      12000    16000 -1.8987e-04 +- 5.7e-05     0.65836 +- 0.2  1.03299 +- 1.4e-02  0.97532 +- 1.4e-02  0.99678 +- 1.9e-03 +3.04e-02 +- 1.2e-02
+      16000    20000 -1.8408e-04 +- 3.2e-05    0.67904 +- 0.12  1.03482 +- 1.2e-02  0.96770 +- 1.1e-02  0.99821 +- 3.3e-03 +2.87e-02 +- 1.2e-02
+      20000    24000 -1.8180e-04 +- 4.5e-05    0.68755 +- 0.17  1.05470 +- 1.7e-02  0.95511 +- 1.1e-02  0.99469 +- 4.1e-03 +4.16e-02 +- 1.0e-02
