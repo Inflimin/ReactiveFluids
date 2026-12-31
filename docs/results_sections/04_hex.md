@@ -630,7 +630,7 @@ cd /scratch/yizewu/xmas/C_hex960/B7_r0
 tail -n 1 launches.jsonl; sha256sum /scratch/yizewu/ReactiveFluids/hpc/bin/rfmd
 cp -a out out_t24000 && cp input.json input_t24000.json
 python3 -c "import json; d = json.load(open('input.json')); d['Production']['Time'] = 68000.0; json.dump(d, open('input.json', 'w'), indent=1)"
-sbatch --account=education-eemcs-courses-tw3740tu --partition=compute-p1 --ntasks=1 \
+sbatch --account=education-eemcs-courses-tw3740tu --partition=compute-p1 --ntasks=1 --cpus-per-task=1 \
     --mem-per-cpu=2G --time=24:00:00 --job-name=hex960_B7_ext \
     --chdir=/scratch/yizewu/xmas/C_hex960/B7_r0 \
     --wrap "/scratch/yizewu/ReactiveFluids/hpc/bin/rfmd input.json >> stdout.log 2>> stderr.log"

@@ -1,6 +1,6 @@
 # Proposal: HEX runs to confirm the finite-box result
 
-Status: **proposal, nothing submitted.** Written 31 December 2026 after the
+Status: **submitted 31 December 2026**: runs 2–4 as Slurm job 2548177 (array element 0, 4 cores), run 1 as job 2551000. Written 31 December 2026 after the
 diagnostic of `C_hex960/B7_r0` (`docs/results_sections/04_hex.md`, §4.6b).
 
 ## Why
@@ -84,7 +84,7 @@ B6.5 reacts about 1.6× faster than B7. If the relative gap is the same for
 both members, the reaction rate is not the cause; if it differs, it points to
 the rate (for example re-binding).
 
-## Commands (DelftBlue; only after you approve)
+## Commands (DelftBlue; as submitted)
 
 Connect eduVPN first. From a login node:
 
@@ -114,7 +114,7 @@ python3 -c "import json; d = json.load(open('input.json')); d['Production']['Tim
 ```
 
 ```bash
-sbatch --account=education-eemcs-courses-tw3740tu --partition=compute-p1 --ntasks=1 --mem-per-cpu=2G --time=24:00:00 --job-name=hex960_B7_ext --chdir=/scratch/yizewu/xmas/C_hex960/B7_r0 --wrap "/scratch/yizewu/ReactiveFluids/hpc/bin/rfmd input.json >> stdout.log 2>> stderr.log"
+sbatch --account=education-eemcs-courses-tw3740tu --partition=compute-p1 --ntasks=1 --cpus-per-task=1 --mem-per-cpu=2G --time=24:00:00 --job-name=hex960_B7_ext --chdir=/scratch/yizewu/xmas/C_hex960/B7_r0 --wrap "/scratch/yizewu/ReactiveFluids/hpc/bin/rfmd input.json >> stdout.log 2>> stderr.log"
 ```
 
 Afterwards, `hpc/analyse_campaign.sh /scratch/yizewu/hexconf` analyses runs 2–4,
