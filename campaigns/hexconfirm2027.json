@@ -1,0 +1,20 @@
+{
+ "_comment": "Follow-up HEX runs to confirm the finite-box result of christmas2026 (docs/HEX_PROPOSAL_2027.md). Group names start with D_ so that the seeds (derived from group/run name) differ from the christmas2026 runs. Base is identical to campaigns/christmas2026.json.",
+ "family": "data/family_geometry.json",
+ "family_sha256": "4a1bfd752bb9d181d72594b10f2df79f8a2ae3d62abb87f8cdc0787cc3c0f777",
+ "DimersModel": "finite_density",
+ "finite_density": "data/finite_density_K.json",
+ "base": {"Integrator": "Rattle", "N": 1024, "Density": 0.02, "Temperature": 1.0, "Dimers": "auto",
+          "Dt": 0.00025, "Preparation": {"LangevinTime": 200.0, "Dt": 0.000125},
+          "Production": {"EquilibrationTime": 1000.0, "Time": 20000.0, "Ensemble": "Nve"}},
+ "groups": [
+  {"name": "D_hex960", "members": ["B7", "B6.5"], "replicas": 1,
+   "set": {"N": 2765, "BoxShape": [1, 1, 80],
+           "Hex": {"Slabs": 20, "Flux": 0.000125, "Bins": 320, "ProfileStride": 0.1, "BlockTime": 200.0},
+           "Production": {"EquilibrationTime": 30000.0, "Time": 30000.0}}},
+  {"name": "D_hex480", "members": ["B7", "B6.5"], "replicas": 2,
+   "set": {"N": 1382, "BoxShape": [1, 1, 40],
+           "Hex": {"Slabs": 20, "Flux": 0.00025, "Bins": 160, "ProfileStride": 0.1, "BlockTime": 200.0},
+           "Production": {"EquilibrationTime": 8000.0, "Time": 30000.0}}}
+ ]
+}
