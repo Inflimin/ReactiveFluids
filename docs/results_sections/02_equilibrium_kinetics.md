@@ -345,6 +345,7 @@ NVE relaxation should be about 2.2 times faster than isothermal relaxation.
   matter for section 6, because the Brokaw penetration length uses k_d. It can be
   tested on the cluster by fitting an exponential to the autocorrelation of N_D(t)
   (series.bin) of B_emd B6.5 and by counting same-pair re-associations in events.csv.
+  (Tested in 2e, 31 December 2026: same-pair re-association is below 0.1 %; the slow relaxation comes from short-lived bonds, and the committed rate is f_long k_d. See 2e and 4.6c.)
 * **The variance of N_D supports the NVE heat-coupling term** [measured]. For an
   ideal reacting mixture the equilibrium variance of N_D is N_D / (1 + 4 K n_M) at
   fixed T and N_D / (1 + 4 K n_M + N_D dU^2 / (T^2 C_V)) at fixed energy (the heat of
@@ -376,6 +377,72 @@ in B_emd (circles) and A_thermo T = 1 (triangles). Grey dotted and dashed lines:
 T_run/40 = 500 and T_run/10 = 2000 of the B_emd runs; red dotted and dashed lines:
 T_run/40 = 250 and T_run/10 = 1000 of the A_thermo runs. Measured tau_int above the
 dashed line of its own group is unreliable.*
+
+### 2e. Why the dimer count relaxes slowly: short-lived bonds (31 December 2026)
+
+Section 2d left open why the measured relaxation of N_D is 2-4 times slower than
+the rate constants predict. `tools/composition_relaxation.py` answers it from the
+raw `events.csv` and `series.bin` of the B_emd and A_thermo (T = 1) runs
+(`results/christmas2026/composition/`).
+
+**Most counted bonds live less than a time unit** [measured]. The median bond
+lifetime is 0.5-0.6 time units for every member, while the mean is 350-2400. For
+B7, 62 % of the dissociations end a bond that lived less than 1 time unit and 79 %
+one that lived less than 20; a single exponential with the counted k_d would give
+0.2 % and 3 %. Beyond about 10 time units the fraction stays flat: f_long(w), the
+fraction of bonds living at least w, is 0.197, 0.208, 0.226, 0.255 and 0.251 at
+w = 20 for B6.5-B10 (0.216-0.193 for B7 between w = 10 and 200). These short
+bonds are pairs that cross into the bound state and straight out again
+(recrossing, or a collision complex that is not stabilised) [hypothesis on the
+mechanism; the lifetimes are measured]. Each counts as one association and one
+dissociation, but changes N_D only for a moment.
+
+**Re-binding of the same pair plays no role** [measured]: at most 0.1 % of
+dissociations are followed by the same pair binding again within 200 time units.
+
+**The long-lived bonds are one exponential population** [measured, B6.5-B8]. A fit
+f_c exp(-k_c t) to the lifetime survival for t >= 20 gives k_c / (f_c k_d) = 1.06
+(B6.5), 1.10 (B7) and 1.36 (B8), close to the value 1 that a single population
+requires. For B9 (2.2) and B10 (4.2) the long tail is cut by the run length
+(bonds still alive at the end are not in the list), so the fit is biased.
+
+**The committed rate predicts the relaxation** [measured]. On time scales longer
+than w the composition relaxes with k_d,eff = f_long k_d (and k_a,eff = f_long k_a,
+K unchanged), so tau_eff = tau / f_long. The measured tau is the exponential fit
+to the N_D autocorrelation pooled over the replicas; the bands are the 16-84 %
+range of the same fit on simulated series with the predicted tau and the same run
+length (`acf_bias.txt`; long relaxations are measured too short in these runs):
+
+| member | ensemble | measured tau (fit) | counted k_d: tau, fit band | committed k_d (w = 20): tau, fit band |
+|---|---|---|---|---|
+| B6.5 | NVE | about 900 (from C(300), C(1000); the fit is unreliable, A = 0.49) | 144; 126-167 | 731; 550-1035 |
+| B7 | NVE | 1507 ± 590 | 237; 205-291 | 1141; 817-1868 |
+| B8 | NVE | 2095 ± 480 | 631; 488-891 | 2786; 1616-3464 |
+| B9 | NVE | 4992 ± 1800 | 1642; 1140-2335 | 6447; 3595-8354 |
+| B10 | NVE | 11360 ± 4200 | 4343; 2542-5518 | 17283; 8047-21386 |
+| B6.5 | CSVR | 1113 ± 400 | 320; 242-422 | 1564; 876-1991 |
+| B7 | CSVR | 1634 ± 590 | 530; 374-875 | 2446; 1287-3308 |
+| B8 | CSVR | 1948 ± 340 | 1455; 819-1976 | 6324; 2808-8493 |
+
+(Errors: jackknife over the replicas. NVE: 7 runs of 20000; CSVR: 6 of 10000.)
+
+Seven of the eight measured values lie inside the band of the committed rate.
+With the counted rate the same seven lie far outside their band, by factors of
+2.6-6.4. The eighth, B8 CSVR, lies at the upper edge of the counted band and below
+the committed one; its runs are only 1.6 committed relaxation times long, so the
+fitted value is strongly biased and does not discriminate.
+
+**Consequences.**
+* The rate constants of 2c count every crossing. They are correct as crossing
+  rates and their ratio still gives K, but the rate that relaxes the composition
+  is about 5 times smaller: k_d,eff = 0.20-0.25 k_d.
+* The bulk viscosity (3e) needed a composition relaxation time of 4.42
+  (3.84-5.02) times tau_NVE. The committed rate predicts 1 / f_long = 3.9-5.1
+  (mean 4.4) [measured, agreement within the fit range].
+* The Brokaw penetration length uses the relaxing rate, so it grows by
+  1/sqrt(f_long), about 2.2. With it the HEX results agree with the finite-rate
+  theory (section 4.6c).
+* Points (ii) and (iii) of 2d are not needed to explain the data.
 
 ### Summary of section 2
 

@@ -6053,6 +6053,377 @@
    "note": "no B20 subtracted"
   },
   {
+   "name": "committed/B6.5/f_long_w20",
+   "value": 0.197,
+   "error": 0.0029991280171684878,
+   "source": "results/christmas2026/composition/B_emd.txt",
+   "note": "binomial error"
+  },
+  {
+   "name": "committed/B6.5/Lz120/ell_committed",
+   "value": 71.36477328030739,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz120/pred_increment_committed",
+   "value": 0.02033021254528744,
+   "error": 0.021547793821898188,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz120/z_increment_committed",
+   "value": -1.0809655075617997,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz120/pred_x_cold_minus_hot_committed",
+   "value": 0.002532853782733625,
+   "error": 0.0004997122502419539,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz120/z_composition_committed",
+   "value": -1.361696205165295,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz240/ell_committed",
+   "value": 71.36477328030739,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz240/pred_increment_committed",
+   "value": 0.06927209862590611,
+   "error": 0.025561825923004253,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz240/z_increment_committed",
+   "value": -0.4665171327406604,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz240/pred_x_cold_minus_hot_committed",
+   "value": 0.008460078853098433,
+   "error": 0.0008531040138630966,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B6.5/Lz240/z_composition_committed",
+   "value": 0.052724633444872306,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/f_long_w20",
+   "value": 0.208,
+   "error": 0.003914805833846404,
+   "source": "results/christmas2026/composition/B_emd.txt",
+   "note": "binomial error"
+  },
+  {
+   "name": "committed/B7/Lz120/ell_committed",
+   "value": 88.26572348333607,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz120/pred_increment_committed",
+   "value": 0.013255044012282835,
+   "error": 0.01661445700876716,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz120/z_increment_committed",
+   "value": -0.6008422560153615,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz120/pred_x_cold_minus_hot_committed",
+   "value": 0.0017501278196139487,
+   "error": 0.00037413488214220984,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz120/z_composition_committed",
+   "value": -1.529744961868724,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz240/ell_committed",
+   "value": 88.26572348333607,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz240/pred_increment_committed",
+   "value": 0.04690637907332218,
+   "error": 0.017461560148536538,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz240/z_increment_committed",
+   "value": 0.890123487481214,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz240/pred_x_cold_minus_hot_committed",
+   "value": 0.006182443351186995,
+   "error": 0.0007811014656954443,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz240/z_composition_committed",
+   "value": -0.32097669537352697,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz480/ell_committed",
+   "value": 88.26572348333607,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz480/pred_increment_committed",
+   "value": 0.141827057475586,
+   "error": 0.018889295165597276,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz480/z_increment_committed",
+   "value": -0.4364287666050177,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz480/pred_x_cold_minus_hot_committed",
+   "value": 0.01688722261277867,
+   "error": 0.0010011065626987154,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz480/z_composition_committed",
+   "value": 0.4388724374452277,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz960/ell_committed",
+   "value": 88.26572348333607,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz960/pred_increment_committed",
+   "value": 0.2946641210083668,
+   "error": 0.019841275270814043,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz960/z_increment_committed",
+   "value": 0.02717438214573014,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz960/pred_x_cold_minus_hot_committed",
+   "value": 0.03012031420264919,
+   "error": 0.001040057615025319,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B7/Lz960/z_composition_committed",
+   "value": -0.07229802704082154,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/f_long_w20",
+   "value": 0.251,
+   "error": 0.017805346223298626,
+   "source": "results/christmas2026/composition/B_emd.txt",
+   "note": "binomial error"
+  },
+  {
+   "name": "committed/B10/Lz120/ell_committed",
+   "value": 347.3220365072717,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz120/pred_increment_committed",
+   "value": 0.0008873407099799779,
+   "error": 0.01760417307880352,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz120/z_increment_committed",
+   "value": -1.6275052923807682,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz120/pred_x_cold_minus_hot_committed",
+   "value": 0.00011645426021361036,
+   "error": 5.499791916467044e-05,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz120/z_composition_committed",
+   "value": -1.2846520257298857,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz240/ell_committed",
+   "value": 347.3220365072717,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz240/pred_increment_committed",
+   "value": 0.0033528439490760897,
+   "error": 0.017745945931754128,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz240/z_increment_committed",
+   "value": 0.29619664939581863,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz240/pred_x_cold_minus_hot_committed",
+   "value": 0.0004617030454240545,
+   "error": 0.00020707181443245718,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz240/z_composition_committed",
+   "value": 1.4038338319276822,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz480/ell_committed",
+   "value": 347.3220365072717,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz480/pred_increment_committed",
+   "value": 0.012708254823778575,
+   "error": 0.01919255192252001,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz480/z_increment_committed",
+   "value": -1.2485406737730569,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz480/pred_x_cold_minus_hot_committed",
+   "value": 0.0017836399665518694,
+   "error": 0.000670260242026863,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz480/z_composition_committed",
+   "value": 0.19452966801665517,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz960/ell_committed",
+   "value": 347.3220365072717,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz960/pred_increment_committed",
+   "value": 0.04620267885708773,
+   "error": 0.028076735174098106,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz960/z_increment_committed",
+   "value": -0.7457158058068534,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz960/pred_x_cold_minus_hot_committed",
+   "value": 0.006277377205188181,
+   "error": 0.0014146336817195463,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
+   "name": "committed/B10/Lz960/z_composition_committed",
+   "value": -1.6101146086560925,
+   "error": null,
+   "source": "results/christmas2026/composition/B_emd.txt + results/christmas2026/pooled/B_emd/B_emd__B10.json",
+   "note": "k_d,eff = f_long(w = 20) k_d"
+  },
+  {
    "name": "split_half/C_hex240/B6.5_r0/lambda_first_half",
    "value": 0.7735367208978302,
    "error": 0.1058906425598447,

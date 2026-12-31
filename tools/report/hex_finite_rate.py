@@ -948,6 +948,81 @@ def composition_vs_brokaw(comb: dict, inputs: dict) -> None:
             quote(f"composition_vs_brokaw/{m}/Lz{lz}/z_hex_vs_cell", z2, None, src, "no B20 subtracted")
 
 
+COMPOSITION_TXT = RES / "composition" / "B_emd.txt"
+COMMITTED_W = 20.0
+
+
+def committed_fraction(path: Path, w: float) -> dict[str, tuple[float, int]]:
+    """{member: (f_long(w), dissociations)} from the text output of
+    tools/composition_relaxation.py (blocks '== member: ... N dissociations'
+    followed by a table whose first column is w and second f_long)."""
+    out: dict[str, tuple[float, int]] = {}
+    member, n_diss = None, 0
+    for line in path.read_text().splitlines():
+        if line.startswith("== "):
+            member = line[3:].split(":")[0].strip()
+            n_diss = int(line.split(" dissociations")[0].rsplit(",", 1)[1])
+            continue
+        parts = line.split()
+        if member and len(parts) >= 2 and parts[0].replace(".", "", 1).isdigit():
+            if float(parts[0]) == w:
+                out[member] = (float(parts[1]), n_diss)
+    return out
+
+
+def committed_rate_comparison(inputs: dict, geos: dict) -> None:
+    """Brokaw predictions with the committed dissociation rate
+    k_d,eff = f_long k_d: about 80 % of the counted bonds live less than a
+    few time units (median 0.5) and do not change the composition on the
+    scale of the HEX boxes (tools/composition_relaxation.py on the B_emd
+    runs, results/christmas2026/composition/B_emd.txt). f_long is the
+    fraction of dissociations whose bond lived at least COMMITTED_W
+    (binomial error, propagated by redrawing f_long with the other inputs
+    held at their central values). Compared with the measured increments
+    over B20 and the B20-subtracted composition difference (Tables 4.4 and
+    4.9, quoted earlier in this script)."""
+    frac = committed_fraction(COMPOSITION_TXT, COMMITTED_W)
+    qv = {q["name"]: q for q in QUOTED}
+    rng = np.random.default_rng(SEED + 11)
+    print(f"\n### Table 4.11 Brokaw cell with the counted k_d and with the committed k_d,eff = f_long k_d "
+          f"(bonds living at least {COMMITTED_W:g})\n")
+    print("| member | f_long | Lz | ell counted / committed | interior increment: HEX | pred. counted | z | pred. committed | z | "
+          "x_cold - x_hot minus B20: HEX | pred. counted | z | pred. committed | z |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for m in ("B6.5", "B7", "B10"):
+        f, n = frac[m]
+        fe = math.sqrt(f * (1 - f) / n)
+        quote(f"committed/{m}/f_long_w{COMMITTED_W:g}", f, fe, rel(COMPOSITION_TXT), "binomial error")
+        v = central(inputs[m])
+        for lz in (120, 240, 480, 960):
+            name_i = f"increment/{m}/Lz{lz}/lambda_interior/hex"
+            name_c = f"composition_vs_brokaw/{m}/Lz{lz}/hex_minus_B20"
+            if name_i not in qv:
+                continue
+            p0 = predict(v, lz, geos[lz])
+            p1 = predict(dict(v, k_d=v["k_d"] * f), lz, geos[lz])
+            draws = [predict(dict(v, k_d=v["k_d"] * rng.normal(f, fe)), lz, geos[lz]) for _ in range(40)]
+            inc0 = p0["lambda_interior"] - v["lambda_0"]
+            inc1 = p1["lambda_interior"] - v["lambda_0"]
+            inc0_sd = inputs[m]["band"][lz]["lambda_interior"][3]
+            inc1_sd = math.hypot(inc0_sd, float(np.std([d["lambda_interior"] for d in draws], ddof=1)))
+            x0, x0_sd = p0["x_cold_minus_hot"], inputs[m]["band"][lz]["x_cold_minus_hot"][3]
+            x1 = p1["x_cold_minus_hot"]
+            x1_sd = math.hypot(x0_sd, float(np.std([d["x_cold_minus_hot"] for d in draws], ddof=1)))
+            hi, hie = qv[name_i]["value"], qv[name_i]["error"]
+            hc, hce = qv[name_c]["value"], qv[name_c]["error"]
+            zi0, zi1 = (hi - inc0) / math.hypot(hie, inc0_sd), (hi - inc1) / math.hypot(hie, inc1_sd)
+            zc0, zc1 = (hc - x0) / math.hypot(hce, x0_sd), (hc - x1) / math.hypot(hce, x1_sd)
+            print(f"| {m} | {f:.3f} ± {fe:.3f} | {lz} | {p0['ell']:.0f} / {p1['ell']:.0f} | {hi:+.3f} ± {hie:.3f} | "
+                  f"{inc0:+.3f} | {zi0:+.1f} | {inc1:+.3f} ± {inc1_sd:.3f} | {zi1:+.1f} | {hc:+.4f} ± {hce:.4f} | "
+                  f"{x0:.4f} | {zc0:+.1f} | {x1:.4f} ± {x1_sd:.4f} | {zc1:+.1f} |")
+            src = f"{rel(COMPOSITION_TXT)} + {inputs[m]['src']}"
+            for k, val, err in (("ell_committed", p1["ell"], None), ("pred_increment_committed", inc1, inc1_sd),
+                                ("z_increment_committed", zi1, None), ("pred_x_cold_minus_hot_committed", x1, x1_sd),
+                                ("z_composition_committed", zc1, None)):
+                quote(f"committed/{m}/Lz{lz}/{k}", val, err, src, f"k_d,eff = f_long(w = {COMMITTED_W:g}) k_d")
+
+
 # ----------------------------------------------------------------------
 # Figures
 # ----------------------------------------------------------------------
@@ -1189,6 +1264,7 @@ def main() -> None:
     temperature_sensitivity(inputs, comb, geos)
     geminate_sensitivity(inputs, geos)
     composition_vs_brokaw(comb, inputs)
+    committed_rate_comparison(inputs, geos)
     split_half_report(runs, comb, inputs)
     split_half_calibration({f"{g}/{m}_r{rep}": r["split_half"]["z"] for (g, m, rep), r in sorted(runs.items())
                             if str(r.get("skip_reason", "")).startswith("split-half")})

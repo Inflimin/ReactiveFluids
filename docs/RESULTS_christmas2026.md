@@ -45,27 +45,38 @@ in a finite box (HEX).
 **4. Bulk viscosity depends strongly on the reaction rate.** The long-window
 bulk viscosity zeta_full is 0.030 ± 0.002 for frozen B20 but 0.7–2.4 for the
 reacting members [measured], from the slow relaxation of the composition
-after a compression. Its size fits a composition relaxation time of about
-2 times the isothermal tau_chem (3–4.4 times the NVE estimate) [hypothesis,
-model-dependent]; the window-free chemical part would reach 1.4 ± 0.3 (B6.5)
+after a compression. Its size fits a composition relaxation time of 4.4
+(3.8–5.0) times the NVE estimate from the counted rates [measured, model-dependent];
+point 5 explains why. The window-free chemical part would reach 1.4 ± 0.3 (B6.5)
 to 43 ± 9 (B10), beyond what the 20 000-time-unit runs can integrate.
 
-**5. HEX (finite box) against the Brokaw finite-rate theory.** The frozen
+**5. Most counted bonds are short-lived, and the composition relaxes about
+5 times more slowly than the counted rates imply** (§2e). The median bond
+lifetime is 0.5 time units for every member; about 80 % of the counted
+dissociations end a bond that lived less than 20 time units, far more than a
+single exponential allows [measured]. These bonds count as reactions but
+hardly change the composition. Re-binding of the same pair is negligible
+(≤ 0.1 %). The long-lived bonds (fraction f_long = 0.20–0.25) form one
+exponential population, and the relaxation time they predict, tau / f_long,
+matches the measured relaxation of the dimer count for every member that
+the runs can resolve [measured]. The same factor 1/f_long = 3.9–5.1 explains
+the bulk viscosity of point 4 [measured].
+
+**6. HEX (finite box) against the Brokaw finite-rate theory.** The frozen
 control behaves as expected: B20 gives 0.550 ± 0.026 in every box, equal to
 its Green–Kubo lambda_0 (z = −0.6) [measured]. The reacting members rise with
-box length (B7: +0.22 ± 0.07 from Lz = 120 to 480), but **less than the
-Brokaw theory predicts**: the gain of B7 over B20 at Lz = 480 is
-0.10 ± 0.09 against 0.32 predicted (z = −2.4), and B6.5 at Lz = 240 gains
-0.04 ± 0.07 against 0.23 (z = −2.6) [measured]. In the longest box,
-Lz = 960, the B7 run needed 12 000 time units to become steady (§4.6b); over
-its steady second half it gains +0.13 ± 0.04 over B20 against +0.41
-predicted (z = −5.7, or −2.9 with a cautious error), **while its dimer excess
-on the cold side, 0.034 ± 0.011, matches the theory's 0.039** (z = −0.5)
-[measured, one run]: the chemistry happens, but carries less heat than the
-theory predicts [observation]. Part of
-the gap may come from an effective dissociation rate 1.5–2 times slower than the event count
-(re-binding) [hypothesis]; the short boxes also read low for all members,
-so only the differences to B20 in the same box are a fair test.
+box length (B7: +0.22 ± 0.07 from Lz = 120 to 480). With the counted
+dissociation rate the theory overpredicts every reacting box (chi2 = 33 for
+10 points). **With the committed rate f_long k_d of point 5 the theory agrees**
+(chi2 = 7.6 for the conductivity gain over B20, 10.7 for the composition
+difference; §4.6c) [measured]. B7 at Lz = 480: gain 0.10 ± 0.09 against
+0.14 predicted. In the longest box, Lz = 960, the B7 run needed 12 000 time
+units to become steady (§4.6b); the whole run gains 0.30 ± 0.14 against 0.30
+predicted, its steady second half 0.13 ± 0.04 (z = −3.6, or −1.8 with a cautious
+error), while its composition difference agrees in both cases [measured, one run].
+The follow-up runs (submitted) test this last point. The short boxes read
+low for all members, so only the differences to B20 in the same box are a
+fair test.
 
 ## What is not settled and what it needs
 
@@ -73,15 +84,14 @@ so only the differences to B20 in the same box are a fair test.
   (§4.6b) shows a transient that ended near t = 12 000 and a steady second
   half, which is now used. Its error is uncertain by a factor of about 2.
   The other failed analysis (B6.5 at Lz = 240) is an ordinary run.
-* **Why the composition relaxes more slowly than the event rate suggests**
-  (re-binding, non-exponential relaxation, or estimator bias) decides both
-  the bulk-viscosity and the HEX discrepancy. It needs a short analysis of
-  the raw `series.bin` and `events.csv` files on the cluster, not new runs.
-* **More simulation would help the HEX comparison only**: the HEX error bars
-  (0.05–0.09 on increments of 0.1–0.3) and the short-box bias limit the test
-  of the finite-rate theory. A second replica of C_hex960/B7
-  (with a longer equilibration) and of C_hex480/B7, and new B6.5 runs at
-  Lz = 480 and 960, would be the most informative [hypothesis].
+* **What the short-lived bonds are** (recrossings of the dividing surface or
+  collision complexes that are not stabilised) is not yet shown; only their
+  lifetimes are measured. The dimer definition counts them; a committor or
+  stable-states definition would not.
+* **The steady half of B7 at Lz = 960** lies 2–4 sigma below the committed
+  prediction (one run). The follow-up HEX runs (`docs/HEX_PROPOSAL_2027.md`,
+  submitted 30 December 2026: a second B7 replica at 960, two more at 480,
+  and B6.5 at 480 and 960) test it.
 * A_thermo at T = 0.9 condensed (S(k_min) grew to about 200): those runs are
   excluded from the van 't Hoff and Arrhenius fits [observation].
 
@@ -1021,6 +1031,7 @@ NVE relaxation should be about 2.2 times faster than isothermal relaxation.
   matter for section 6, because the Brokaw penetration length uses k_d. It can be
   tested on the cluster by fitting an exponential to the autocorrelation of N_D(t)
   (series.bin) of B_emd B6.5 and by counting same-pair re-associations in events.csv.
+  (Tested in 2e, 31 December 2026: same-pair re-association is below 0.1 %; the slow relaxation comes from short-lived bonds, and the committed rate is f_long k_d. See 2e and 4.6c.)
 * **The variance of N_D supports the NVE heat-coupling term** [measured]. For an
   ideal reacting mixture the equilibrium variance of N_D is N_D / (1 + 4 K n_M) at
   fixed T and N_D / (1 + 4 K n_M + N_D dU^2 / (T^2 C_V)) at fixed energy (the heat of
@@ -1052,6 +1063,72 @@ in B_emd (circles) and A_thermo T = 1 (triangles). Grey dotted and dashed lines:
 T_run/40 = 500 and T_run/10 = 2000 of the B_emd runs; red dotted and dashed lines:
 T_run/40 = 250 and T_run/10 = 1000 of the A_thermo runs. Measured tau_int above the
 dashed line of its own group is unreliable.*
+
+### 2e. Why the dimer count relaxes slowly: short-lived bonds (31 December 2026)
+
+Section 2d left open why the measured relaxation of N_D is 2-4 times slower than
+the rate constants predict. `tools/composition_relaxation.py` answers it from the
+raw `events.csv` and `series.bin` of the B_emd and A_thermo (T = 1) runs
+(`results/christmas2026/composition/`).
+
+**Most counted bonds live less than a time unit** [measured]. The median bond
+lifetime is 0.5-0.6 time units for every member, while the mean is 350-2400. For
+B7, 62 % of the dissociations end a bond that lived less than 1 time unit and 79 %
+one that lived less than 20; a single exponential with the counted k_d would give
+0.2 % and 3 %. Beyond about 10 time units the fraction stays flat: f_long(w), the
+fraction of bonds living at least w, is 0.197, 0.208, 0.226, 0.255 and 0.251 at
+w = 20 for B6.5-B10 (0.216-0.193 for B7 between w = 10 and 200). These short
+bonds are pairs that cross into the bound state and straight out again
+(recrossing, or a collision complex that is not stabilised) [hypothesis on the
+mechanism; the lifetimes are measured]. Each counts as one association and one
+dissociation, but changes N_D only for a moment.
+
+**Re-binding of the same pair plays no role** [measured]: at most 0.1 % of
+dissociations are followed by the same pair binding again within 200 time units.
+
+**The long-lived bonds are one exponential population** [measured, B6.5-B8]. A fit
+f_c exp(-k_c t) to the lifetime survival for t >= 20 gives k_c / (f_c k_d) = 1.06
+(B6.5), 1.10 (B7) and 1.36 (B8), close to the value 1 that a single population
+requires. For B9 (2.2) and B10 (4.2) the long tail is cut by the run length
+(bonds still alive at the end are not in the list), so the fit is biased.
+
+**The committed rate predicts the relaxation** [measured]. On time scales longer
+than w the composition relaxes with k_d,eff = f_long k_d (and k_a,eff = f_long k_a,
+K unchanged), so tau_eff = tau / f_long. The measured tau is the exponential fit
+to the N_D autocorrelation pooled over the replicas; the bands are the 16-84 %
+range of the same fit on simulated series with the predicted tau and the same run
+length (`acf_bias.txt`; long relaxations are measured too short in these runs):
+
+| member | ensemble | measured tau (fit) | counted k_d: tau, fit band | committed k_d (w = 20): tau, fit band |
+|---|---|---|---|---|
+| B6.5 | NVE | about 900 (from C(300), C(1000); the fit is unreliable, A = 0.49) | 144; 126-167 | 731; 550-1035 |
+| B7 | NVE | 1507 ± 590 | 237; 205-291 | 1141; 817-1868 |
+| B8 | NVE | 2095 ± 480 | 631; 488-891 | 2786; 1616-3464 |
+| B9 | NVE | 4992 ± 1800 | 1642; 1140-2335 | 6447; 3595-8354 |
+| B10 | NVE | 11360 ± 4200 | 4343; 2542-5518 | 17283; 8047-21386 |
+| B6.5 | CSVR | 1113 ± 400 | 320; 242-422 | 1564; 876-1991 |
+| B7 | CSVR | 1634 ± 590 | 530; 374-875 | 2446; 1287-3308 |
+| B8 | CSVR | 1948 ± 340 | 1455; 819-1976 | 6324; 2808-8493 |
+
+(Errors: jackknife over the replicas. NVE: 7 runs of 20000; CSVR: 6 of 10000.)
+
+Seven of the eight measured values lie inside the band of the committed rate.
+With the counted rate the same seven lie far outside their band, by factors of
+2.6-6.4. The eighth, B8 CSVR, lies at the upper edge of the counted band and below
+the committed one; its runs are only 1.6 committed relaxation times long, so the
+fitted value is strongly biased and does not discriminate.
+
+**Consequences.**
+* The rate constants of 2c count every crossing. They are correct as crossing
+  rates and their ratio still gives K, but the rate that relaxes the composition
+  is about 5 times smaller: k_d,eff = 0.20-0.25 k_d.
+* The bulk viscosity (3e) needed a composition relaxation time of 4.42
+  (3.84-5.02) times tau_NVE. The committed rate predicts 1 / f_long = 3.9-5.1
+  (mean 4.4) [measured, agreement within the fit range].
+* The Brokaw penetration length uses the relaxing rate, so it grows by
+  1/sqrt(f_long), about 2.2. With it the HEX results agree with the finite-rate
+  theory (section 4.6c).
+* Points (ii) and (iii) of 2d are not needed to explain the data.
 
 ### Summary of section 2
 
@@ -1401,7 +1478,11 @@ tau_chem is 1455. We do not use them as a test [observation].
   against tau_NVE) is excluded within this model (chi2 63 for 9 dof).**
 * **Both routes give a relaxation slower than tau_NVE, by a factor of about 3
   (tau_int) to 4.4 (zeta)**, or 1.4 to 2.0 times tau_chem. The two estimates of c
-  differ by 0.65 +- 0.36 (1.8 sigma), so they roughly agree. Possible explanations
+  differ by 0.65 +- 0.36 (1.8 sigma), so they roughly agree. **Resolved in 2e
+  (31 December 2026):** about 80 % of the counted bonds live less than 20 time
+  units, and the committed rate f_long k_d (f_long = 0.20-0.25) predicts the
+  measured relaxation; 1/f_long = 3.9-5.1 matches the factor 4.4 of the zeta fit.
+  Same-pair re-binding (i) is negligible. The original list follows. Possible explanations
   [hypotheses, untested]:
   (i) quick re-binding of a pair that has just dissociated, which counts as
   events but does not change N_D, so that the event-counting k_d overstates the
@@ -1575,7 +1656,8 @@ errors here are the scatter over replicas. Its density dependence is discussed i
    2.04 (1.78-2.32) x tau_chem). The NVE baseline is excluded in both (chi2 36.9/5
    and 63/9). Candidates: re-binding, which makes the event-counting k_d overstate
    the relaxing rate; a non-exponential relaxation; estimator bias for the real
-   N_D series. None of them is tested. For section 6 the effective k_d is
+   N_D series. (Since tested, section 2e: none of these; the cause is short-lived
+   bonds, and the committed rate is f_long k_d with f_long = 0.20-0.25.) For section 6 the effective k_d is
    uncertain by a factor of 2-4. Which limit (isothermal or fixed energy) applies
    in HEX is not settled here.
 3. **zeta is not converged** for any reactive member. For the fitted c, zeta_full
@@ -2099,6 +2181,7 @@ the frozen B20, which cannot reach it).
   lowers the predicted increment only from 0.411 to 0.374 (Table 4.8), so the two
   explanations cannot be told apart there with an error of 0.14, and the run is
   borderline stationary (4.6).
+  (Tested in 2e, 31 December 2026: same-pair re-association is below 0.1 %; the slow relaxation comes from short-lived bonds, and the committed rate is f_long k_d. See 2e and 4.6c.)
 
 **Table 4.8.** Sensitivity of the prediction to an effective `k_d / f`, with
 `f = tau_int(N_D) / tau_chem` from `results/christmas2026/runs/B_emd/<member>_r*.json`
@@ -2369,18 +2452,61 @@ higher than the interior one and only 2 sigma below its prediction; the
 difference between the two estimators in this box is not understood
 [observation].
 
-**Consequence.** The B7 point at Lz = 960 is now usable, and it agrees with
-the shorter boxes: the measured conductivity gain from chemistry is well
-below the finite-rate prediction (about 30 % of the predicted interior
-increment), **while the composition gradient matches the prediction**
-(z = -0.5) [measured, one run]. Chemistry is clearly happening in the box,
-but it carries less heat than the theory says. If confirmed, this points to
-the reactive heat flux per unit composition gradient (the enthalpy carried
-per transported dimer, or the effective D_12 in the gradient) rather than to
-the reaction rate [hypothesis]. The extension to 68 000 is no longer needed
-to settle stationarity; a second replica at Lz = 960 (started from an
-equilibrated HEX state, or with a longer equilibration) would test the
-conclusion [hypothesis].
+**Consequence.** The B7 point at Lz = 960 is now usable. Compared with the
+counted-rate prediction above it looks like a large shortfall of heat at a
+matching composition gradient; section 4.6c shows that this comparison used the
+wrong reaction rate, and repeats it with the committed rate.
+
+### 4.6c With the committed reaction rate the HEX results agree with the theory (31 December 2026)
+
+Section 2e shows that about 80 % of the counted bonds live less than a few time
+units and do not change the composition; the rate that relaxes the composition is
+k_d,eff = f_long k_d, with f_long = 0.197 (B6.5), 0.208 (B7) and 0.251 (B10) for
+bonds living at least 20. The Brokaw penetration length depends on that rate, so
+every prediction of this section that used the counted k_d overstated the
+chemical part in the finite boxes. Table 4.11 repeats the comparison with
+k_d,eff (`tools/report/hex_finite_rate.py`, `committed_rate_comparison`; the
+measured columns are those of Tables 4.4 and 4.9; the error of the committed
+prediction adds the binomial error of f_long).
+
+**Table 4.11.** Counted against committed k_d. Interior increment = HEX interior
+conductivity minus B20; composition = x_cold - x_hot minus B20.
+
+| member | f_long | Lz | ell counted / committed | interior increment: HEX | pred. counted | z | pred. committed | z | x_cold - x_hot minus B20: HEX | pred. counted | z | pred. committed | z |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B6.5 | 0.197 ± 0.003 | 120 | 32 / 71 | -0.036 ± 0.047 | +0.090 | -2.4 | +0.020 ± 0.022 | -1.1 | -0.0064 ± 0.0066 | 0.0101 | -2.5 | 0.0025 ± 0.0005 | -1.4 |
+| B6.5 | 0.197 ± 0.003 | 240 | 32 / 71 | +0.037 ± 0.065 | +0.225 | -2.7 | +0.069 ± 0.026 | -0.5 | +0.0089 ± 0.0074 | 0.0228 | -1.9 | 0.0085 ± 0.0009 | +0.1 |
+| B7 | 0.208 ± 0.004 | 120 | 40 / 88 | -0.022 ± 0.056 | +0.059 | -1.4 | +0.013 ± 0.017 | -0.6 | -0.0084 ± 0.0066 | 0.0072 | -2.4 | 0.0018 ± 0.0004 | -1.5 |
+| B7 | 0.208 ± 0.004 | 240 | 40 / 88 | +0.101 ± 0.059 | +0.168 | -1.1 | +0.047 ± 0.017 | +0.9 | +0.0042 ± 0.0060 | 0.0187 | -2.4 | 0.0062 ± 0.0008 | -0.3 |
+| B7 | 0.208 ± 0.004 | 480 | 40 / 88 | +0.104 ± 0.085 | +0.321 | -2.5 | +0.142 ± 0.019 | -0.4 | +0.0200 ± 0.0070 | 0.0316 | -1.6 | 0.0169 ± 0.0010 | +0.4 |
+| B7 | 0.208 ± 0.004 | 960 | 40 / 88 | +0.299 ± 0.142 | +0.411 | -0.8 | +0.295 ± 0.020 | +0.0 | +0.0296 ± 0.0075 | 0.0392 | -1.3 | 0.0301 ± 0.0010 | -0.1 |
+| B10 | 0.251 ± 0.018 | 120 | 174 / 347 | -0.080 ± 0.046 | +0.004 | -1.7 | +0.001 ± 0.018 | -1.6 | -0.0080 ± 0.0064 | 0.0005 | -1.3 | 0.0001 ± 0.0001 | -1.3 |
+| B10 | 0.251 ± 0.018 | 240 | 174 / 347 | +0.024 ± 0.069 | +0.013 | +0.2 | +0.003 ± 0.018 | +0.3 | +0.0101 ± 0.0069 | 0.0018 | +1.2 | 0.0005 ± 0.0002 | +1.4 |
+| B10 | 0.251 ± 0.018 | 480 | 174 / 347 | -0.091 ± 0.080 | +0.047 | -1.7 | +0.013 ± 0.019 | -1.2 | +0.0033 ± 0.0077 | 0.0063 | -0.4 | 0.0018 ± 0.0007 | +0.2 |
+| B10 | 0.251 ± 0.018 | 960 | 174 / 347 | -0.010 ± 0.070 | +0.142 | -2.0 | +0.046 ± 0.028 | -0.7 | -0.0060 ± 0.0075 | 0.0170 | -3.0 | 0.0063 ± 0.0014 | -1.6 |
+
+The B7 Lz = 960 row uses the whole run (`0.299 ± 0.142`). Its steady second half
+(4.6b), `+0.125 ± 0.043` (or `± 0.09` with the cautious error), lies `-3.6` (or
+`-1.8`) sigma below the committed prediction `+0.295 ± 0.020`; its composition
+over the same half, `0.026 ± 0.011` after subtracting the B20 reference `0.0077 ± 0.0025`, agrees (`z = -0.3`)
+[measured].
+
+**Verdict** [measured; chi2 values approximate, because the members of one box
+share the B20 subtraction]:
+* **Interior conductivity:** with the counted rate the ten points give chi2 = 33
+  for 10 points; with the committed rate chi2 = 7.6. No single point is beyond
+  1.6 sigma, except the steady half of B7 at 960 (above).
+* **Composition:** chi2 = 38 with the counted rate, 10.7 with the committed rate.
+* So the apparent failure of the finite-rate theory in 4.5 and 4.6b was mostly a
+  wrong input: the theory works once it is given the rate that actually relaxes
+  the composition. The statement in 4.6b that the composition matches the theory
+  while the heat does not compared the raw composition difference with the
+  counted-rate prediction; after subtracting B20 both agree with the
+  committed-rate prediction.
+* **What remains:** the steady half of B7 at 960 (2-4 sigma low, one run). The
+  follow-up runs (`docs/HEX_PROPOSAL_2027.md`, submitted) test it: a second B7
+  replica at 960 and B6.5 at 480 and 960, where the committed predictions are
+  `+0.295`, `+0.189` and `+0.335`.
 
 ### 4.7 Open issues and flags
 

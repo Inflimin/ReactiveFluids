@@ -1,0 +1,16 @@
+NVE tau_true     144: fitted median     142, mean     147, 16-84%     126-    167
+NVE tau_true     237: fitted median     237, mean     250, 16-84%     205-    291
+NVE tau_true     631: fitted median     614, mean     718, 16-84%     488-    891
+NVE tau_true    1642: fitted median    1547, mean    1694, 16-84%    1140-   2335
+NVE tau_true    4343: fitted median    3797, mean    4075, 16-84%    2542-   5518
+NVE tau_true     731: fitted median     711, mean     852, 16-84%     550-   1035
+NVE tau_true    1141: fitted median    1167, mean    1301, 16-84%     817-   1868
+NVE tau_true    2786: fitted median    2369, mean    2572, 16-84%    1616-   3464
+NVE tau_true    6447: fitted median    5314, mean    6089, 16-84%    3595-   8354
+NVE tau_true   17283: fitted median   13534, mean   16035, 16-84%    8047-  21386
+CSVR tau_true     320: fitted median     311, mean     353, 16-84%     242-    422
+CSVR tau_true     530: fitted median     508, mean     602, 16-84%     374-    875
+CSVR tau_true    1455: fitted median    1219, mean    1390, 16-84%     819-   1976
+CSVR tau_true    1564: fitted median    1324, mean    1431, 16-84%     876-   1991
+CSVR tau_true    2446: fitted median    2006, mean    2289, 16-84%    1287-   3308
+CSVR tau_true    6324: fitted median    4682, mean    6309, 16-84%    2808-   8493

@@ -486,6 +486,7 @@ the frozen B20, which cannot reach it).
   lowers the predicted increment only from 0.411 to 0.374 (Table 4.8), so the two
   explanations cannot be told apart there with an error of 0.14, and the run is
   borderline stationary (4.6).
+  (Tested in 2e, 31 December 2026: same-pair re-association is below 0.1 %; the slow relaxation comes from short-lived bonds, and the committed rate is f_long k_d. See 2e and 4.6c.)
 
 **Table 4.8.** Sensitivity of the prediction to an effective `k_d / f`, with
 `f = tau_int(N_D) / tau_chem` from `results/christmas2026/runs/B_emd/<member>_r*.json`
@@ -756,18 +757,61 @@ higher than the interior one and only 2 sigma below its prediction; the
 difference between the two estimators in this box is not understood
 [observation].
 
-**Consequence.** The B7 point at Lz = 960 is now usable, and it agrees with
-the shorter boxes: the measured conductivity gain from chemistry is well
-below the finite-rate prediction (about 30 % of the predicted interior
-increment), **while the composition gradient matches the prediction**
-(z = -0.5) [measured, one run]. Chemistry is clearly happening in the box,
-but it carries less heat than the theory says. If confirmed, this points to
-the reactive heat flux per unit composition gradient (the enthalpy carried
-per transported dimer, or the effective D_12 in the gradient) rather than to
-the reaction rate [hypothesis]. The extension to 68 000 is no longer needed
-to settle stationarity; a second replica at Lz = 960 (started from an
-equilibrated HEX state, or with a longer equilibration) would test the
-conclusion [hypothesis].
+**Consequence.** The B7 point at Lz = 960 is now usable. Compared with the
+counted-rate prediction above it looks like a large shortfall of heat at a
+matching composition gradient; section 4.6c shows that this comparison used the
+wrong reaction rate, and repeats it with the committed rate.
+
+### 4.6c With the committed reaction rate the HEX results agree with the theory (31 December 2026)
+
+Section 2e shows that about 80 % of the counted bonds live less than a few time
+units and do not change the composition; the rate that relaxes the composition is
+k_d,eff = f_long k_d, with f_long = 0.197 (B6.5), 0.208 (B7) and 0.251 (B10) for
+bonds living at least 20. The Brokaw penetration length depends on that rate, so
+every prediction of this section that used the counted k_d overstated the
+chemical part in the finite boxes. Table 4.11 repeats the comparison with
+k_d,eff (`tools/report/hex_finite_rate.py`, `committed_rate_comparison`; the
+measured columns are those of Tables 4.4 and 4.9; the error of the committed
+prediction adds the binomial error of f_long).
+
+**Table 4.11.** Counted against committed k_d. Interior increment = HEX interior
+conductivity minus B20; composition = x_cold - x_hot minus B20.
+
+| member | f_long | Lz | ell counted / committed | interior increment: HEX | pred. counted | z | pred. committed | z | x_cold - x_hot minus B20: HEX | pred. counted | z | pred. committed | z |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B6.5 | 0.197 ± 0.003 | 120 | 32 / 71 | -0.036 ± 0.047 | +0.090 | -2.4 | +0.020 ± 0.022 | -1.1 | -0.0064 ± 0.0066 | 0.0101 | -2.5 | 0.0025 ± 0.0005 | -1.4 |
+| B6.5 | 0.197 ± 0.003 | 240 | 32 / 71 | +0.037 ± 0.065 | +0.225 | -2.7 | +0.069 ± 0.026 | -0.5 | +0.0089 ± 0.0074 | 0.0228 | -1.9 | 0.0085 ± 0.0009 | +0.1 |
+| B7 | 0.208 ± 0.004 | 120 | 40 / 88 | -0.022 ± 0.056 | +0.059 | -1.4 | +0.013 ± 0.017 | -0.6 | -0.0084 ± 0.0066 | 0.0072 | -2.4 | 0.0018 ± 0.0004 | -1.5 |
+| B7 | 0.208 ± 0.004 | 240 | 40 / 88 | +0.101 ± 0.059 | +0.168 | -1.1 | +0.047 ± 0.017 | +0.9 | +0.0042 ± 0.0060 | 0.0187 | -2.4 | 0.0062 ± 0.0008 | -0.3 |
+| B7 | 0.208 ± 0.004 | 480 | 40 / 88 | +0.104 ± 0.085 | +0.321 | -2.5 | +0.142 ± 0.019 | -0.4 | +0.0200 ± 0.0070 | 0.0316 | -1.6 | 0.0169 ± 0.0010 | +0.4 |
+| B7 | 0.208 ± 0.004 | 960 | 40 / 88 | +0.299 ± 0.142 | +0.411 | -0.8 | +0.295 ± 0.020 | +0.0 | +0.0296 ± 0.0075 | 0.0392 | -1.3 | 0.0301 ± 0.0010 | -0.1 |
+| B10 | 0.251 ± 0.018 | 120 | 174 / 347 | -0.080 ± 0.046 | +0.004 | -1.7 | +0.001 ± 0.018 | -1.6 | -0.0080 ± 0.0064 | 0.0005 | -1.3 | 0.0001 ± 0.0001 | -1.3 |
+| B10 | 0.251 ± 0.018 | 240 | 174 / 347 | +0.024 ± 0.069 | +0.013 | +0.2 | +0.003 ± 0.018 | +0.3 | +0.0101 ± 0.0069 | 0.0018 | +1.2 | 0.0005 ± 0.0002 | +1.4 |
+| B10 | 0.251 ± 0.018 | 480 | 174 / 347 | -0.091 ± 0.080 | +0.047 | -1.7 | +0.013 ± 0.019 | -1.2 | +0.0033 ± 0.0077 | 0.0063 | -0.4 | 0.0018 ± 0.0007 | +0.2 |
+| B10 | 0.251 ± 0.018 | 960 | 174 / 347 | -0.010 ± 0.070 | +0.142 | -2.0 | +0.046 ± 0.028 | -0.7 | -0.0060 ± 0.0075 | 0.0170 | -3.0 | 0.0063 ± 0.0014 | -1.6 |
+
+The B7 Lz = 960 row uses the whole run (`0.299 ± 0.142`). Its steady second half
+(4.6b), `+0.125 ± 0.043` (or `± 0.09` with the cautious error), lies `-3.6` (or
+`-1.8`) sigma below the committed prediction `+0.295 ± 0.020`; its composition
+over the same half, `0.026 ± 0.011` after subtracting the B20 reference `0.0077 ± 0.0025`, agrees (`z = -0.3`)
+[measured].
+
+**Verdict** [measured; chi2 values approximate, because the members of one box
+share the B20 subtraction]:
+* **Interior conductivity:** with the counted rate the ten points give chi2 = 33
+  for 10 points; with the committed rate chi2 = 7.6. No single point is beyond
+  1.6 sigma, except the steady half of B7 at 960 (above).
+* **Composition:** chi2 = 38 with the counted rate, 10.7 with the committed rate.
+* So the apparent failure of the finite-rate theory in 4.5 and 4.6b was mostly a
+  wrong input: the theory works once it is given the rate that actually relaxes
+  the composition. The statement in 4.6b that the composition matches the theory
+  while the heat does not compared the raw composition difference with the
+  counted-rate prediction; after subtracting B20 both agree with the
+  committed-rate prediction.
+* **What remains:** the steady half of B7 at 960 (2-4 sigma low, one run). The
+  follow-up runs (`docs/HEX_PROPOSAL_2027.md`, submitted) test it: a second B7
+  replica at 960 and B6.5 at 480 and 960, where the committed predictions are
+  `+0.295`, `+0.189` and `+0.335`.
 
 ### 4.7 Open issues and flags
 

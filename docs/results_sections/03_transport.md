@@ -319,7 +319,11 @@ tau_chem is 1455. We do not use them as a test [observation].
   against tau_NVE) is excluded within this model (chi2 63 for 9 dof).**
 * **Both routes give a relaxation slower than tau_NVE, by a factor of about 3
   (tau_int) to 4.4 (zeta)**, or 1.4 to 2.0 times tau_chem. The two estimates of c
-  differ by 0.65 +- 0.36 (1.8 sigma), so they roughly agree. Possible explanations
+  differ by 0.65 +- 0.36 (1.8 sigma), so they roughly agree. **Resolved in 2e
+  (31 December 2026):** about 80 % of the counted bonds live less than 20 time
+  units, and the committed rate f_long k_d (f_long = 0.20-0.25) predicts the
+  measured relaxation; 1/f_long = 3.9-5.1 matches the factor 4.4 of the zeta fit.
+  Same-pair re-binding (i) is negligible. The original list follows. Possible explanations
   [hypotheses, untested]:
   (i) quick re-binding of a pair that has just dissociated, which counts as
   events but does not change N_D, so that the event-counting k_d overstates the
@@ -493,7 +497,8 @@ errors here are the scatter over replicas. Its density dependence is discussed i
    2.04 (1.78-2.32) x tau_chem). The NVE baseline is excluded in both (chi2 36.9/5
    and 63/9). Candidates: re-binding, which makes the event-counting k_d overstate
    the relaxing rate; a non-exponential relaxation; estimator bias for the real
-   N_D series. None of them is tested. For section 6 the effective k_d is
+   N_D series. (Since tested, section 2e: none of these; the cause is short-lived
+   bonds, and the committed rate is f_long k_d with f_long = 0.20-0.25.) For section 6 the effective k_d is
    uncertain by a factor of 2-4. Which limit (isothermal or fixed energy) applies
    in HEX is not settled here.
 3. **zeta is not converged** for any reactive member. For the fitted c, zeta_full

@@ -43,27 +43,38 @@ in a finite box (HEX).
 **4. Bulk viscosity depends strongly on the reaction rate.** The long-window
 bulk viscosity zeta_full is 0.030 ± 0.002 for frozen B20 but 0.7–2.4 for the
 reacting members [measured], from the slow relaxation of the composition
-after a compression. Its size fits a composition relaxation time of about
-2 times the isothermal tau_chem (3–4.4 times the NVE estimate) [hypothesis,
-model-dependent]; the window-free chemical part would reach 1.4 ± 0.3 (B6.5)
+after a compression. Its size fits a composition relaxation time of 4.4
+(3.8–5.0) times the NVE estimate from the counted rates [measured, model-dependent];
+point 5 explains why. The window-free chemical part would reach 1.4 ± 0.3 (B6.5)
 to 43 ± 9 (B10), beyond what the 20 000-time-unit runs can integrate.
 
-**5. HEX (finite box) against the Brokaw finite-rate theory.** The frozen
+**5. Most counted bonds are short-lived, and the composition relaxes about
+5 times more slowly than the counted rates imply** (§2e). The median bond
+lifetime is 0.5 time units for every member; about 80 % of the counted
+dissociations end a bond that lived less than 20 time units, far more than a
+single exponential allows [measured]. These bonds count as reactions but
+hardly change the composition. Re-binding of the same pair is negligible
+(≤ 0.1 %). The long-lived bonds (fraction f_long = 0.20–0.25) form one
+exponential population, and the relaxation time they predict, tau / f_long,
+matches the measured relaxation of the dimer count for every member that
+the runs can resolve [measured]. The same factor 1/f_long = 3.9–5.1 explains
+the bulk viscosity of point 4 [measured].
+
+**6. HEX (finite box) against the Brokaw finite-rate theory.** The frozen
 control behaves as expected: B20 gives 0.550 ± 0.026 in every box, equal to
 its Green–Kubo lambda_0 (z = −0.6) [measured]. The reacting members rise with
-box length (B7: +0.22 ± 0.07 from Lz = 120 to 480), but **less than the
-Brokaw theory predicts**: the gain of B7 over B20 at Lz = 480 is
-0.10 ± 0.09 against 0.32 predicted (z = −2.4), and B6.5 at Lz = 240 gains
-0.04 ± 0.07 against 0.23 (z = −2.6) [measured]. In the longest box,
-Lz = 960, the B7 run needed 12 000 time units to become steady (§4.6b); over
-its steady second half it gains +0.13 ± 0.04 over B20 against +0.41
-predicted (z = −5.7, or −2.9 with a cautious error), **while its dimer excess
-on the cold side, 0.034 ± 0.011, matches the theory's 0.039** (z = −0.5)
-[measured, one run]: the chemistry happens, but carries less heat than the
-theory predicts [observation]. Part of
-the gap may come from an effective dissociation rate 1.5–2 times slower than the event count
-(re-binding) [hypothesis]; the short boxes also read low for all members,
-so only the differences to B20 in the same box are a fair test.
+box length (B7: +0.22 ± 0.07 from Lz = 120 to 480). With the counted
+dissociation rate the theory overpredicts every reacting box (chi2 = 33 for
+10 points). **With the committed rate f_long k_d of point 5 the theory agrees**
+(chi2 = 7.6 for the conductivity gain over B20, 10.7 for the composition
+difference; §4.6c) [measured]. B7 at Lz = 480: gain 0.10 ± 0.09 against
+0.14 predicted. In the longest box, Lz = 960, the B7 run needed 12 000 time
+units to become steady (§4.6b); the whole run gains 0.30 ± 0.14 against 0.30
+predicted, its steady second half 0.13 ± 0.04 (z = −3.6, or −1.8 with a cautious
+error), while its composition difference agrees in both cases [measured, one run].
+The follow-up runs (submitted) test this last point. The short boxes read
+low for all members, so only the differences to B20 in the same box are a
+fair test.
 
 ## What is not settled and what it needs
 
@@ -71,15 +82,14 @@ so only the differences to B20 in the same box are a fair test.
   (§4.6b) shows a transient that ended near t = 12 000 and a steady second
   half, which is now used. Its error is uncertain by a factor of about 2.
   The other failed analysis (B6.5 at Lz = 240) is an ordinary run.
-* **Why the composition relaxes more slowly than the event rate suggests**
-  (re-binding, non-exponential relaxation, or estimator bias) decides both
-  the bulk-viscosity and the HEX discrepancy. It needs a short analysis of
-  the raw `series.bin` and `events.csv` files on the cluster, not new runs.
-* **More simulation would help the HEX comparison only**: the HEX error bars
-  (0.05–0.09 on increments of 0.1–0.3) and the short-box bias limit the test
-  of the finite-rate theory. A second replica of C_hex960/B7
-  (with a longer equilibration) and of C_hex480/B7, and new B6.5 runs at
-  Lz = 480 and 960, would be the most informative [hypothesis].
+* **What the short-lived bonds are** (recrossings of the dividing surface or
+  collision complexes that are not stabilised) is not yet shown; only their
+  lifetimes are measured. The dimer definition counts them; a committor or
+  stable-states definition would not.
+* **The steady half of B7 at Lz = 960** lies 2–4 sigma below the committed
+  prediction (one run). The follow-up HEX runs (`docs/HEX_PROPOSAL_2027.md`,
+  submitted 30 December 2026: a second B7 replica at 960, two more at 480,
+  and B6.5 at 480 and 960) test it.
 * A_thermo at T = 0.9 condensed (S(k_min) grew to about 200): those runs are
   excluded from the van 't Hoff and Arrhenius fits [observation].
 
