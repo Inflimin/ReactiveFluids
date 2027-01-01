@@ -1,6 +1,6 @@
 # Proposal: HEX runs to confirm the finite-box result
 
-Status: **submitted 31 December 2026**: runs 2–4 as Slurm job 2548177 (array element 0, 4 cores), run 1 as job 2551000. Written 31 December 2026 after the
+Status: **finished 1 January 2027; results in section 4.6d of docs/RESULTS_christmas2026.md.** Submitted 31 December 2026: runs 2–4 as Slurm job 2548177 (array element 0, 4 cores), run 1 as job 2551000. Written 31 December 2026 after the
 diagnostic of `C_hex960/B7_r0` (`docs/results_sections/04_hex.md`, §4.6b).
 
 ## Why

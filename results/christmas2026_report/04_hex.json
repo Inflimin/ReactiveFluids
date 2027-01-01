@@ -6424,6 +6424,349 @@
    "note": "k_d,eff = f_long(w = 20) k_d"
   },
   {
+   "name": "followup/B7/Lz480/C_hex480/B7_r0/lambda_interior",
+   "value": 0.759341499141543,
+   "error": 0.06536572098196343,
+   "source": "/scratch/yizewu/xmas/C_hex480/B7_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz480/C_hex480/B7_r1/lambda_interior",
+   "value": 0.6936243545435486,
+   "error": 0.09222780016259045,
+   "source": "/scratch/yizewu/xmas/C_hex480/B7_r1/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz480/D_hex480/B7_r0/lambda_interior",
+   "value": 0.6407477770051454,
+   "error": 0.058669984142936296,
+   "source": "/scratch/yizewu/hexconf/D_hex480/B7_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz480/D_hex480/B7_r1/lambda_interior",
+   "value": 0.6447769812320719,
+   "error": 0.07152489540324028,
+   "source": "/scratch/yizewu/hexconf/D_hex480/B7_r1/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B6.5/Lz480/D_hex480/B6.5_r0/lambda_interior",
+   "value": 1.0473365389037048,
+   "error": 0.13027278954589258,
+   "source": "/scratch/yizewu/hexconf/D_hex480/B6.5_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B6.5/Lz480/D_hex480/B6.5_r1/lambda_interior",
+   "value": 0.8959839856694978,
+   "error": 0.18852317363863888,
+   "source": "/scratch/yizewu/hexconf/D_hex480/B6.5_r1/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz960/C_hex960/B7_r0 (68000, skip 12000)/lambda_interior",
+   "value": 0.6984976644967591,
+   "error": 0.039986157259644814,
+   "source": "/scratch/yizewu/xmas/C_hex960/B7_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz960/D_hex960/B7_r0/lambda_interior",
+   "value": 1.1064438706809183,
+   "error": 0.13504860373978111,
+   "source": "/scratch/yizewu/hexconf/D_hex960/B7_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B6.5/Lz960/D_hex960/B6.5_r0/lambda_interior",
+   "value": 1.0307233814119874,
+   "error": 0.13384794690853083,
+   "source": "/scratch/yizewu/hexconf/D_hex960/B6.5_r0/out",
+   "note": "hex.py --skip auto unless stated"
+  },
+  {
+   "name": "followup/B7/Lz480/increment/pooled",
+   "value": 0.13447425429859075,
+   "error": 0.044891136833997966,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "4 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B7/Lz480/increment/chi2_rep",
+   "value": 2.1810445371491234,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "3 dof"
+  },
+  {
+   "name": "followup/B7/Lz480/increment/z_counted",
+   "value": -3.8333441920242692,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz480/increment/z_committed",
+   "value": -0.1510120078019908,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz480/increment/pred_committed",
+   "value": 0.141827057475586,
+   "error": 0.018855246565128207,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz480/composition/pooled",
+   "value": 0.019533418684280338,
+   "error": 0.004454511465367344,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "4 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B7/Lz480/composition/chi2_rep",
+   "value": 2.901209090998422,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "3 dof"
+  },
+  {
+   "name": "followup/B7/Lz480/composition/z_counted",
+   "value": -2.638272492942928,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz480/composition/z_committed",
+   "value": 0.579756748530758,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz480/composition/pred_committed",
+   "value": 0.01688722261277867,
+   "error": 0.0009951665496526496,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/increment/pooled",
+   "value": 0.4215118636046148,
+   "error": 0.1175145605699809,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "2 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B6.5/Lz480/increment/chi2_rep",
+   "value": 0.4362355494875776,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 dof"
+  },
+  {
+   "name": "followup/B6.5/Lz480/increment/z_counted",
+   "value": 0.4924081726307599,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/increment/z_committed",
+   "value": 1.9142209833126551,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/increment/pred_committed",
+   "value": 0.1885511134736937,
+   "error": 0.03164214331172855,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/composition/pooled",
+   "value": 0.0190929517461303,
+   "error": 0.0057022413687262226,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "2 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B6.5/Lz480/composition/chi2_rep",
+   "value": 0.032049120779610175,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 dof"
+  },
+  {
+   "name": "followup/B6.5/Lz480/composition/z_counted",
+   "value": -2.528805140530429,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/composition/z_committed",
+   "value": -0.23713604799210652,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz480/composition/pred_committed",
+   "value": 0.02046523649284636,
+   "error": 0.0009862859351340244,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/increment/pooled",
+   "value": 0.3523223689068522,
+   "error": 0.20563730706575267,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "2 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B7/Lz960/increment/chi2_rep",
+   "value": 8.389371120605993,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 dof"
+  },
+  {
+   "name": "followup/B7/Lz960/increment/z_counted",
+   "value": -0.2823920535117951,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/increment/z_committed",
+   "value": 0.2790936441996612,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/increment/pred_committed",
+   "value": 0.2946641210083668,
+   "error": 0.019828218449630848,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/composition/pooled",
+   "value": 0.017151888086195444,
+   "error": 0.007476525799465962,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "2 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B7/Lz960/composition/chi2_rep",
+   "value": 2.5071434413573583,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 dof"
+  },
+  {
+   "name": "followup/B7/Lz960/composition/z_counted",
+   "value": -2.920837864006414,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/composition/z_committed",
+   "value": -1.7180535329769948,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B7/Lz960/composition/pred_committed",
+   "value": 0.03012031420264919,
+   "error": 0.0010386382828172281,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B7.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/increment/pooled",
+   "value": 0.4805749827300009,
+   "error": 0.13637062793677895,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B6.5/Lz960/increment/chi2_rep",
+   "value": 0.0,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "0 dof"
+  },
+  {
+   "name": "followup/B6.5/Lz960/increment/z_counted",
+   "value": 0.43613347497051475,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/increment/z_committed",
+   "value": 1.0349019838193196,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/increment/pred_committed",
+   "value": 0.3349955855404071,
+   "error": 0.03451128409141927,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/composition/pooled",
+   "value": 0.024593019713967518,
+   "error": 0.006948032970065597,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "1 runs; error max(propagated, replica SE) with the B20 reference error"
+  },
+  {
+   "name": "followup/B6.5/Lz960/composition/chi2_rep",
+   "value": 0.0,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": "0 dof"
+  },
+  {
+   "name": "followup/B6.5/Lz960/composition/z_counted",
+   "value": -2.1171954511842257,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/composition/z_committed",
+   "value": -1.0889367290709213,
+   "error": null,
+   "source": "results/hexconfirm2027/hex + results/christmas2026/hex",
+   "note": ""
+  },
+  {
+   "name": "followup/B6.5/Lz960/composition/pred_committed",
+   "value": 0.03224023344614515,
+   "error": 0.0010209556383235794,
+   "source": "results/christmas2026/pooled/B_emd/B_emd__B6.5.json",
+   "note": ""
+  },
+  {
    "name": "split_half/C_hex240/B6.5_r0/lambda_first_half",
    "value": 0.7735367208978302,
    "error": 0.1058906425598447,

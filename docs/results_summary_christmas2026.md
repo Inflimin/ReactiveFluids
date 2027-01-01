@@ -72,9 +72,16 @@ difference; §4.6c) [measured]. B7 at Lz = 480: gain 0.10 ± 0.09 against
 units to become steady (§4.6b); the whole run gains 0.30 ± 0.14 against 0.30
 predicted, its steady second half 0.13 ± 0.04 (z = −3.6, or −1.8 with a cautious
 error), while its composition difference agrees in both cases [measured, one run].
-The follow-up runs (submitted) test this last point. The short boxes read
-low for all members, so only the differences to B20 in the same box are a
-fair test.
+**Follow-up runs (January 2027, §4.6d)** [measured]: over the four cells
+they cover (B7 and B6.5 at Lz = 480 and 960), the composition difference
+fits the committed rate (chi2 = 4.5 for 4 values, against 25.8 for the
+counted rate), and B7 at 480, now from four runs, gains 0.134 ± 0.045
+against 0.142 predicted. At Lz = 960 the two B7 runs disagree by 2.9 sigma
+(gains 0.15 and 0.56), so there the per-run errors are too small and the
+conductivity cannot tell the two rates apart; the earlier shortfall of B7
+at 960 is not confirmed. B6.5 at 480 gains more than the committed
+prediction (z = +1.9, two runs). The short boxes read low for all members,
+so only the differences to B20 in the same box are a fair test.
 
 ## What is not settled and what it needs
 
@@ -86,10 +93,11 @@ fair test.
   collision complexes that are not stabilised) is not yet shown; only their
   lifetimes are measured. The dimer definition counts them; a committor or
   stable-states definition would not.
-* **The steady half of B7 at Lz = 960** lies 2–4 sigma below the committed
-  prediction (one run). The follow-up HEX runs (`docs/HEX_PROPOSAL_2027.md`,
-  submitted 30 December 2026: a second B7 replica at 960, two more at 480,
-  and B6.5 at 480 and 960) test it.
+* **HEX conductivity at Lz = 960** fluctuates between runs by more than the
+  per-run errors (two B7 runs 2.9 sigma apart; the 68 000-unit run drifts
+  between segments). A converged 960 value needs several independent runs
+  and errors from their scatter [observation]. B6.5 at Lz = 480 (gain
+  above the committed prediction, z = +1.9, two runs) is open.
 * A_thermo at T = 0.9 condensed (S(k_min) grew to about 200): those runs are
   excluded from the van 't Hoff and Arrhenius fits [observation].
 

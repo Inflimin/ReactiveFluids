@@ -809,9 +809,80 @@ share the B20 subtraction]:
   counted-rate prediction; after subtracting B20 both agree with the
   committed-rate prediction.
 * **What remains:** the steady half of B7 at 960 (2-4 sigma low, one run). The
-  follow-up runs (`docs/HEX_PROPOSAL_2027.md`, submitted) test it: a second B7
+  follow-up runs (section 4.6d) do not confirm it: the second B7 run at 960 is
+  high, and at 960 the run-to-run scatter exceeds the per-run errors. They tested it: a second B7
   replica at 960 and B6.5 at 480 and 960, where the committed predictions are
   `+0.295`, `+0.189` and `+0.335`.
+
+### 4.6d Follow-up runs (January 2027): composition confirms the committed rate; at Lz = 960 the conductivity scatters between runs
+
+The follow-up of `docs/HEX_PROPOSAL_2027.md` finished on 1 January 2027: two more B7 runs
+and two B6.5 runs at Lz = 480, a second B7 run and a B6.5 run at Lz = 960 (30 000
+time units of warm-up), and the extension of C_hex960/B7_r0 to 68 000 time units
+(`results/hexconfirm2027/`, `results/christmas2026/hex/C_hex960/ext68000/`;
+`followup_2027` in `tools/report/hex_finite_rate.py`). All runs pass `--skip auto`
+as stationary; D_hex960/B6.5 is borderline (split-half z = +3.85, second half
+flatter). The extended B7 run enters with the first 12 000 skipped, as in 4.6b.
+
+**Table 4.12.** Single runs. Increments and composition against the B20 weighted
+means over 120-480 (for 480 this differs slightly from Table 4.11, which subtracts
+the B20 run of the same box).
+
+B20 reference (weighted mean 120-480): lambda_interior 0.550 ± 0.026, x_cold - x_hot 0.0077 ± 0.0025
+
+| member | Lz | run | split-half z | lambda_interior | increment over B20 | x_cold - x_hot minus B20 |
+|---|---|---|---|---|---|---|
+| B7 | 480 | C_hex480/B7_r0 |  | 0.759 ± 0.065 | +0.209 ± 0.065 | +0.0142 ± 0.0087 |
+| B7 | 480 | C_hex480/B7_r1 |  | 0.694 ± 0.092 | +0.143 ± 0.092 | +0.0295 ± 0.0066 |
+| B7 | 480 | D_hex480/B7_r0 | +1.92 | 0.641 ± 0.059 | +0.091 ± 0.059 | +0.0169 ± 0.0058 |
+| B7 | 480 | D_hex480/B7_r1 | +0.22 | 0.645 ± 0.072 | +0.095 ± 0.072 | +0.0175 ± 0.0078 |
+| B6.5 | 480 | D_hex480/B6.5_r0 | +0.22 | 1.047 ± 0.130 | +0.497 ± 0.130 | +0.0200 ± 0.0048 |
+| B6.5 | 480 | D_hex480/B6.5_r1 | -0.90 | 0.896 ± 0.189 | +0.346 ± 0.189 | +0.0182 ± 0.0090 |
+| B7 | 960 | C_hex960/B7_r0 (68000, skip 12000) | -2.42 | 0.698 ± 0.040 | +0.148 ± 0.040 | +0.0242 ± 0.0053 |
+| B7 | 960 | D_hex960/B7_r0 | -0.27 | 1.106 ± 0.135 | +0.556 ± 0.135 | +0.0101 ± 0.0071 |
+| B6.5 | 960 | D_hex960/B6.5_r0 | +3.85 | 1.031 ± 0.134 | +0.481 ± 0.134 | +0.0246 ± 0.0065 |
+
+**Table 4.13.** Runs of one member and box pooled (plain mean; error the larger of
+the propagated error and the replica standard error, plus the B20 reference
+error), against the Brokaw cell with the counted and the committed k_d.
+
+| member | Lz | runs | increment (pooled) | chi2_rep / dof | pred. counted | z | pred. committed | z | composition (pooled) | chi2_rep / dof | pred. counted | z | pred. committed | z |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B7 | 480 | 4 | +0.134 ± 0.045 | 2.2 / 3 | +0.321 | -3.8 | +0.142 ± 0.019 | -0.2 | +0.0195 ± 0.0045 | 2.9 / 3 | +0.0316 | -2.6 | +0.0169 ± 0.0010 | +0.6 |
+| B6.5 | 480 | 2 | +0.422 ± 0.118 | 0.4 / 1 | +0.362 | +0.5 | +0.189 ± 0.032 | +1.9 | +0.0191 ± 0.0057 | 0.0 / 1 | +0.0337 | -2.5 | +0.0205 ± 0.0010 | -0.2 |
+| B7 | 960 | 2 | +0.352 ± 0.206 | 8.4 / 1 | +0.411 | -0.3 | +0.295 ± 0.020 | +0.3 | +0.0172 ± 0.0075 | 2.5 / 1 | +0.0392 | -2.9 | +0.0301 ± 0.0010 | -1.7 |
+| B6.5 | 960 | 1 | +0.481 ± 0.136 | 0.0 / 0 | +0.419 | +0.4 | +0.335 ± 0.035 | +1.0 | +0.0246 ± 0.0069 | 0.0 / 0 | +0.0395 | -2.1 | +0.0322 ± 0.0010 | -1.1 |
+
+**What the follow-up shows** [measured]:
+* **Composition: the committed rate fits, the counted rate does not.** Over the
+  four cells chi2 = 4.5 against the committed prediction and 25.8 against the
+  counted one (4 values). The composition difference has small replica scatter
+  (chi2_rep consistent with the errors) and is the cleaner test.
+* **B7 at 480, now four runs:** gain +0.134 ± 0.045 against +0.142 committed
+  (z = -0.2) and +0.321 counted (z = -3.8).
+* **B6.5 at 480:** gain +0.42 ± 0.12, above the committed +0.19 (z = +1.9), near
+  the counted +0.36; its composition agrees with the committed value (z = -0.2)
+  and not with the counted one (z = -2.5). Two runs; no explanation yet.
+* **Conductivity gain over the four cells:** chi2 = 4.7 committed, 14.9 counted.
+* **At Lz = 960 the two B7 runs disagree:** +0.148 ± 0.040 (extended run) and
+  +0.556 ± 0.135 (new run), 2.9 sigma apart (chi2_rep 8.4 for 1 dof). The
+  extended run itself drifts: its eight segments of 8 600 time units give
+  1.27, 0.73, 0.72, 0.88, 0.77, 0.74, 0.64, 0.56
+  (`ext68000/B7_r0_stationarity8.txt`), and over the full 68 000 it gives
+  0.750 ± 0.058. So at Lz = 960 the conductivity fluctuates on time scales of
+  10^4 time units, longer than the blocks from which hex.py estimates its
+  error; **the per-run errors at 960 are too small, by a factor of about 2-3**
+  [observation, from two runs and the segments].
+* **The earlier shortfall of B7 at 960 (4.6b, 4.6c) is not confirmed.** The
+  pooled B7 gain, +0.35 ± 0.21, is compatible with both predictions; the 960
+  conductivities cannot tell them apart. B6.5 at 960 (one run, +0.48 ± 0.14)
+  likewise.
+
+**Consequences.** The finite-rate Brokaw theory with the committed reaction rate
+describes the HEX composition in every cell and the B7 conductivity at 480. The
+conductivity at 960 needs several independent runs rather than longer ones, and
+its errors should come from the replica scatter. Whether B6.5 at 480 is a
+fluctuation of the same kind is open.
 
 ### 4.7 Open issues and flags
 
