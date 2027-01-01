@@ -1,0 +1,15 @@
+{
+ "cores": 4,
+ "us": 0.122,
+ "elements": 1,
+ "time_limit_h": 24.0,
+ "target_h": 22.63859111111111,
+ "work_core_h": 74.05226488888889,
+ "charged_core_h": 90.55436444444445,
+ "element_wall_h": [
+  22.63859111111111
+ ],
+ "element_runs": [
+  6
+ ]
+}

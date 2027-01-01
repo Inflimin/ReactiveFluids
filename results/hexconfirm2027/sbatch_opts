@@ -1,0 +1,4 @@
+--account=education-eemcs-courses-tw3740tu
+--partition=compute-p1
+--mem-per-cpu=2G
+--time=24:00:00

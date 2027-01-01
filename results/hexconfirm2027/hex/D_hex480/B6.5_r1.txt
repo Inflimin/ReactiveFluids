@@ -1,0 +1,17 @@
+== /scratch/yizewu/hexconf/D_hex480/B6.5_r1/out: Lz 480, 160 bins, 20 slabs, <T> 1.0108, n 0.02, mean free path 11.3
+   flux nominal 0.00025  measured 0.00025
+   relaxation tau1 9e+04 (significance 2.51); skip 0 -> 150 of 150 blocks of 200
+   skip reason: no significant transient; stationary True; split-half slopes -0.0002543 +- 3.9e-05 / -0.0003037 +- 3.9e-05 (z = -0.90)
+   interior margin 11.3 sigma = 4 bins; tau_int(slope) 4.08 blocks
+   lambda_interior            0.89598 +- 0.19
+   lambda_e2e_edge            0.80667 +- 0.14
+   lambda_e2e_slab            0.91308 +- 0.13
+   jump_fraction              0.082828 +- 0.081
+   jump_fraction_conduction   0.035714
+   x_bound_hot                0.07334 +- 0.0035
+   x_bound_cold               0.099208 +- 0.0083
+   dx_bound_dzeta             0.00013242 +- 3.7e-05
+   lambda_interior margin 5   0.89685 +- 0.18
+   lambda_interior margin 10  0.89598 +- 0.19
+   lambda_interior margin 20  0.91403 +- 0.21
+   WARNING no significant transient in the interior slope (significance 2.51); nothing skipped

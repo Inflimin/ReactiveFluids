@@ -1,0 +1,15 @@
+== stationarity /scratch/yizewu/xmas/C_hex960/B7_r0/out: Lz 960, 340 blocks of 200 (run 68000)
+   relaxation fit of the interior slope: tau1 2.04e+05, significance 11, edge True, a -0.0004575, b 0.000342
+   tau_int(slope) 4.12 blocks = 823.3 time units
+   split-half slope -0.000147 +- 1.2e-05 / -0.0001864 +- 1.2e-05, z = -2.42
+   --skip auto: skip 0 (split-half test: halves agree); stationary True
+   WARNING relaxation time 2.04e+05 at the upper end of the search range (significance 11), but the mean interior slopes of the two halves agree (z = -2.42, |z| < 5): treated as a slow fluctuation, nothing skipped
+         t0       t1               dT/dzeta    lambda_interior             T_hot            T_cold               <T>       x_cold - x_hot
+          0     8600 -9.8143e-05 +- 3.2e-05     1.2737 +- 0.42  1.04218 +- 8.2e-03  0.96566 +- 1.0e-02  0.99878 +- 6.2e-03 +4.27e-02 +- 1.2e-02
+       8600    17200 -1.7017e-04 +- 3.2e-05    0.73455 +- 0.14  1.04219 +- 8.4e-03  0.97879 +- 1.1e-02  0.99746 +- 2.3e-03 +3.46e-02 +- 8.1e-03
+      17200    25800 -1.7480e-04 +- 2.5e-05     0.71509 +- 0.1  1.04642 +- 9.7e-03  0.96316 +- 9.3e-03  0.99522 +- 2.9e-03 +3.03e-02 +- 8.4e-03
+      25800    34400 -1.4163e-04 +- 3.5e-05    0.88255 +- 0.22  1.01962 +- 1.0e-02  0.95137 +- 8.8e-03  0.98928 +- 2.1e-03 +2.77e-02 +- 1.0e-02
+      34400    42800 -1.6182e-04 +- 3.8e-05    0.77246 +- 0.18  1.02939 +- 9.5e-03  0.94545 +- 8.6e-03  0.99688 +- 3.3e-03 +4.36e-02 +- 1.0e-02
+      42800    51200 -1.6849e-04 +- 3.0e-05    0.74189 +- 0.13  1.02725 +- 8.4e-03  0.96671 +- 1.0e-02  0.99935 +- 2.0e-03 +3.08e-02 +- 1.2e-02
+      51200    59600 -1.9672e-04 +- 4.1e-05     0.6354 +- 0.13  1.04339 +- 9.7e-03  0.96163 +- 8.2e-03  0.99823 +- 3.3e-03 +3.98e-02 +- 1.3e-02
+      59600    68000 -2.2348e-04 +- 3.0e-05   0.55932 +- 0.075  1.02944 +- 8.3e-03  0.94860 +- 9.7e-03  0.99335 +- 4.9e-03 +1.83e-02 +- 9.6e-03

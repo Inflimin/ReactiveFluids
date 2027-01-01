@@ -1,0 +1,103 @@
+{
+ "quantities": {
+  "K_bound": {
+   "value": 3.0245899855557643,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "k_d": {
+   "value": 0.002496026875311176,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "T": {
+   "value": 1.0040945838297266,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_EE": {
+   "value": 1.156512183627715,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_ED": {
+   "value": -0.10027426179820347,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "L_DD": {
+   "value": 0.019577301295400626,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "eta": {
+   "value": 0.1311518582023751,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_eq": {
+   "value": 1.1470991644232822,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_EE": {
+   "value": 1.1470991644232822,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_0": {
+   "value": 0.6376781300744231,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_R": {
+   "value": 0.509421034348859,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "h_ED": {
+   "value": -5.121965498981277,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "x_D": {
+   "value": 0.05172113498093341,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "D_12": {
+   "value": 5.804442644436483,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "lambda_R_BB": {
+   "value": 0.45329724103798313,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "h_ED_over_dH_half": {
+   "value": 1.0601001568759838,
+   "se": null,
+   "src": "jackknife over 1 replicas"
+  },
+  "zeta": {
+   "value": 0.2733669566380848,
+   "se": null,
+   "src": "jackknife over 1 replicas (EH trace per replica)"
+  },
+  "zeta_full": {
+   "value": 1.562898699447915,
+   "se": null,
+   "src": "jackknife over 1 replicas (EH trace per replica)"
+  }
+ },
+ "dH": -9.66317279694634,
+ "replicas": 1,
+ "notes": [],
+ "runs": [
+  "/scratch/yizewu/hexconf/D_hex960/B6.5_r0/out"
+ ],
+ "group": "D_hex960",
+ "member": "B6.5",
+ "grid": ""
+}

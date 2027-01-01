@@ -94,7 +94,7 @@ def quote(name: str, value, error, source: str, note: str = "") -> None:
 
 
 def rel(p: Path) -> str:
-    return str(p.relative_to(ROOT))
+    return p.relative_to(ROOT).as_posix()
 
 
 def load_json(p: Path):
@@ -1023,6 +1023,106 @@ def committed_rate_comparison(inputs: dict, geos: dict) -> None:
                 quote(f"committed/{m}/Lz{lz}/{k}", val, err, src, f"k_d,eff = f_long(w = {COMMITTED_W:g}) k_d")
 
 
+FOLLOWUP = ROOT / "results" / "hexconfirm2027" / "hex"
+EXTENDED = RES / "hex" / "C_hex960" / "ext68000" / "B7_r0_skip12000.json"
+FOLLOWUP_CELLS = (("B7", 480), ("B6.5", 480), ("B7", 960), ("B6.5", 960))
+
+
+def committed_prediction(inp: dict, member: str, lz: float, geo: tuple, f: float, fe: float,
+                         rng: np.random.Generator) -> dict:
+    """Interior increment over lambda_0 and x_cold - x_hot of the Brokaw cell
+    with the counted k_d (error: the input band) and with k_d,eff = f k_d
+    (error: the band plus the binomial error of f, 40 draws)."""
+    v = central(inp)
+    p0, p1 = predict(v, lz, geo), predict(dict(v, k_d=v["k_d"] * f), lz, geo)
+    draws = [predict(dict(v, k_d=v["k_d"] * rng.normal(f, fe)), lz, geo) for _ in range(40)]
+    b = inp["band"][lz]
+    i_sd, x_sd = b["lambda_interior"][3], b["x_cold_minus_hot"][3]
+    return {"inc0": (p0["lambda_interior"] - v["lambda_0"], i_sd),
+            "inc1": (p1["lambda_interior"] - v["lambda_0"],
+                     math.hypot(i_sd, float(np.std([d["lambda_interior"] for d in draws], ddof=1)))),
+            "x0": (p0["x_cold_minus_hot"], x_sd),
+            "x1": (p1["x_cold_minus_hot"],
+                   math.hypot(x_sd, float(np.std([d["x_cold_minus_hot"] for d in draws], ddof=1))))}
+
+
+def followup_2027(runs: dict, comb: dict, inputs: dict, geos: dict) -> None:
+    """Follow-up HEX runs of January 2027 (campaigns/hexconfirm2027.json,
+    results/hexconfirm2027/) together with the christmas2026 runs of the same
+    member and box. C_hex960/B7_r0 enters with its extension to 68000 and the
+    first 12000 skipped (section 4.6b). Increments and composition
+    differences are taken against the B20 weighted means over 120-480
+    (B20 does not depend on Lz). Pooled values: plain mean over replicas;
+    error = the larger of the propagated error and the replica standard
+    error; chi2_rep (about the weighted mean) tests whether the replicas
+    agree within their errors."""
+    b20 = wmean([comb[(g, "B20")]["lambda_interior"][:2] for g in B20_BOXES])
+    b20x = wmean([comb[(g, "B20")]["x_cold_minus_hot"][:2] for g in B20_BOXES])
+    frac = committed_fraction(COMPOSITION_TXT, COMMITTED_W)
+    rng = np.random.default_rng(SEED + 13)
+    reps: dict = {cell: [] for cell in FOLLOWUP_CELLS}
+    for (m, lz) in FOLLOWUP_CELLS:
+        g = f"C_hex{lz}"
+        for r in replicas(runs, g, m):
+            if (g, m) == ("C_hex960", "B7"):
+                continue
+            reps[(m, lz)].append((f"{g}/{m}_r{r['rep']}", r))
+        if (m, lz) == ("B7", 960):
+            reps[(m, lz)].append(("C_hex960/B7_r0 (68000, skip 12000)", load_json(EXTENDED)[0]))
+        for js in sorted((FOLLOWUP / f"D_hex{lz}").glob(f"{m}_r*.json")):
+            reps[(m, lz)].append((f"D_hex{lz}/{js.stem}", load_json(js)[0]))
+    print(f"\n### Table 4.12 follow-up HEX runs (January 2027) and earlier runs of the same box\n")
+    print(f"B20 reference (weighted mean 120-480): lambda_interior {b20[0]:.3f} ± {b20[1]:.3f}, "
+          f"x_cold - x_hot {b20x[0]:.4f} ± {b20x[1]:.4f}\n")
+    print("| member | Lz | run | split-half z | lambda_interior | increment over B20 | x_cold - x_hot minus B20 |")
+    print("|---|---|---|---|---|---|---|")
+    pooled = {}
+    for (m, lz), lst in reps.items():
+        incs, xs = [], []
+        for name, r in lst:
+            li, lie = r["lambda_interior"]
+            dx = r["x_bound_cold"][0] - r["x_bound_hot"][0]
+            dxe = math.hypot(r["x_bound_cold"][1], r["x_bound_hot"][1])
+            incs.append((li - b20[0], lie)); xs.append((dx - b20x[0], dxe))
+            z = r.get("split_half", {}).get("z")
+            print(f"| {m} | {lz} | {name} | {'' if z is None else f'{z:+.2f}'} | {li:.3f} ± {lie:.3f} | "
+                  f"{li - b20[0]:+.3f} ± {lie:.3f} | {dx - b20x[0]:+.4f} ± {dxe:.4f} |")
+            quote(f"followup/{m}/Lz{lz}/{name}/lambda_interior", li, lie,
+                  str(r.get("run", name)), "hex.py --skip auto unless stated")
+        pooled[(m, lz)] = (incs, xs)
+    print("\n### Table 4.13 pooled increments and composition against the Brokaw cell (counted and committed k_d)\n")
+    print("| member | Lz | runs | increment (pooled) | chi2_rep / dof | pred. counted | z | pred. committed | z | "
+          "composition (pooled) | chi2_rep / dof | pred. counted | z | pred. committed | z |")
+    print("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    for (m, lz), (incs, xs) in pooled.items():
+        f, n = frac[m]
+        pr = committed_prediction(inputs[m], m, lz, geos[lz], f, math.sqrt(f * (1 - f) / n), rng)
+        row = []
+        for vals, ref_err, k0, k1 in ((incs, b20[1], "inc0", "inc1"), (xs, b20x[1], "x0", "x1")):
+            v = np.array([a for a, _ in vals]); s = np.array([b for _, b in vals])
+            mean = float(v.mean())
+            prop = float(math.sqrt((s ** 2).sum()) / len(v))
+            scat = float(v.std(ddof=1) / math.sqrt(len(v))) if len(v) > 1 else 0.0
+            err = math.hypot(max(prop, scat), ref_err)
+            chi2 = wmean(vals)[2] if len(v) > 1 else 0.0   # about the weighted mean
+            z0 = (mean - pr[k0][0]) / math.hypot(err, pr[k0][1])
+            z1 = (mean - pr[k1][0]) / math.hypot(err, pr[k1][1])
+            row.append((mean, err, chi2, len(v) - 1, pr[k0], z0, pr[k1], z1))
+            tag = "increment" if k0 == "inc0" else "composition"
+            src = f"{rel(FOLLOWUP)} + {rel(RES / 'hex')}"
+            quote(f"followup/{m}/Lz{lz}/{tag}/pooled", mean, err, src,
+                  f"{len(v)} runs; error max(propagated, replica SE) with the B20 reference error")
+            quote(f"followup/{m}/Lz{lz}/{tag}/chi2_rep", chi2, None, src, f"{len(v) - 1} dof")
+            quote(f"followup/{m}/Lz{lz}/{tag}/z_counted", z0, None, src)
+            quote(f"followup/{m}/Lz{lz}/{tag}/z_committed", z1, None, src)
+            quote(f"followup/{m}/Lz{lz}/{tag}/pred_committed", pr[k1][0], pr[k1][1], inputs[m]["src"])
+        cells = []
+        for (mean, err, chi2, dof, p0, z0, p1, z1), fmt in zip(row, ("{:+.3f}", "{:+.4f}")):
+            cells += [f"{fmt.format(mean)} ± {fmt.format(err).lstrip('+')}", f"{chi2:.1f} / {dof}",
+                      fmt.format(p0[0]), f"{z0:+.1f}", f"{fmt.format(p1[0])} ± {fmt.format(p1[1]).lstrip('+')}", f"{z1:+.1f}"]
+        print(f"| {m} | {lz} | {len(incs)} | " + " | ".join(cells) + " |")
+
+
 # ----------------------------------------------------------------------
 # Figures
 # ----------------------------------------------------------------------
@@ -1265,6 +1365,7 @@ def main() -> None:
     geminate_sensitivity(inputs, geos)
     composition_vs_brokaw(comb, inputs)
     committed_rate_comparison(inputs, geos)
+    followup_2027(runs, comb, inputs, geos)
     split_half_report(runs, comb, inputs)
     split_half_calibration({f"{g}/{m}_r{rep}": r["split_half"]["z"] for (g, m, rep), r in sorted(runs.items())
                             if str(r.get("skip_reason", "")).startswith("split-half")})
