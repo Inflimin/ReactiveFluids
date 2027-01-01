@@ -1,6 +1,6 @@
 # Proposal: why do the Lz = 960 HEX runs disagree?
 
-Status: **proposal, nothing submitted.** Written 2 January 2027 after the
+Status: **stage 1 submitted 2 January 2027** as Slurm job 2560857 (one 4-core element, campaign `/scratch/yizewu/hex960`, binary sha256 426e0a9a…, the same as all earlier runs; engine source unchanged since 7963d6c). Step 0 done (below). Written 2 January 2027 after the
 follow-up runs (section 4.6d of `docs/RESULTS_christmas2026.md`).
 
 ## Why
@@ -53,6 +53,23 @@ cd /scratch/yizewu/ReactiveFluids && module load 2026 cpu python py-numpy
 ```bash
 python3 -P tools/hex.py /scratch/yizewu/hexconf/D_hex960/B7_r0/out /scratch/yizewu/hexconf/D_hex960/B6.5_r0/out --stationarity --segments 8
 ```
+
+**Step 0 result (2 January 2027,
+`results/hexconfirm2027/diagnostics/D_hex960_stationarity8.txt`)** [measured]:
+- `D_hex960/B7_r0` reads high in all eight segments of 3 800 time units
+  (lambda_interior 0.81–1.70; the errors of single segments are 0.2–0.9). The
+  extended `C_hex960/B7_r0` read low in every segment after its transient
+  (0.56–0.88). So the two runs differ over their whole length, not in a few
+  segments: **the state a run settles into persists for at least 30 000–56 000
+  time units.** This supports "set at the start of a run, or slower than the
+  run".
+- `D_hex960/B6.5_r0` drifts upward through the whole run (0.65 → 1.83,
+  split-half z = +3.85): it has not settled after 30 000 time units of warm-up.
+- The composition difference x_cold − x_hot of the segments shows no
+  matching pattern; its segment errors (0.014–0.025) are too large to tell.
+- Not done yet: comparing the mean density profiles of the two B7 runs. That
+  needs `profiles.bin`, which `tools/hex.py` does not print; it can be done
+  when the stage-1 runs are analysed.
 
 ### Stage 1: four runs at Lz = 960 (90 core-h)
 
