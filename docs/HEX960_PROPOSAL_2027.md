@@ -67,9 +67,37 @@ python3 -P tools/hex.py /scratch/yizewu/hexconf/D_hex960/B7_r0/out /scratch/yize
   split-half z = +3.85): it has not settled after 30 000 time units of warm-up.
 - The composition difference x_cold − x_hot of the segments shows no
   matching pattern; its segment errors (0.014–0.025) are too large to tell.
-- Not done yet: comparing the mean density profiles of the two B7 runs. That
-  needs `profiles.bin`, which `tools/hex.py` does not print; it can be done
-  when the stage-1 runs are analysed.
+- **Density profiles** (`tools/report/density_profiles.py`, output in
+  `results/hexconfirm2027/diagnostics/density_profiles_960.txt`). The periodic
+  HEX box has two halves between the slabs that should be mirror images. The
+  script fits each half separately (error from 8 segments) and measures the
+  density pattern that breaks the mirror symmetry (its sine part at
+  wavelength Lz):
+
+  | run | lambda, half A | lambda, half B | mean n/<n>, A / B | mirror-breaking density |
+  |---|---|---|---|---|
+  | `C_hex960/B7_r0` (skip 12 000) | 0.659 ± 0.063 | 0.733 ± 0.069 | 0.999 / 1.001 | −0.0023 ± 0.0054 |
+  | `D_hex960/B7_r0` | 0.909 ± 0.129 | **1.417 ± 0.190** | 1.007 / 0.993 | +0.0083 ± 0.0041 |
+  | `D_hex960/B6.5_r0` | 0.948 ± 0.133 | 0.967 ± 0.169 | 0.996 / 1.004 | −0.0085 ± 0.0053 |
+  | `C_hex960/B10_r0` | 0.549 ± 0.057 | 0.502 ± 0.046 | 1.000 / 1.000 | −0.0019 ± 0.0064 |
+  | `C_hex480/B20_r0` (frozen) | 0.656 ± 0.133 | 0.652 ± 0.142 | 1.004 / 0.996 | +0.0016 ± 0.0054 |
+  | `C_hex480/B20_r1` (frozen) | 0.502 ± 0.058 | 0.638 ± 0.072 | 1.014 / 0.986 | **+0.0207 ± 0.0067** |
+
+  What this shows [measured; the interpretation is a hypothesis]:
+  - The high value of `D_hex960/B7_r0` comes mostly from one half (1.42),
+    2.2 sigma above its other half; that run also has a weak density
+    imbalance between the halves (2.0 sigma).
+  - **A frozen run has the same kind of state:** `C_hex480/B20_r1` carries a
+    mirror-breaking density pattern at 3.1 sigma, with halves of 0.50 and
+    0.64. So long-lived, asymmetric states exist without any chemistry. This
+    leans towards explanation 2 (a slow mode of the box), at least in part.
+  - In both asymmetric runs the less dense half has the flatter temperature
+    profile (higher apparent conductivity). Two runs are not enough to call
+    that a rule.
+  - The asymmetry does not explain everything: half A of `D_hex960/B7_r0`
+    (0.91 ± 0.13) is still above both halves of the long run (0.66–0.73).
+  - Stage 1 decides it: if the two B20 runs at 960 also show unequal halves
+    or differ from each other, the scatter is a property of the long box.
 
 ### Stage 1: four runs at Lz = 960 (90 core-h)
 

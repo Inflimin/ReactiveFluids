@@ -6,8 +6,8 @@
 
 For each run (blocks that start before SKIP dropped) it prints:
 
-1. Folded profiles on 16 coarse bins from the hot slab (zeta = 0) to the
-   cold slab (zeta = Lz/2), for each half: density n / <n>, x_bound and T.
+1. Profiles on 16 coarse bins from the slab at z = 0 to the slab at
+   z = Lz/2 (in the campaign runs the cold slab sits at z = 0), for each half: density n / <n>, x_bound and T.
 2. The two halves of the periodic box separately. They are mirror images
    by symmetry, so a persistent difference means the box holds something
    that is not symmetric (a cluster, a slow density pattern). For each
@@ -65,7 +65,7 @@ def analyse(spec: str) -> None:
     print(f"== {out}  Lz {g.lz:g}, {g.bins} bins, {int(keep.sum())} of {len(raw)} blocks "
           f"(skip {skip:g}), flux {flux:.4g}, interior margin {mb} bins")
 
-    # 1. the two halves of the box, each oriented hot (zeta = 0) to cold
+    # 1. the two halves of the box, each oriented from the slab at z = 0 to the one at Lz/2
     h = g.half
     def halves(p):
         return p[..., :h], p[..., ::-1][..., :h]
@@ -87,7 +87,7 @@ def analyse(spec: str) -> None:
         gmean, _ = slope(zeta, tb_blocks.mean(0)[inter])
         gs = np.array([slope(zeta, tb_blocks[i].mean(0)[inter])[0] for i in seg])
         ge = float(gs.std(ddof=1) / np.sqrt(len(gs)))
-        lam = -flux / gmean
+        lam = flux / abs(gmean)        # magnitude: which slab sits at z = 0 does not matter
         print(f"   half {name}: dT/dzeta {gmean:.4e} +- {ge:.1e} -> lambda_interior {lam:.3f} +- "
               f"{lam * ge / abs(gmean):.3f};  mean n/<n> {prof_n.mean():.4f}, mean x_bound {prof_x.mean():.4f}")
 
